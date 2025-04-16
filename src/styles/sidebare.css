@@ -1,0 +1,115 @@
+
+/* -----------------start sidebare------------------ */
+.sidebare {
+    width: 14rem;
+    height: 100vh;
+    background-color: var(--secondary-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 10px 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebare .sidebare_header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.sidebare .sidebare_header .sidebare_toggle {
+    position: absolute;
+    top: 5px;
+    right: -30px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #060606;
+    padding: 5px;
+    border-radius: 50%;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebare .sidebare_header img {
+    width: 120px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.sidebare .sidebare_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 85%;
+}
+
+.sidebare .sidebare_content .sidebare_content_top {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.sidebare .sidebare_content .sidebare_content_bottom {
+    bottom: 0;
+}
+
+.sidebare .sidebare_content li {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.sidebare .sidebare_content li a {
+    text-decoration: none;
+    color: #F1F1F1;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    border-radius: 50px;
+
+}
+
+.sidebare .sidebare_content li a:hover {
+    background-color: white;
+    color: var(--primary-color);
+}
+
+.sidebare .sidebare_content li a.active {
+    background-color: white;
+    color: var(--primary-color);
+
+}
+
+.sidebare .sidebare_content li a span {
+    display: flex;
+    align-items: center;
+
+}
+
+.sidebare .sidebare_content li a span {
+    font-size: 16px;
+    width: 16px;
+}
+
+.sidebare_content_bottom {
+    margin-top: auto;
+    padding: 10px 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---------------------------End SideBare----------------------------- */

@@ -1,0 +1,49 @@
+import React from 'react'
+import { Routes, Route } from 'react-router-dom';
+import AdminLayout from '../layouts/AdminLayout';
+import Dashboard from '../pages/Admin/Dashboard';
+import Equipements from '../pages/admin/Equipements/ListeEquipements';
+import AjouterEquipement from '../pages/admin/Equipements/AjouterEquipement';
+import Intervenants from '../pages/admin/Intervenants/ListeIntervenants';
+import Interventions from '../pages/admin/Interventions/ListeInterventions';
+
+// ------------------utilisateur routes ------------>
+// import UserLayout from '../layouts/UserLayout';
+// import Home from '../pages/user/Home';
+// import EquipementsList from '../pages/user/EquipementsList';
+// import DemandeIntervention from '../pages/user/DemandeIntervention';
+
+// ------------------autres routes ------------>
+import Login from '../pages/Login';
+import NotFound from '../pages/NotFound';
+
+function AppRoute() {
+    return (
+        <Routes>
+            {/* ------------------Partie Routes de admin------------------- */}
+            <Route path="/admin" element={<AdminLayout />}>
+                <Route index element={<Dashboard />} />
+                <Route path="equipements" element={<Equipements />} />
+                <Route path="equipements/AjouterEquipement" element={<AjouterEquipement />} />
+                <Route path="interventions" element={<Interventions />} />
+                <Route path="intervenants" element={<Intervenants />} />
+            </Route>
+
+
+            {/* ------------------Partie Routes de utilisateur------------------- */}
+
+            {/* <Route path="/" element={<UserLayout />}>
+                <Route index element={<Home />} />
+                <Route path="equipements" element={<EquipementsList />} />
+                <Route path="demande-intervention" element={<DemandeIntervention />} />
+            </Route> */}
+
+
+            {/* ------------------Partie Routes de Autres------------------- */}
+            <Route path="/login" element={<Login />} />
+            <Route path="*" element={<NotFound />} />
+        </Routes>
+    )
+}
+
+export default AppRoute
