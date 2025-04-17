@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap');
+
+:root {
+  --primary-orange: #EFA81B;
+  --white: #FFFFFF;
+  --white-16: rgba(255, 255, 255, 0.16);
+  --text-white: #FFFFFF;
+}
+
+body {
+  margin: 0;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: 
+    linear-gradient(76deg, rgba(6,6,6,0.8) 41%, rgba(122,192,237,0.8) 100%),
+    url('../assets/images/login.png') center/cover no-repeat;
+  padding: 2rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: transparent;
+  padding: 2rem;
+}
+
+.logo {
+  height: 5rem;
+  margin: 0 auto;
+  display: block;
+}
+
+.login-subtitle {
+  color: var(--text-white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.form-fields {
+  margin: 2rem 0;
+}
+
+.form-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--white-16);
+  border: 1px solid var(--white);
+  border-radius: 5px;
+  padding: 0.5rem 0.75rem;
+  box-shadow: 0 0 0 1px var(--white) inset;
+}
+
+.field-bullet {
+  color: var(--text-white);
+  font-size: 1.2rem;
+}
+
+.field-label {
+  color: var(--text-white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  flex-grow: 1;
+  margin-left: 0.5rem;
+  transition: opacity 0.3s ease;
+}
+
+.field-input {
+  position: absolute;
+  top: 0;
+  left: 2rem;
+  width: calc(100% - 2.5rem);
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.form-field.active .field-input {
+  opacity: 1;
+}
+
+.form-field.active .field-label {
+  opacity: 0;
+}
+
+.forgot-password {
+  text-align: right;
+  margin: 1.5rem 0;
+}
+
+.forgot-password a {
+  color: var(--text-white);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+}
+
+.login-button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--primary-orange);
+  color: var(--text-white);
+  border: none;
+  border-radius: 51px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  font-size: 1.375rem;
+  cursor: pointer;
+  opacity: 0.77;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.login-button:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+@media (max-width: 768px) {
+  .login-container {
+    padding-left: 2rem;
+  }
+}
