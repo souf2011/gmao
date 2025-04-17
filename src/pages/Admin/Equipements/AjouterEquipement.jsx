@@ -22,7 +22,8 @@ function AjouterEquipement() {
         Prix_Acquisition: '',
         Prix_Location: '',
         Nom_Fichier: '',
-        Fichier_file: ''
+        Fichier_file: '',
+        Commentaire:''
     });
     const handleChange = (e) => {
         const { name, value, files } = e.target;
@@ -51,6 +52,7 @@ function AjouterEquipement() {
             }
             else {
                 setEtape(etape + 1);
+                setErreur('');
             }
 
         }
@@ -186,6 +188,15 @@ function AjouterEquipement() {
                                                     <span>Télecharger le fichier</span>
                                                 </div>
                                             </label>
+                                        </div>
+                                    </div>
+                                    <div className="form-grid">
+                                        <div className="form-item">
+                                            <label htmlFor="Commentaire">Commentaire</label>
+                                            <textarea name="Commentaire" id="Commentaire" placeholder="Commentaire..." value={formData.Commentaire} onChange={handleChange}></textarea>
+                                        </div>
+                                        <div className="form-item">
+                                       
                                         </div>
                                     </div>
 
