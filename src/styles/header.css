@@ -1,4 +1,3 @@
-
 /* --------------------------Header--------------------------- */
 .main_header {
     width: 100%;
@@ -120,7 +119,6 @@
     }
 }
 
-
 /* -----------------profileuser----------------- */
 .user-dropdown {
     position: relative;
@@ -221,14 +219,11 @@
     background-color: #f8f9fa;
 }
 
-
-
 .dropdown-menu ul li {
     font-size: 14px;
     color: #333;
     font-weight: 500;
 }
-
 
 @keyframes fadeIn {
     from {
@@ -239,5 +234,41 @@
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* -------------------------Responsive------------------------- */
+@media (max-width: 480px) {
+    .main_header {
+        width: 100vw;
+        
+    }
+
+    .main_header .TimeAndDate,
+    .user-info {
+        display: none;
+    }
+
+    .main_header {
+        justify-content: end;
+    }
+
+    .user-toggle {
+        padding: 4px;
+    }
+
+    .dropdown-menu {
+        right: 3px;
+    }
+
+    .notification-dropdown {
+        right: -50px;
+    }
+
+}
+@media (min-width: 768px) and (max-width: 890px) {
+    .main_header {
+        width: calc(100vw - 6rem);
+        
     }
 }
