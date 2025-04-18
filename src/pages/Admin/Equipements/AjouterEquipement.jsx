@@ -3,28 +3,22 @@ import Header from '../../../components/Header';
 import { Link } from "react-router-dom";
 import { IoImageOutline } from "react-icons/io5";
 import { useState } from "react";
+import { FaChevronLeft } from "react-icons/fa";
+
 
 function AjouterEquipement() {
+    // -------------------function de retour----------------->
+    const Retour = () => {
+        window.history.back();
+    }
+
+
+
+
     const [erreur, setErreur] = useState('');
     const [succes, setSucces] = useState('');
     const [etape, setEtape] = useState(1);
-    const [formData, setFormData] = useState({
-        Nom_Equipement: '',
-        Categorie_Equipement: '',
-        N_Serie: '',
-        Compteur: '',
-        Type_Moteur: '',
-        Emplacement: '',
-        Date_Acquisition: '',
-        Image_Emplacement: null,
-        Responsable: '',
-        Fin_Garantie: '',
-        Prix_Acquisition: '',
-        Prix_Location: '',
-        Nom_Fichier: '',
-        Fichier_file: '',
-        Commentaire:''
-    });
+    const [formData, setFormData] = useState({});
     const handleChange = (e) => {
         const { name, value, files } = e.target;
         setFormData({
@@ -69,6 +63,9 @@ function AjouterEquipement() {
         setSucces('Formulaire soumis avec succès!');
     };
 
+
+
+
     return (
         <>
             <Header />
@@ -77,6 +74,7 @@ function AjouterEquipement() {
                     <div className='container_header_right'>
                         <h1 className='container_title'>Ajouter un équipement</h1>
                         <p className='container_subtitle'>Complétez le formulaire pour ajouter un équipement au système SGTM.</p>
+                        <span className="retour" onClick={Retour}><FaChevronLeft /> retour</span>
                     </div>
                     <div className='container_header_left'>
                         <Link to={'/admin/equipements/categorie'} className='btn_link'><span><FaList /></span> Catégorie Equipement</Link>
@@ -102,11 +100,24 @@ function AjouterEquipement() {
                                         <div className="form-item">
                                             <label htmlFor="Categorie_Equipement">Catégorie Equipement <span>*</span></label>
                                             <select id="Categorie_Equipement" name="Categorie_Equipement" value={formData.Categorie_Equipement} onChange={handleChange} required>
-                                                <option value="" disabled>Choisissez une catégorie</option>
-                                                <option value="syndicale">Adhésion Syndicale</option>
-                                                <option value="sportif">Adhésion Club Sportif</option>
-                                                <option value="autre">Autre type d'adhésion</option>
+                                                <option value="">Toutes les catégories</option>
+                                                <option value="terrassement">Engins de terrassement</option>
+                                                <option value="levage">Matériel de levage</option>
+                                                <option value="coffrage">Équipements de coffrage et étaiement</option>
+                                                <option value="compactage">Matériel de compactage</option>
+                                                <option value="transport">Équipements de transport</option>
+                                                <option value="forage">Matériel de forage et d’injection</option>
+                                                <option value="hydraulique">Équipements pour travaux hydrauliques</option>
+                                                <option value="vrd">Matériel de voirie et réseaux divers (VRD)</option>
+                                                <option value="securite">Équipements de sécurité et signalisation</option>
+                                                <option value="outillage">Outillage électroportatif</option>
+                                                <option value="energie">Groupes électrogènes et compresseurs</option>
+                                                <option value="laboratoire">Matériel de laboratoire de chantier</option>
+                                                <option value="maritime">Équipements pour travaux maritimes et fluviaux</option>
+                                                <option value="chantier">Installations de chantier</option>
+                                                <option value="autres">Autres équipements spécialisés</option>
                                             </select>
+
                                         </div>
                                     </div>
                                     <div className="form-grid">
@@ -196,7 +207,7 @@ function AjouterEquipement() {
                                             <textarea name="Commentaire" id="Commentaire" placeholder="Commentaire..." value={formData.Commentaire} onChange={handleChange}></textarea>
                                         </div>
                                         <div className="form-item">
-                                       
+
                                         </div>
                                     </div>
 

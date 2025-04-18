@@ -111,7 +111,18 @@
     font-weight: 400;
     color: var(--tertiary-color);
 }
-
+.retour{
+    font-size: 14px;
+    color: var(--tertiary-color);
+    margin-top: 10px ;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+.retour svg{
+    width: 8px;
+}
 .container_header_left {
     display: flex;
     align-items: center;
@@ -371,7 +382,9 @@
     font-size: 0.875rem;
 }
 
-.form-item input:focus {
+.form-item input:focus,
+.form-item select:focus,
+.form-item .input_image:focus{
     outline: none;
     border-color: #3b82f6;
 }

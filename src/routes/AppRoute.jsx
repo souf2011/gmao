@@ -16,6 +16,7 @@ import Interventions from '../pages/admin/Interventions/ListeInterventions';
 // ------------------autres routes ------------>
 import Login from '../pages/Login';
 import NotFound from '../pages/NotFound';
+import AjouterIntervenant from '../pages/Admin/Intervenants/AjouterIntervenant';
 
 function AppRoute() {
     return (
@@ -27,6 +28,8 @@ function AppRoute() {
                 <Route path="equipements/AjouterEquipement" element={<AjouterEquipement />} />
                 <Route path="interventions" element={<Interventions />} />
                 <Route path="intervenants" element={<Intervenants />} />
+                <Route path="intervenants/AjouterIntervenant" element={<AjouterIntervenant />} />
+
             </Route>
 
 
