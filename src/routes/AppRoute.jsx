@@ -17,11 +17,8 @@ import AjouterCatégorie from '../pages/admin/equipements/catégorie/AjouterCat�
 // ------------------autres routes ------------>
 import Login from '../pages/Login';
 import NotFound from '../pages/NotFound';
-<<<<<<< HEAD
 import AjouterIntervenant from '../pages/Admin/Intervenants/AjouterIntervenant';
 import ProfileIntervenant from '../pages/Admin/Intervenants/ProfileIntervenant';
-=======
->>>>>>> origin/categories-liste-ajout
 
 function AppRoute() {
     return (
@@ -37,13 +34,10 @@ function AppRoute() {
 
                 {/* ------------------Intervenant------------------ */}
                 <Route path="intervenants" element={<Intervenants />} />
-<<<<<<< HEAD
+
                 <Route path="intervenants/AjouterIntervenant" element={<AjouterIntervenant />} />
                 <Route path="intervenants/Intervenant/:id" element={<ProfileIntervenant />} />
-
-=======
->>>>>>> origin/categories-liste-ajout
-            </Route>
+            </Route >
 
 
             {/* ------------------Partie Routes de utilisateur------------------- */}
@@ -58,7 +52,7 @@ function AppRoute() {
             {/* ------------------Partie Routes de Autres------------------- */}
             <Route path="/login" element={<Login />} />
             <Route path="*" element={<NotFound />} />
-        </Routes>
+        </Routes >
     )
 }
 
