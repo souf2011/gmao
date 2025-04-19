@@ -77,7 +77,7 @@ function AjouterEquipement() {
                         <span className="retour" onClick={Retour}><FaChevronLeft /> retour</span>
                     </div>
                     <div className='container_header_left'>
-                        <Link to={'/admin/equipements/categorie'} className='btn_link'><span><FaList /></span> Catégorie Equipement</Link>
+                        <Link to={'/admin/equipements/catégorie'} className='btn_link'><span><FaList /></span> Catégorie Equipement</Link>
                     </div>
                 </div>
 

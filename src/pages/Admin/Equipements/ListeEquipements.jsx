@@ -67,7 +67,7 @@ function ListeEquipements() {
             <p className='container_subtitle'>Consultez ci-dessous les équipements disponibles et leur statut.</p>
           </div>
           <div className='container_header_left'>
-            <Link to={'/admin/equipements/categorie'} className='btn_link'><span><FaList /></span> Catégorie Equipement</Link>
+            <Link to={'/admin/equipements/catégorie/ListeCatégories'} className='btn_link'><span><FaList /></span> Catégorie Equipement</Link>
             <Link to={'/admin/equipements/AjouterEquipement'} className='btn_link'><span><FaPlus /></span> Ajouter un équipement</Link>
           </div>
         </div>
