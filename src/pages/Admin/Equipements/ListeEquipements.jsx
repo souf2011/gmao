@@ -5,14 +5,12 @@ import { FaPenToSquare } from "react-icons/fa6";
 import { PiDotsThreeOutlineVerticalLight } from "react-icons/pi";
 import { Link } from 'react-router-dom';
 import Pagination from '../../../components/Pagination';
+import ConfirmationDelete from '../../../components/ConfirmationDelete';
 
 function ListeEquipements() {
 
   const [equipements, setEquipements] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const MaxRows = 4;
 
-  
   // --------------------start Data--------------------->
   useEffect(() => {
     // utilise fack data apres change par api 
@@ -39,6 +37,25 @@ function ListeEquipements() {
   }, []);
   // --------------------end Data--------------------->
 
+      // -------------------confirmation------------------------>
+      const [afficheConfirme, setAfficheConfirme] = useState(false);
+      const handleDeleteClick = () => {
+          setAfficheConfirme(true);
+      };
+      const confirmDelete = () => {
+          setAfficheConfirme(false);
+      };
+      const cancelDelete = () => {
+          setAfficheConfirme(false);
+      };
+      // ------------------end-confirmation------------------------>
+  
+  
+
+
+  // ------------------pagination----------------------->
+  const [currentPage, setCurrentPage] = useState(1);
+  const MaxRows = 4;
 
   const totalPages = Math.ceil(equipements.length / MaxRows);
   const paginate = (pageNumber) => {
@@ -48,6 +65,7 @@ function ListeEquipements() {
   const premierIndex = dernierIndex - MaxRows;
   const lignesAffichees = equipements.slice(premierIndex, dernierIndex);
 
+  // -----------------end-pagination----------------------->
 
 
 
@@ -116,7 +134,7 @@ function ListeEquipements() {
                   </td>
                   <td className='table_action'>
                     <span><FaPenToSquare /></span>
-                    <span><FaRegTrashAlt /></span>
+                    <button  onClick={() => handleDeleteClick(elm)}>  <span><FaRegTrashAlt /></span></button>
                     <span><PiDotsThreeOutlineVerticalLight /></span>
                   </td>
                 </tr>
@@ -135,7 +153,13 @@ function ListeEquipements() {
           MaxRows={MaxRows}
           totalItems={equipements.length}
         />
+            {/* ----------------componant ConfirmationDelete--------------------- */}
 
+            <ConfirmationDelete
+                    affiche={afficheConfirme}
+                    onCancel={cancelDelete}
+                    onConfirm={confirmDelete}
+                />
       </div >
 
     </>

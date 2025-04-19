@@ -17,6 +17,7 @@ import Interventions from '../pages/admin/Interventions/ListeInterventions';
 import Login from '../pages/Login';
 import NotFound from '../pages/NotFound';
 import AjouterIntervenant from '../pages/Admin/Intervenants/AjouterIntervenant';
+import ProfileIntervenant from '../pages/Admin/Intervenants/ProfileIntervenant';
 
 function AppRoute() {
     return (
@@ -27,8 +28,11 @@ function AppRoute() {
                 <Route path="equipements" element={<Equipements />} />
                 <Route path="equipements/AjouterEquipement" element={<AjouterEquipement />} />
                 <Route path="interventions" element={<Interventions />} />
+
+                {/* ------------------Intervenant------------------ */}
                 <Route path="intervenants" element={<Intervenants />} />
                 <Route path="intervenants/AjouterIntervenant" element={<AjouterIntervenant />} />
+                <Route path="intervenants/Intervenant/:id" element={<ProfileIntervenant />} />
 
             </Route>
 
