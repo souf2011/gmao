@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { IoImageOutline } from "react-icons/io5";
 import { useState } from "react";
 import { FaChevronLeft } from "react-icons/fa";
+import FetchEmplacements from "../../../components/FetchEmplacements";
 
 
 function AjouterEquipement() {
@@ -77,7 +78,7 @@ function AjouterEquipement() {
                         <span className="retour" onClick={Retour}><FaChevronLeft /> retour</span>
                     </div>
                     <div className='container_header_left'>
-                        <Link to={'/admin/equipements/catégorie'} className='btn_link'><span><FaList /></span> Catégorie Equipement</Link>
+                        <Link to={'/admin/equipements/catégorie/ListeCatégories'} className='btn_link'><span><FaList /></span> Catégorie Equipement</Link>
                     </div>
                 </div>
 
@@ -94,11 +95,11 @@ function AjouterEquipement() {
                                 <div className="first_partie_form">
                                     <div className="form-grid">
                                         <div className="form-item">
-                                            <label htmlFor="Nom_Equipement">Nom de l'équipement<span>*</span></label>
+                                            <label htmlFor="Nom_Equipement">Nom de l'équipement </label>
                                             <input type="text" id="Nom_Equipement" name="Nom_Equipement" placeholder="Saisir le nom" value={formData.Nom_Equipement} onChange={handleChange} required />
                                         </div>
                                         <div className="form-item">
-                                            <label htmlFor="Categorie_Equipement">Catégorie Equipement <span>*</span></label>
+                                            <label htmlFor="Categorie_Equipement">Catégorie Equipement  </label>
                                             <select id="Categorie_Equipement" name="Categorie_Equipement" value={formData.Categorie_Equipement} onChange={handleChange} required>
                                                 <option value="">Toutes les catégories</option>
                                                 <option value="terrassement">Engins de terrassement</option>
@@ -122,29 +123,33 @@ function AjouterEquipement() {
                                     </div>
                                     <div className="form-grid">
                                         <div className="form-item">
-                                            <label htmlFor="N_Serie">N° Série<span>*</span></label>
+                                            <label htmlFor="N_Serie">N° Série </label>
                                             <input type="text" id="N_Serie" name="N_Serie" placeholder="Saisir le N° série" value={formData.N_Serie} onChange={handleChange} required />
                                         </div>
                                         <div className="form-item">
-                                            <label htmlFor="Compteur">Compteur<span>*</span></label>
+                                            <label htmlFor="Compteur">Compteur </label>
                                             <input type="text" id="Compteur" name="Compteur" placeholder="Valeur compteur" value={formData.Compteur} onChange={handleChange} required />
                                         </div>
                                     </div>
                                     <div className="form-grid">
                                         <div className="form-item">
-                                            <label htmlFor="Type_Moteur">Type de Moteur<span>*</span></label>
-                                            <input type="text" id="Type_Moteur" name="Type_Moteur" placeholder="Type de moteur" value={formData.Type_Moteur} onChange={handleChange} required />
+                                            <label htmlFor="Type_Moteur">Type de Moteur </label>
+                                            <input type="text" id="Type_Moteur" name="Type_Moteur" placeholder="Type de moteur" value={formData.Type_Moteur} onChange={handleChange} />
                                         </div>
-                                        <div className="form-item">
-                                            <label htmlFor="Emplacement">Emplacement<span>*</span></label>
-                                            <input type="text" id="Emplacement" name="Emplacement" placeholder="Emplacement" value={formData.Emplacement} onChange={handleChange} required />
-                                        </div>
+                                        <FetchEmplacements handleChange formData />
+
                                     </div>
                                     <div className="form-grid">
                                         <div className="form-item">
-                                            <label htmlFor="Date_Acquisition">Date d'acquisition<span>*</span></label>
-                                            <input type="date" id="Date_Acquisition" name="Date_Acquisition" value={formData.Date_Acquisition} onChange={handleChange} required />
+                                            <label htmlFor="matricule">matricule</label>
+                                            <input type="text" id="matricule" name="matricule" placeholder="Saisir matricule" value={formData.matricule} onChange={handleChange} required />
                                         </div>
+                                        <div className="form-item">
+                                            <label htmlFor="Modele_Equipement">Modèle de l'équipement </label>
+                                            <input type="text" id="Modele_Equipement" name="Modele_Equipement" placeholder="Saisir le modèle" value={formData.Modele_Equipement} onChange={handleChange} required />
+                                        </div>
+                                    </div>
+                                    <div className="form-grid">
                                         <div className="form-item">
                                             <label htmlFor="Image_Emplacement">Image de l'équipement</label>
                                             <input type="file" id="Image_Emplacement" name="Image_Emplacement" style={{ display: 'none' }} onChange={handleChange} />
@@ -154,6 +159,9 @@ function AjouterEquipement() {
                                                     <span><IoImageOutline /></span>
                                                 </div>
                                             </label>
+                                        </div>
+                                        <div className="form-item">
+
                                         </div>
                                     </div>
                                     <div className="form-button">
@@ -168,8 +176,8 @@ function AjouterEquipement() {
                                 <div className="secand_partie_form">
                                     <div className="form-grid">
                                         <div className="form-item">
-                                            <label htmlFor="Responsable">Personne responsable</label>
-                                            <input type="text" id="Responsable" name="Responsable" placeholder="Choisissez Responsable de l'équipement" value={formData.responsable} onChange={handleChange} />
+                                            <label htmlFor="Responsable">Opérateur</label>
+                                            <input type="text" id="Operateur" name="Operateur" placeholder="Saisir nom Opérateur" value={formData.Operateur} onChange={handleChange} />
                                         </div>
                                         <div className="form-item">
                                             <label htmlFor="Fin_Garantie">Date Fin de garantie</label>
@@ -182,8 +190,18 @@ function AjouterEquipement() {
                                             <input type="text" id="Prix_Acquisition" name="Prix_Acquisition" placeholder="Saisir le prix d'acquisition" value={formData.responsable} onChange={handleChange} />
                                         </div>
                                         <div className="form-item">
+                                            <label htmlFor="Date_Acquisition">Date d'acquisition </label>
+                                            <input type="date" id="Date_Acquisition" name="Date_Acquisition" value={formData.Date_Acquisition} onChange={handleChange} required />
+                                        </div>
+                                    </div>
+                                    <div className="form-grid">
+                                        <div className="form-item">
                                             <label htmlFor="Prix_Location">Prix de location</label>
                                             <input type="text" id="Prix_Location" name="Prix_Location" placeholder="Saisir le prix de location" value={formData.Prix_Location} onChange={handleChange} />
+                                        </div>
+                                        <div className="form-item">
+                                            <label htmlFor="Prochaine_Vidange ">Prochaine Vidange </label>
+                                            <input type="date" id="Prochaine_Vidange" name="Prochaine_Vidange" value={formData.Prochaine_Vidange} onChange={handleChange} />
                                         </div>
                                     </div>
                                     <div className="form-grid">

@@ -1,0 +1,153 @@
+{
+    "equipements": [
+        {
+            "id": "#6554",
+            "Nom": "OEQT-M7",
+            "Categorie": "Chimique",
+            "N_Serie": "CHE-98B6C7V8",
+            "Emplacement": "G7-R5-S4",
+            "Compteur": "12461  ",
+            "status": "En Cour"
+        },
+        {
+            "id": "#6554",
+            "Nom": "OEQT-M7",
+            "Categorie": "Chimique",
+            "N_Serie": "CHE-98B6C7V8",
+            "Emplacement": "G7-R5-S4",
+            "Compteur": "12461  ",
+            "status": "En Cour"
+        },
+        {
+            "id": "#6554",
+            "Nom": "OEQT-M7",
+            "Categorie": "Chimique",
+            "N_Serie": "CHE-98B6C7V8",
+            "Emplacement": "G7-R5-S4",
+            "Compteur": "12461  ",
+            "status": "En Cour"
+        },
+        {
+            "id": "#6554",
+            "Nom": "OEQT-M7",
+            "Categorie": "Chimique",
+            "N_Serie": "CHE-98B6C7V8",
+            "Emplacement": "G7-R5-S4",
+            "Compteur": "12461  ",
+            "status": "En Cour"
+        },
+        {
+            "id": "#6554",
+            "Nom": "OEQT-M7",
+            "Categorie": "Chimique",
+            "N_Serie": "CHE-98B6C7V8",
+            "Emplacement": "G7-R5-S4",
+            "Compteur": "12461  ",
+            "status": "En Cour"
+        },
+        {
+            "id": "#6554",
+            "Nom": "OEQT-M7",
+            "Categorie": "Chimique",
+            "N_Serie": "CHE-98B6C7V8",
+            "Emplacement": "G7-R5-S4",
+            "Compteur": "12461  ",
+            "status": "En Cour"
+        },
+        {
+            "id": "#6555",
+            "Nom": "OEQT-M8",
+            "Categorie": "Instrumentation",
+            "N_Serie": "INS-56A3B2Y7",
+            "Emplacement": "H8-R6-S2",
+            "Compteur": "12461  ",
+            "status": "Terminé"
+        },
+        {
+            "id": "#6555",
+            "Nom": "OEQT-M8",
+            "Categorie": "Instrumentation",
+            "N_Serie": "INS-56A3B2Y7",
+            "Emplacement": "H8-R6-S2",
+            "Compteur": "12461  ",
+            "status": "Terminé"
+        },
+        {
+            "id": "#6555",
+            "Nom": "OEQT-M8",
+            "Categorie": "Instrumentation",
+            "N_Serie": "INS-56A3B2Y7",
+            "Emplacement": "H8-R6-S2",
+            "Compteur": "12461  ",
+            "status": "Terminé"
+        },
+        {
+            "id": "#6555",
+            "Nom": "OEQT-M8",
+            "Categorie": "Instrumentation",
+            "N_Serie": "INS-56A3B2Y7",
+            "Emplacement": "H8-R6-S2",
+            "Compteur": "12461  ",
+            "status": "Terminé"
+        },
+        {
+            "id": "#6555",
+            "Nom": "OEQT-M8",
+            "Categorie": "Instrumentation",
+            "N_Serie": "INS-56A3B2Y7",
+            "Emplacement": "H8-R6-S2",
+            "Compteur": "12461  ",
+            "status": "Terminé"
+        },
+        {
+            "id": "#6555",
+            "Nom": "OEQT-M8",
+            "Categorie": "Instrumentation",
+            "N_Serie": "INS-56A3B2Y7",
+            "Emplacement": "H8-R6-S2",
+            "Compteur": "12461  ",
+            "status": "Terminé"
+        }
+    ],
+    "Emplacement": [
+        {
+            "id": 1,
+            "name": "Pieux Gare Hay Reyad 11-2024"
+        },
+        {
+            "id": 2,
+            "name": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+        },
+        {
+            "id": 3,
+            "name": "Dépôt FOSP"
+        },
+        {
+            "id": 4,
+            "name": "Embellissement du pont rail ONCF sur oued Bouregreg 01-2024"
+        },
+        {
+            "id": 5,
+            "name": "BU FOSP_Structures métalliques & Appontements Bouregreg"
+        },
+        {
+            "id": 6,
+            "name": "Quai OCP SAFI / Travaux colonnes ballastées offshore"
+        },
+        {
+            "id": 7,
+            "name": "Port NWM"
+        },
+        {
+            "id": 8,
+            "name": "SGTM"
+        },
+        {
+            "id": 9,
+            "name": "CB_Quai OCP_SAFI"
+        }
+    ],
+    "profile": {
+        "name": "typicode"
+    }
+}

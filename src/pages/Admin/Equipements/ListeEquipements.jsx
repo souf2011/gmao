@@ -6,51 +6,47 @@ import { PiDotsThreeOutlineVerticalLight } from "react-icons/pi";
 import { Link } from 'react-router-dom';
 import Pagination from '../../../components/Pagination';
 import ConfirmationDelete from '../../../components/ConfirmationDelete';
+import axios from 'axios';
+import Sucess from '../../../components/sucess';
 
 function ListeEquipements() {
 
   const [equipements, setEquipements] = useState([]);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState("");
 
-  // --------------------start Data--------------------->
+  // --------------------fetch Data--------------------->
   useEffect(() => {
-    // utilise fack data apres change par api 
-    const fetchData = () => {
-      const data = [
-        { id: "#6554", Nom: "OEQT-M7", Categorie: "Chimique", N_Serie: "CHE-98B6C7V8", Emplacement: "G7-R5-S4", Garantie: "2030-09-30", status: "En Cour" },
-        { id: "#6554", Nom: "OEQT-M7", Categorie: "Chimique", N_Serie: "CHE-98B6C7V8", Emplacement: "G7-R5-S4", Garantie: "2030-09-30", status: "En Cour" },
-        { id: "#6554", Nom: "OEQT-M7", Categorie: "Chimique", N_Serie: "CHE-98B6C7V8", Emplacement: "G7-R5-S4", Garantie: "2030-09-30", status: "En Cour" },
-        { id: "#6554", Nom: "OEQT-M7", Categorie: "Chimique", N_Serie: "CHE-98B6C7V8", Emplacement: "G7-R5-S4", Garantie: "2030-09-30", status: "En Cour" },
-        { id: "#6554", Nom: "OEQT-M7", Categorie: "Chimique", N_Serie: "CHE-98B6C7V8", Emplacement: "G7-R5-S4", Garantie: "2030-09-30", status: "En Cour" },
-        { id: "#6554", Nom: "OEQT-M7", Categorie: "Chimique", N_Serie: "CHE-98B6C7V8", Emplacement: "G7-R5-S4", Garantie: "2030-09-30", status: "En Cour" },
-        { id: "#6555", Nom: "OEQT-M8", Categorie: "Instrumentation", N_Serie: "INS-56A3B2Y7", Emplacement: "H8-R6-S2", Garantie: "2026-12-05", status: "Terminé" },
-        { id: "#6555", Nom: "OEQT-M8", Categorie: "Instrumentation", N_Serie: "INS-56A3B2Y7", Emplacement: "H8-R6-S2", Garantie: "2026-12-05", status: "Terminé" },
-        { id: "#6555", Nom: "OEQT-M8", Categorie: "Instrumentation", N_Serie: "INS-56A3B2Y7", Emplacement: "H8-R6-S2", Garantie: "2026-12-05", status: "Terminé" },
-        { id: "#6555", Nom: "OEQT-M8", Categorie: "Instrumentation", N_Serie: "INS-56A3B2Y7", Emplacement: "H8-R6-S2", Garantie: "2026-12-05", status: "Terminé" },
-        { id: "#6555", Nom: "OEQT-M8", Categorie: "Instrumentation", N_Serie: "INS-56A3B2Y7", Emplacement: "H8-R6-S2", Garantie: "2026-12-05", status: "Terminé" },
-        { id: "#6555", Nom: "OEQT-M8", Categorie: "Instrumentation", N_Serie: "INS-56A3B2Y7", Emplacement: "H8-R6-S2", Garantie: "2026-12-05", status: "Terminé" },
-      ];
-
-      setEquipements(data);
+    const fetchData = async () => {
+      try {
+        const response = await axios.get('http://localhost:3000/equipements');
+        setEquipements(response.data);
+      } catch (err) {
+        console.error('Erreur lors de la requête :', err);
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
     };
 
     fetchData();
-  }, []);
+  }, [equipements]);
   // --------------------end Data--------------------->
 
-      // -------------------confirmation------------------------>
-      const [afficheConfirme, setAfficheConfirme] = useState(false);
-      const handleDeleteClick = () => {
-          setAfficheConfirme(true);
-      };
-      const confirmDelete = () => {
-          setAfficheConfirme(false);
-      };
-      const cancelDelete = () => {
-          setAfficheConfirme(false);
-      };
-      // ------------------end-confirmation------------------------>
-  
-  
+  // -------------------confirmation------------------------>
+  const [afficheConfirme, setAfficheConfirme] = useState(false);
+  const handleDeleteClick = () => {
+    setAfficheConfirme(true);
+  };
+  const confirmDelete = () => {
+    setAfficheConfirme(false);
+  };
+  const cancelDelete = () => {
+    setAfficheConfirme(false);
+  };
+  // ------------------end-confirmation------------------------>
+
+
 
 
   // ------------------pagination----------------------->
@@ -78,7 +74,6 @@ function ListeEquipements() {
     <>
       <Header />
       <div className='container'>
-
         <div className='container_header'>
           <div className='container_header_right'>
             <h1 className='container_title'>Liste des équipements</h1>
@@ -89,6 +84,7 @@ function ListeEquipements() {
             <Link to={'/admin/equipements/AjouterEquipement'} className='btn_link'><span><FaPlus /></span> Ajouter un équipement</Link>
           </div>
         </div>
+
 
         <div className="container_content">
           <div className="filter_table">
@@ -108,37 +104,46 @@ function ListeEquipements() {
           <table className="table">
             <thead className="table-header">
               <tr>
-                <th>ID</th>
-                <th>Nom</th>
+                <th>Equipement Nom</th>
                 <th>Catégorie</th>
                 <th>N° Série</th>
                 <th>Emplacement</th>
-                <th>Garantie</th>
+                <th>Compteur</th>
                 <th>Statut</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody className="table-body">
-              {lignesAffichees.map((elm, i) => (
-                <tr key={i}>
-                  <td>{elm.id}</td>
-                  <td>{elm.Nom}</td>
-                  <td>{elm.Categorie}</td>
-                  <td>{elm.N_Serie}</td>
-                  <td>{elm.Emplacement}</td>
-                  <td>{elm.Garantie}</td>
-                  <td>
-                    <span className={`status ${elm.status === 'En Cour' ? 'en_cour' : 'termine'}`}>
-                      {elm.status}
-                    </span>
+              {loading ?
+                <tr className="border-b hover:bg-gray-50 transition duration-200">
+                  <td colSpan={7} className="px-4 py-2">
+                    Chargement des Equipements...
                   </td>
-                  <td className='table_action'>
-                    <span><FaPenToSquare /></span>
-                    <button  onClick={() => handleDeleteClick(elm)}>  <span><FaRegTrashAlt /></span></button>
-                    <span><PiDotsThreeOutlineVerticalLight /></span>
-                  </td>
-                </tr>
-              ))}
+                </tr> : lignesAffichees.length > 0 ? lignesAffichees.map((elm, i) => (
+                  <tr key={i}>
+                    <td>{elm.id} {elm.Nom}</td>
+                    <td>{elm.Categorie}</td>
+                    <td>{elm.N_Serie}</td>
+                    <td>{elm.Emplacement}</td>
+                    <td>{elm.Compteur}</td>
+                    <td>
+                      <span className={`status ${elm.status === 'En Cour' ? 'en_cour' : 'termine'}`}>
+                        {elm.status}
+                      </span>
+                    </td>
+                    <td className='table_action'>
+                      <span><FaPenToSquare /></span>
+                      <button onClick={() => handleDeleteClick(elm)}>  <span><FaRegTrashAlt /></span></button>
+                      <span><PiDotsThreeOutlineVerticalLight /></span>
+                    </td>
+                  </tr>
+                )) :
+                  <tr>
+                    <td colSpan={8}>
+                      aucun Equipements trouver !
+                    </td>
+                  </tr>
+              }
 
             </tbody>
           </table>
@@ -153,13 +158,13 @@ function ListeEquipements() {
           MaxRows={MaxRows}
           totalItems={equipements.length}
         />
-            {/* ----------------componant ConfirmationDelete--------------------- */}
+        {/* ----------------componant ConfirmationDelete--------------------- */}
 
-            <ConfirmationDelete
-                    affiche={afficheConfirme}
-                    onCancel={cancelDelete}
-                    onConfirm={confirmDelete}
-                />
+        <ConfirmationDelete
+          affiche={afficheConfirme}
+          onCancel={cancelDelete}
+          onConfirm={confirmDelete}
+        />
       </div >
 
     </>

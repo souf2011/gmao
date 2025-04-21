@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Header from "../../../../components/Header";
-import { FaPlus, FaSearch, FaRegTrashAlt } from "react-icons/fa";
+import { FaPlus, FaSearch, FaRegTrashAlt, FaChevronLeft } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";
 import { PiDotsThreeOutlineVerticalLight } from "react-icons/pi";
 import { Link } from 'react-router-dom';
@@ -8,10 +8,14 @@ import mecaniqueImg from "../../../../assets/images/mecanique.png";
 import Pagination from "../../../../components/Pagination";
 
 function ListeCategorie() {
+  // -------------------function de retour----------------->
+  const Retour = () => {
+    window.history.back();
+  }
   const [currentPage, setCurrentPage] = useState(1);
   const MaxRows = 4;
 
- 
+
   const initialCategories = [
     { nom: 'Mécanique & Machine', description: 'Regroupe l\'ensemble des équipements mécaniques...' },
     { nom: 'Mécanique & Machine', description: 'Regroupe l\'ensemble des équipements mécaniques...' },
@@ -32,6 +36,8 @@ function ListeCategorie() {
       <div className="container_header_cat">
         <div className="container_header_right_cat">
           <h1 className="container_title">Liste des Catégories</h1>
+          <span className="retour" onClick={Retour}><FaChevronLeft /> retour</span>
+
         </div>
         <div className="container_header_left_cat">
           <Link to="/admin/equipements/catégorie/AjouterCatégorie" className="btn_link_cat">
