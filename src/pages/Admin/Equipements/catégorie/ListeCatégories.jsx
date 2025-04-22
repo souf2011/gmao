@@ -90,12 +90,7 @@ function ListeCategorie() {
               <FaSearch className="search_icon" />
             </label>
           </div>
-          <div className="select_filter_table">
-            <select>
-              <option>Status : Tous</option>
-              <option>Mécanique & Machine</option>
-            </select>
-          </div>
+          
         </div>
 
         <table className="table-cat">

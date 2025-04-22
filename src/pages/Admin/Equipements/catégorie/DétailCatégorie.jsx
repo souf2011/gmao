@@ -5,8 +5,7 @@ import { FaRegTrashAlt, FaChevronLeft } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
-import mecaniqueImg from "../../../../assets/images/mecanique.png";  
-
+import mecaniqueImg from '../../../../assets/images/mecanique.png'; 
 function DétailCatégorie() {
   const { id } = useParams(); 
   const [categorie, setCategorie] = useState(null);
@@ -14,10 +13,9 @@ function DétailCatégorie() {
   const [categoryToDelete, setCategoryToDelete] = useState(null);
 
   useEffect(() => {
-   
+    
     axios.get(`http://localhost:3000/categories/${id}`)
       .then(res => {
-        
         if (res.data) {
           setCategorie(res.data); 
         } else {
@@ -43,7 +41,9 @@ function DétailCatégorie() {
   const cancelDelete = () => setAfficheConfirme(false);
   const handleRetour = () => window.history.back(); 
 
- 
+  if (!categorie) {
+    return <p>Chargement de la catégorie...</p>; 
+  }
 
   return (
     <>
