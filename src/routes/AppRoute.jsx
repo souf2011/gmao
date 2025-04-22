@@ -4,10 +4,12 @@ import AdminLayout from '../layouts/AdminLayout';
 import Dashboard from '../pages/Admin/Dashboard';
 import Equipements from '../pages/admin/Equipements/ListeEquipements';
 import AjouterEquipement from '../pages/admin/Equipements/AjouterEquipement';
-import Intervenants from '../pages/admin/Intervenants/ListeIntervenants';
+import Intervenants from '../pages/Admin/Intervenants/ListeIntervenants';
 import Interventions from '../pages/admin/Interventions/ListeInterventions';
 import ListeCatégories from '../pages/Admin/Equipements/catégorie/ListeCatégories';
 import AjouterCatégorie from '../pages/admin/equipements/catégorie/AjouterCatégorie';
+import DétailCatégorie from '../pages/Admin/Equipements/catégorie/DétailCatégorie';
+import ModifierCategorie from '../pages/Admin/Equipements/catégorie/ModifierCatégorie';
 // ------------------utilisateur routes ------------>
 // import UserLayout from '../layouts/UserLayout';
 // import Home from '../pages/user/Home';
@@ -30,6 +32,8 @@ function AppRoute() {
                 <Route path="equipements/AjouterEquipement" element={<AjouterEquipement />} />
                 <Route path="equipements/catégorie/ListeCatégories" element={<ListeCatégories />} />
                 <Route path="equipements/catégorie/AjouterCatégorie" element={<AjouterCatégorie />} />
+                <Route path="equipements/catégorie/:id" element={<DétailCatégorie />} />
+                <Route path="equipements/catégorie/Modifier/:id" element={<ModifierCategorie />} />
                 <Route path="interventions" element={<Interventions />} />
 
                 {/* ------------------Intervenant------------------ */}
