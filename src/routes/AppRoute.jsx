@@ -6,8 +6,8 @@ import Equipements from '../pages/admin/Equipements/ListeEquipements';
 import AjouterEquipement from '../pages/admin/Equipements/AjouterEquipement';
 import Intervenants from '../pages/admin/Intervenants/ListeIntervenants';
 import Interventions from '../pages/admin/Interventions/ListeInterventions';
-import ListeCatégories from '../pages/Admin/Equipements/catégorie/ListeCatégories';
-import AjouterCatégorie from '../pages/admin/equipements/catégorie/AjouterCatégorie';
+import ListeCatégories from '../pages/Admin/PlusOptions/catégorie/ListeCatégories';
+import AjouterCatégorie from '../pages/admin/PlusOptions/catégorie/AjouterCatégorie';
 // ------------------utilisateur routes ------------>
 // import UserLayout from '../layouts/UserLayout';
 // import Home from '../pages/user/Home';
@@ -19,6 +19,7 @@ import Login from '../pages/Login';
 import NotFound from '../pages/NotFound';
 import AjouterIntervenant from '../pages/Admin/Intervenants/AjouterIntervenant';
 import ProfileIntervenant from '../pages/Admin/Intervenants/ProfileIntervenant';
+import AjouterDemandeApprovisionnement from '../pages/Admin/Interventions/DemandeApprovisionnement/AjouterDemandeApprovisionnement';
 
 function AppRoute() {
     return (
@@ -28,8 +29,8 @@ function AppRoute() {
                 <Route index element={<Dashboard />} />
                 <Route path="equipements" element={<Equipements />} />
                 <Route path="equipements/AjouterEquipement" element={<AjouterEquipement />} />
-                <Route path="equipements/catégorie/ListeCatégories" element={<ListeCatégories />} />
-                <Route path="equipements/catégorie/AjouterCatégorie" element={<AjouterCatégorie />} />
+                <Route path="PlusOptions/catégorie/" element={<ListeCatégories />} />
+                <Route path="PlusOptions/catégorie/AjouterCatégorie" element={<AjouterCatégorie />} />
                 <Route path="interventions" element={<Interventions />} />
 
                 {/* ------------------Intervenant------------------ */}
@@ -37,6 +38,7 @@ function AppRoute() {
 
                 <Route path="intervenants/AjouterIntervenant" element={<AjouterIntervenant />} />
                 <Route path="intervenants/Intervenant/:id" element={<ProfileIntervenant />} />
+                <Route path="test" element={<AjouterDemandeApprovisionnement />} />
             </Route >
 
 

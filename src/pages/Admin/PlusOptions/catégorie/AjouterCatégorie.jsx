@@ -1,6 +1,5 @@
 import { FaChevronLeft, FaList } from "react-icons/fa";
 import Header from "../../../../components/Header";
-import Sidebare from "../../../../components/Admin/Sidebare";
 import { Link } from "react-router-dom";
 import { IoImageOutline } from "react-icons/io5";
 import { useState } from "react";
@@ -52,7 +51,7 @@ function AjouterCategorie() {
 
                     </div>
                     <div className='container_header_left_cat'>
-                        <Link to="/admin/equipements/catégorie/ListeCatégories" className='btn_link_cat'>
+                        <Link to="/admin/PlusOptions/catégorie/" className='btn_link_cat'>
                             <span><FaList /></span> Liste des Catégories
                         </Link>
                     </div>

@@ -10,13 +10,18 @@
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
     transition: width 0.3s ease;
     z-index: 1000;
+
+}
+
+.sidebare::-webkit-scrollbar {
+    /* display: none; */
 }
 
 .sidebare .sidebare_header {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
     position: relative;
 }
 
@@ -47,7 +52,16 @@
     align-items: center;
     justify-content: space-between;
     height: 85%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
+
+.sidebare .sidebare_content ::-webkit-scrollbar {
+    display: none;
+}
+
 
 .sidebare .sidebare_content .sidebare_content_top,
 .sidebare .sidebare_content .sidebare_content_bottom {
@@ -59,10 +73,11 @@
 
 .sidebare .sidebare_content li {
     width: 100%;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
-.sidebare .sidebare_content li a {
+.sidebare .sidebare_content li a,
+.sidebare .sidebare_content li div {
     text-decoration: none;
     color: #F1F1F1;
     font-size: 14px;
@@ -78,7 +93,8 @@
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.sidebare .sidebare_content li a:hover {
+.sidebare .sidebare_content li a:hover,
+.sidebare .sidebare_content li p:hover {
     background-color: white;
     color: var(--primary-color);
 }
@@ -86,6 +102,10 @@
 .sidebare .sidebare_content li a.active {
     background-color: white;
     color: var(--primary-color);
+}
+
+.menu-arrow.open {
+    transform: rotate(180deg);
 }
 
 .sidebare .sidebare_content li a span {
@@ -107,7 +127,16 @@
     gap: 10px;
 }
 
+.submenu li a {
+    font-size: 12px !important;
+    padding: 8px !important;
+}
 
+.submenu li a:hover {
+    background-color: transparent !important;
+    color: white !important;
+
+}
 
 @media (min-width: 768px) {
 
@@ -116,11 +145,13 @@
         transition: transform 0.3s ease;
     }
 
-    .sidebare.open .sidebare_content li a span+* {
+    .sidebare.open .sidebare_content li a span+*,
+    .sidebare.open .sidebare_content li div span+* {
         display: none;
     }
 
-    .sidebare.open .sidebare_content li a {
+    .sidebare.open .sidebare_content li a,
+    .sidebare.open .sidebare_content li div {
         justify-content: center;
     }
 
@@ -129,12 +160,14 @@
         margin: 0;
     }
 
-    .sidebare.open .sidebare_content li a {
+    .sidebare.open .sidebare_content li a,
+    .sidebare.open .sidebare_content li div {
         padding: 10px;
         border-radius: 15px;
     }
 
-    .sidebare.open .sidebare_content li a span {
+    .sidebare.open .sidebare_content li a span,
+    .sidebare.open .sidebare_content li div span {
         font-size: 20px;
     }
 
@@ -179,11 +212,13 @@
         transition: transform 0.3s ease;
     }
 
-    .sidebare .sidebare_content li a span+* {
+    .sidebare .sidebare_content li a span+*,
+    .sidebare .sidebare_content li div span+* {
         display: none;
     }
 
-    .sidebare .sidebare_content li a {
+    .sidebare .sidebare_content li a,
+    .sidebare .sidebare_content li div {
         justify-content: center;
     }
 
@@ -192,12 +227,14 @@
         margin: 0;
     }
 
-    .sidebare .sidebare_content li a {
+    .sidebare .sidebare_content li a,
+    .sidebare .sidebare_content li div {
         padding: 10px;
         border-radius: 20px;
     }
 
-    .sidebare .sidebare_content li a span {
+    .sidebare .sidebare_content li a span ,
+    .sidebare .sidebare_content li div span {
         font-size: 20px;
     }
 
@@ -210,11 +247,13 @@
         transition: transform 0.3s ease;
     }
 
-    .sidebare.open .sidebare_content li a span+* {
+    .sidebare.open .sidebare_content li a span+*,
+    .sidebare.open .sidebare_content li div span+* {
         display: block;
     }
 
-    .sidebare.open .sidebare_content li a {
+    .sidebare.open .sidebare_content li a,
+    .sidebare.open .sidebare_content li div {
         justify-content: start;
     }
 
@@ -223,12 +262,14 @@
         margin-right: 10px;
     }
 
-    .sidebare.open .sidebare_content li a {
+    .sidebare.open .sidebare_content li a,
+    .sidebare.open .sidebare_content li div {
         padding: 10px;
         border-radius: 15px;
     }
 
-    .sidebare.open .sidebare_content li a span {
+    .sidebare.open .sidebare_content li a span,
+    .sidebare.open .sidebare_content li div span {
         font-size: 14px;
     }
 

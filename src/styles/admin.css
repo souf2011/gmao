@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import "@fontsource/poppins/index.css";
+@import "@fontsource/public-sans/index.css";
 
 :root {
     --body-color: #F2F0EE;
@@ -391,21 +392,23 @@
     border-radius: 0.5rem;
     font-size: 0.875rem;
 }
-.form-item  .searchSelect{
+
+.form-item .searchSelect {
     width: 95%;
     font-size: 0.875rem;
 
 }
+
 .form-item input:focus,
 .form-item select:focus,
-.form-item  .searchSelect:focus,
+.form-item .searchSelect:focus,
 .form-item .input_image:focus {
     outline: none;
     border-color: #3b82f6;
 }
 
-.form-item select , 
-.form-item  .searchSelect{
+.form-item select,
+.form-item .searchSelect {
     background-color: #f9fafb;
 }
 

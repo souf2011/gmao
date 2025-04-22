@@ -40,7 +40,7 @@ function ListeCategorie() {
 
         </div>
         <div className="container_header_left_cat">
-          <Link to="/admin/equipements/catégorie/AjouterCatégorie" className="btn_link_cat">
+          <Link to="/admin/PlusOptions/catégorie/AjouterCatégorie" className="btn_link_cat">
             <span><FaPlus /></span> Ajouter une Catégorie
           </Link>
         </div>

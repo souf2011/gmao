@@ -40,7 +40,7 @@ function FetchEmplacements({ formData, handleChange }) {
                 id="Emplacement"
                 name="Emplacement"
                 options={optionsEmplacement}
-                value={optionsEmplacement.find(option => option.value === formData.Emplacement)}
+                value={optionsEmplacement.find(option => option.value === formData.Emplacement  || '')}
                 onChange={(selectedOption) =>
                     handleChange({ target: { name: 'Emplacement', value: selectedOption.value } })
                 }
