@@ -529,12 +529,121 @@
 .profile_actions .btn_edit,
 .modal-footer .btn_edit {
     background-color: #8B909A;
+
 }
 
 .profile_actions .btn_delete,
 .modal-footer .btn_delete {
     background-color: #ff2428b6;
 }
+
+/* --------------------------DétailCatégorie------------------------- */
+.section_Détail {
+    padding: 60px 50px;
+    width: 100%;
+    display: flex;
+    gap: 6rem;
+}
+
+.section_Détail .section_Détail_left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.Détail_actions .btn_delete {
+
+    background-color: #ff2428b6;
+}
+
+.Détail_actions .btn_edit {
+    background-color: #8B909A;
+}
+
+.section_Détail .section_Détail_left img {
+    width: 150px;
+    object-fit: cover;
+}
+
+.Détail_actions {
+    display: flex;
+    gap: 10px;
+}
+
+.Détail_actions button,
+.modal-footer button {
+    padding: 8px 10px;
+    color: white;
+    border: none;
+    font-size: 0.8rem;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.container_Détail_cat {
+    margin: 2rem auto;
+    font-size: 0.9rem;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 0.625rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.description_container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+    color: var(--tertiary-color);
+}
+
+.Détail_actions .btn_edit {
+    padding: 8px 10px;
+    color: white;
+    border: none;
+    font-size: 0.8rem;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.description_header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: var(--tertiary-color);
+    font-size: 0.9rem;
+
+}
+
+.description_icon {
+    margin-left: 40px;
+    color: #8B909A;
+    font-size: 0.9rem;
+}
+
+.description_text {
+    color: #000;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.section_Détail_right {
+    flex: 1;
+    padding-top: 20px;
+}
+
+
+
+
+
 
 /* --------------------------liste-catégorie-styles------------------------- */
 .container_content-cat {
@@ -613,7 +722,6 @@
     padding: 2px 16px;
 
 }
-
 
 
 
