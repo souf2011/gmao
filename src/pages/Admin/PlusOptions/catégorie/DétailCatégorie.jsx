@@ -66,7 +66,7 @@ function DétailCatégorie() {
                   <h2>{categorie.nom}</h2>
                 </div>
                 <div className="Détail_actions">
-                  <Link to={`/admin/equipements/catégorie/modifier/${categorie.id}`} className="btn_edit">
+                  <Link to={`/admin/PlusOptions/catégorie/Modifier/${categorie.id}`} className="btn_edit">
                     <span><FaPenToSquare /></span>Modifier
                   </Link>
                   <button 
