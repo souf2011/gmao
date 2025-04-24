@@ -19,7 +19,7 @@ function AjouterDemandeApprovisionnement() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:8000/api/equipements', { equipements });
+            await axios.post('http://localhost:3000/equipements', { equipements });
             alert('Données insérées !');
         } catch (error) {
             console.error(error);

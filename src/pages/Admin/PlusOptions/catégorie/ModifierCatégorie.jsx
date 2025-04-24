@@ -91,7 +91,7 @@ function ModifierCategorie() {
             <span className="retour" onClick={Retour}><FaChevronLeft /> retour</span>
           </div>
           <div className='container_header_left_cat'>
-            <Link to="/admin/PlusOptions/catégorie/ListeCatégories" className='btn_link_cat'>
+            <Link to="/admin/PlusOptions/catégorie/" className='btn_link_cat'>
               <span><FaList /></span> Liste des Catégories
             </Link>
           </div>

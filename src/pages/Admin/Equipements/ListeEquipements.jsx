@@ -8,6 +8,10 @@ import Pagination from '../../../components/Pagination';
 import ConfirmationDelete from '../../../components/ConfirmationDelete';
 import axios from 'axios';
 import Sucess from '../../../components/sucess';
+import FilterTable from '../../../components/FilterTable';
+import useFiltragePagination from '../../../hookes/PaginationFiltrage';
+import ExportButtons from '../../../components/ExportButtons';
+
 
 function ListeEquipements() {
 
@@ -49,19 +53,18 @@ function ListeEquipements() {
 
 
 
-  // ------------------pagination----------------------->
-  const [currentPage, setCurrentPage] = useState(1);
-  const MaxRows = 4;
-
-  const totalPages = Math.ceil(equipements.length / MaxRows);
-  const paginate = (pageNumber) => {
-    setCurrentPage(pageNumber);
-  };
-  const dernierIndex = currentPage * MaxRows;
-  const premierIndex = dernierIndex - MaxRows;
-  const lignesAffichees = equipements.slice(premierIndex, dernierIndex);
-
-  // -----------------end-pagination----------------------->
+  // -----------------------import hook pagination avec filtrage ---------------->
+  const {
+    selectedType,
+    selectedValue,
+    handleFilterChange,
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    lignesAffichees,
+    filteredData,
+    maxRows
+  } = useFiltragePagination(equipements, 4);
 
 
 
@@ -86,24 +89,24 @@ function ListeEquipements() {
 
 
         <div className="container_content">
-          <div className="filter_table">
-            <div className="search">
-              <input type="text" id="search" name="search" placeholder="Rechercher un équipement" className="search_input" />
-              <label htmlFor="search" className="search_label"> <FaSearch className="search_icon" />  </label>
-            </div>
-            <div className="select_filter_table">
-              <select >
-                <option>Tout</option>
-                <option>En cours</option>
-                <option>Terminé</option>
-              </select>
-            </div>
+          <div className="exportFiltrage">
+            <FilterTable
+              filterOptions={['Categorie', 'Emplacement', 'status']}
+              data={equipements}
+              onFilterChange={handleFilterChange}
+            />
+            <ExportButtons
+              data={lignesAffichees}
+              fileName="Liste des Equipements"
+              columns={["Equipement", "Categorie", "N_Serie", "Emplacement", "Compteur", "status"]}
+            />
           </div>
+
 
           <table className="table">
             <thead className="table-header">
               <tr>
-                <th>Equipement Nom</th>
+                <th>Equipement</th>
                 <th>Catégorie</th>
                 <th>N° Série</th>
                 <th>Emplacement</th>
@@ -120,7 +123,7 @@ function ListeEquipements() {
                   </td>
                 </tr> : lignesAffichees.length > 0 ? lignesAffichees.map((elm, i) => (
                   <tr key={i}>
-                    <td>{elm.id} {elm.Nom}</td>
+                    <td>{elm.Equipement}</td>
                     <td>{elm.Categorie}</td>
                     <td>{elm.N_Serie}</td>
                     <td>{elm.Emplacement}</td>
@@ -131,15 +134,15 @@ function ListeEquipements() {
                       </span>
                     </td>
                     <td className='table_action'>
-                      <span><FaPenToSquare /></span>
-                      <button onClick={() => handleDeleteClick(elm)}>  <span><FaRegTrashAlt /></span></button>
+                    <Link to={`/admin/equipements/ModifierEquipement/${elm.id}`}> <span><FaPenToSquare /></span> </Link>
+                    <button onClick={() => handleDeleteClick(elm)}>  <span><FaRegTrashAlt /></span></button>
                       <span><PiDotsThreeOutlineVerticalLight /></span>
                     </td>
                   </tr>
                 )) :
                   <tr>
-                    <td colSpan={8}>
-                      aucun Equipements trouver !
+                    <td colSpan={4} style={{ padding: 12 }}>
+                      aucune Equipement trouvée
                     </td>
                   </tr>
               }
@@ -153,9 +156,9 @@ function ListeEquipements() {
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}
-          paginate={paginate}
-          MaxRows={MaxRows}
-          totalItems={equipements.length}
+          paginate={setCurrentPage}
+          maxRows={maxRows}
+          totalItems={filteredData.length}
         />
         {/* ----------------componant ConfirmationDelete--------------------- */}
 

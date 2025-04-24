@@ -1,23 +1,35 @@
-import React, { useState, useEffect } from 'react'; 
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Header from "../../../../components/Header";
 import { FaPlus, FaSearch, FaRegTrashAlt, FaChevronLeft } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";
 import { PiDotsThreeOutlineVerticalLight } from "react-icons/pi";
 import { Link } from 'react-router-dom';
-import mecaniqueImg from "../../../../assets/images/mecanique.png";  
+import mecaniqueImg from "../../../../assets/images/mecanique.png";
 import Pagination from "../../../../components/Pagination";
 import ConfirmationDelete from '../../../../components/ConfirmationDelete';
+import FilterTable from '../../../../components/FilterTable';
+import useFiltragePagination from '../../../../hookes/PaginationFiltrage';
+import ExportButtons from '../../../../components/ExportButtons';
 
 function ListeCategorie() {
   const [categories, setCategories] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
-  const MaxRows = 4;
   const [afficheConfirme, setAfficheConfirme] = useState(false);
   const [categoryToDelete, setCategoryToDelete] = useState(null);
 
   const Retour = () => window.history.back();
+
+
+
+
+
+
+
+
+
+  // -----------------------------fetch data categories ----------------->
+
 
   useEffect(() => {
     const fetchData = async () => {
@@ -32,15 +44,9 @@ function ListeCategorie() {
     fetchData();
   }, []);
 
-  const filteredCategories = categories.filter(cat =>
-    cat.nom.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    cat.description.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
-  const totalItems = filteredCategories.length;
-  const totalPages = Math.ceil(totalItems / MaxRows);
-  const paginate = (pageNumber) => setCurrentPage(pageNumber);
-  const currentItems = filteredCategories.slice((currentPage - 1) * MaxRows, currentPage * MaxRows);
+
+  // --------------------------delete avce confirmation------------------------>
 
   const handleDeleteClick = (category) => {
     setCategoryToDelete(category);
@@ -56,8 +62,20 @@ function ListeCategorie() {
       console.error('Erreur lors de la suppression :', error);
     }
   };
-
   const cancelDelete = () => setAfficheConfirme(false);
+
+  // -----------------------import hook pagination avec filtrage ---------------->
+  const {
+    selectedType,
+    selectedValue,
+    handleFilterChange,
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    lignesAffichees,
+    filteredData,
+    maxRows
+  } = useFiltragePagination(categories, 4);
 
   return (
     <>
@@ -75,22 +93,18 @@ function ListeCategorie() {
       </div>
 
       <div className="container_content-cat">
-        <div className="filter_table">
-          <div className="search">
-            <input
-              type="text"
-              id="search"
-              name="search"
-              placeholder="Rechercher une catégorie"
-              className="search_input"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-            <label htmlFor="search" className="search_label">
-              <FaSearch className="search_icon" />
-            </label>
-          </div>
-          
+        <div className="exportFiltrage">
+          {/* filtrage choiser type de filtre */}
+          <FilterTable
+            filterOptions={[]}
+            data={categories}
+            onFilterChange={handleFilterChange}
+          />
+          <ExportButtons
+            data={lignesAffichees}
+            fileName="Liste des Categries"
+            columns={["nom", "description"]}
+          />
         </div>
 
         <table className="table-cat">
@@ -103,7 +117,7 @@ function ListeCategorie() {
             </tr>
           </thead>
           <tbody className="table-body-cat">
-            {currentItems.map((elm) => (
+            {lignesAffichees.length > 0 ? lignesAffichees.map((elm) => (
               <tr key={elm.id}>
                 <td className="td_with_image">
                   <img src={mecaniqueImg} alt="Catégorie" className="categorie_image" />
@@ -122,16 +136,22 @@ function ListeCategorie() {
                   </Link>
                 </td>
               </tr>
-            ))}
+            )) :
+              <tr>
+                <td colSpan={4} style={{ padding: 12 }}>
+                  aucune catégorie trouvée
+                </td>
+              </tr>
+            }
           </tbody>
         </table>
 
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}
-          paginate={paginate}
-          MaxRows={MaxRows}
-          totalItems={totalItems}
+          paginate={setCurrentPage}
+          maxRows={maxRows}
+          totalItems={filteredData.length}
         />
       </div>
 

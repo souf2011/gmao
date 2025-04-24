@@ -32,7 +32,7 @@ function AjouterEquipement() {
         e.preventDefault();
         if (etape === 1) {
             const requiredInputs = [
-                'Nom_Equipement',
+                'Code_Equipement',
                 'Categorie_Equipement',
 
             ];
@@ -95,8 +95,8 @@ function AjouterEquipement() {
                                 <div className="first_partie_form">
                                     <div className="form-grid">
                                         <div className="form-item">
-                                            <label htmlFor="Nom_Equipement">Nom de l'équipement </label>
-                                            <input type="text" id="Nom_Equipement" name="Nom_Equipement" placeholder="Saisir le nom" value={formData.Nom_Equipement || ''} onChange={handleChange} required />
+                                            <label htmlFor="Code_Equipement">Code l'équipement </label>
+                                            <input type="text" id="Code_Equipement" name="Code_Equipement" placeholder="Saisir le Code Equipement" value={formData.Code_Equipement || ''} onChange={handleChange} required />
                                         </div>
                                         <div className="form-item">
                                             <label htmlFor="Categorie_Equipement">Catégorie Equipement  </label>

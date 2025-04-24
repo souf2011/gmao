@@ -1,19 +1,18 @@
 import React from 'react';
-import { FaChevronLeft } from "react-icons/fa";
-import { FaChevronRight } from "react-icons/fa";
-import '../styles/pagination.css'
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import '../styles/pagination.css';
 
+const Pagination = ({ currentPage, totalPages, paginate, totalItems, maxRows }) => {
+    if (totalPages === 0) return null;
 
-const Pagination = ({ currentPage, totalPages, paginate, totalItems, MaxRows }) => {
+    const debut = (currentPage - 1) * maxRows + 1;
+    const fin = Math.min(currentPage * maxRows, totalItems);
 
-    const debut = (currentPage - 1) * MaxRows + 1;
-    const fin = Math.min(currentPage * MaxRows, totalItems);
     return (
         <div className="pagination">
             <div className="showing-items">
-                Showing <span className="items-count">{debut}-{fin}</span> of <span className="total-items">{totalItems}</span>
+                Affichage <span className="items-count">{debut}-{fin}</span> sur <span className="total-items">{totalItems}</span>
             </div>
-
 
             <div className="btn_pagination">
                 <button onClick={() => paginate(currentPage - 1)} disabled={currentPage === 1}>
@@ -21,7 +20,7 @@ const Pagination = ({ currentPage, totalPages, paginate, totalItems, MaxRows }) 
                 </button>
                 {[...Array(totalPages)].map((_, index) => (
                     <button
-                        key={index + 1}
+                        key={index}
                         onClick={() => paginate(index + 1)}
                         className={currentPage === index + 1 ? "active" : ""}
                     >

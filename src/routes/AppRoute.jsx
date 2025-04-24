@@ -22,6 +22,9 @@ import NotFound from '../pages/NotFound';
 import AjouterIntervenant from '../pages/Admin/Intervenants/AjouterIntervenant';
 import ProfileIntervenant from '../pages/Admin/Intervenants/ProfileIntervenant';
 import AjouterDemandeApprovisionnement from '../pages/Admin/Interventions/DemandeApprovisionnement/AjouterDemandeApprovisionnement';
+import Test from '../pages/Test';
+import Modifierintervenant from '../pages/Admin/Intervenants/Modifierintervenant';
+import ModifierEquipement from '../pages/Admin/Equipements/ModifierEquipement';
 
 function AppRoute() {
     return (
@@ -31,6 +34,7 @@ function AppRoute() {
                 <Route index element={<Dashboard />} />
                 <Route path="equipements" element={<Equipements />} />
                 <Route path="equipements/AjouterEquipement" element={<AjouterEquipement />} />
+                <Route path="equipements/ModifierEquipement/:id" element={<ModifierEquipement />} />
 
 
 
@@ -47,9 +51,12 @@ function AppRoute() {
                 {/* ------------------Intervenant------------------ */}
                 <Route path="intervenants" element={<Intervenants />} />
                 <Route path="intervenants/AjouterIntervenant" element={<AjouterIntervenant />} />
+                <Route path="intervenants/Modifierintervenant/:id" element={<Modifierintervenant />} />
                 <Route path="intervenants/Intervenant/:id" element={<ProfileIntervenant />} />
-                <Route path="test" element={<AjouterDemandeApprovisionnement />} />
+                {/* <Route path="test" element={<AjouterDemandeApprovisionnement />} /> */}
             </Route >
+            <Route path="test" element={<Test />} />
+
 
 
             {/* ------------------Partie Routes de utilisateur------------------- */}

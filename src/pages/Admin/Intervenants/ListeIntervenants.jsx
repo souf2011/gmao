@@ -1,64 +1,82 @@
 import React, { useEffect, useState } from 'react';
 import Header from '../../../components/Header';
-import { FaList, FaPlus, FaSearch, FaRegTrashAlt } from "react-icons/fa";
+import { FaPlus, FaRegTrashAlt } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";
 import { PiDotsThreeOutlineVerticalLight } from "react-icons/pi";
-import { Link, Links } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import Pagination from '../../../components/Pagination';
 import ConfirmationDelete from '../../../components/ConfirmationDelete';
+import axios from 'axios';
+import FilterTable from '../../../components/FilterTable';
+import useFiltragePagination from '../../../hookes/PaginationFiltrage';
+import ExportButtons from '../../../components/ExportButtons';
 
 
 function ListeIntervenants() {
     const [intervenants, setIntervenants] = useState([]);
-    // --------------------start Data--------------------->
+    const [afficheConfirme, setAfficheConfirme] = useState(false);
+    const [intervenantDelete, setIntervenantDelete] = useState(null);
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(true);
+
+
+
+
+    // --------------------fetch Data---------------------> 
     useEffect(() => {
-        // utilise fack data apres change par api 
-        const fetchData = () => {
-            const data = [
-                { id: 1, Nom: "AIT DOUCH Othmane", Poste: "Chef de projet", contrat: "CDI", email: "Othmanedouch@gmail.com", Telephone: "0662247107" },
-                { id: 2, Nom: "AIT DOUCH Othmane", Poste: "Chef de projet", contrat: "CDI", email: "Othmanedouch@gmail.com", Telephone: "0662247107" },
-                { id: 3, Nom: "AIT DOUCH Othmane", Poste: "Chef de projet", contrat: "CDI", email: "Othmanedouch@gmail.com", Telephone: "0662247107" },
-                { id: 4, Nom: "AIT DOUCH Othmane", Poste: "Chef de projet", contrat: "CDI", email: "Othmanedouch@gmail.com", Telephone: "0662247107" },
-                { id: 5, Nom: "AIT DOUCH Othmane", Poste: "Chef de projet", contrat: "CDI", email: "Othmanedouch@gmail.com", Telephone: "0662247107" },
-                { id: 6, Nom: "AIT DOUCH Othmane", Poste: "Chef de projet", contrat: "CDI", email: "Othmanedouch@gmail.com", Telephone: "0662247107" },
-                { id: 7, Nom: "AIT DOUCH Othmane", Poste: "Chef de projet", contrat: "CDI", email: "Othmanedouch@gmail.com", Telephone: "0662247107" },
-                { id: 8, Nom: "AIT DOUCH Othmane", Poste: "Chef de projet", contrat: "CDI", email: "Othmanedouch@gmail.com", Telephone: "0662247107" },
-                { id: 9, Nom: "AIT DOUCH Othmane", Poste: "Chef de projet", contrat: "CDI", email: "Othmanedouch@gmail.com", Telephone: "0662247107" },
-            ];
-
-            setIntervenants(data);
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://localhost:3000/intervenants');
+                setIntervenants(response.data);
+            } catch (err) {
+                console.error('Erreur lors de la requête :', err);
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
         };
-
         fetchData();
     }, []);
-    // --------------------end Data--------------------->
+
+
 
 
     // -------------------confirmation------------------------>
-    const [afficheConfirme, setAfficheConfirme] = useState(false);
-    const handleDeleteClick = () => {
+    const handleDeleteClick = (intervenant) => {
+        setIntervenantDelete(intervenant);
         setAfficheConfirme(true);
     };
-    const confirmDelete = () => {
-        setAfficheConfirme(false);
-    };
-    const cancelDelete = () => {
-        setAfficheConfirme(false);
+    const cancelDelete = () => setAfficheConfirme(false);
+
+    const confirmDelete = async () => {
+        try {
+            if (intervenantDelete) {
+                await axios.delete(`http://localhost:3000/intervenants/${intervenantDelete.id}`);
+                setIntervenants(intervenants.filter(elm => elm.id !== intervenantDelete.id));
+                setAfficheConfirme(false);
+            }
+        } catch (error) {
+            console.error('Erreur lors de la suppression :', error);
+        }
     };
     // ------------------end-confirmation------------------------>
 
 
-    // --------------------pagination------------------>
-    const [currentPage, setCurrentPage] = useState(1);
-    const MaxRows = 4;
-    const totalPages = Math.ceil(intervenants.length / MaxRows);
-    const paginate = (pageNumber) => {
-        setCurrentPage(pageNumber);
-    };
-    const dernierIndex = currentPage * MaxRows;
-    const premierIndex = dernierIndex - MaxRows;
-    const lignesAffichees = intervenants.slice(premierIndex, dernierIndex);
-    // --------------------end pagination------------------>
+
+
+
+    // -----------------------import hook pagination avec filtrage ---------------->
+    const {
+        selectedType,
+        selectedValue,
+        handleFilterChange,
+        currentPage,
+        setCurrentPage,
+        totalPages,
+        lignesAffichees,
+        filteredData,
+        maxRows
+    } = useFiltragePagination(intervenants, 4);
 
 
 
@@ -66,89 +84,84 @@ function ListeIntervenants() {
         <>
             <Header />
             <div className='container'>
-
                 <div className='container_header'>
                     <div className='container_header_right'>
                         <h1 className='container_title'>Liste des intervenants</h1>
                         <p className='container_subtitle'>Gestion des profils des intervenants actifs</p>
                     </div>
                     <div className='container_header_left'>
-                        <Link to={'/admin/Intervenants/AjouterIntervenant'} className='btn_link'><span><FaPlus /></span> Ajouter  un Intervenant</Link>
+                        <Link to={'/admin/Intervenants/AjouterIntervenant'} className='btn_link'><span><FaPlus /></span> Ajouter un Intervenant</Link>
                     </div>
                 </div>
 
                 <div className="container_content">
-                    <div className="filter_table">
-                        <div className="search">
-                            <input type="text" id="search" name="search" placeholder="Rechercher un Intervenant" className="search_input" />
-                            <label htmlFor="search" className="search_label"> <FaSearch className="search_icon" />  </label>
-                        </div>
-                        <div className="select_filter_table">
-                            <select >
-                                <option value="">Tous</option>
-                                <option value="Chef de projet">Chef de projet</option>
-                                <option value="Responsable marketing">Responsable marketing</option>
-                                <option value="Développeur full-stack">Développeur full-stack</option>
-                                <option value="Architecte">Architecte</option>
-                                <option value="Comptable">Comptable</option>
-                                <option value="Directeur général">Directeur général</option>
-                                <option value="Ingénieur qualité">Ingénieur qualité</option>
-                                <option value="Responsable des ressources humaines">Responsable des ressources humaines</option>
-                            </select>
-                        </div>
+
+                    <div className="exportFiltrage">
+                        {/* filtrage choiser type de filtre */}
+                        <FilterTable
+                            filterOptions={['Poste', 'Service']}
+                            data={intervenants}
+                            onFilterChange={handleFilterChange}
+                        />
+                        <ExportButtons
+                            data={lignesAffichees}
+                            fileName="Liste des Intervenants"
+                            columns={["Nom_intervenant", "Poste", "Service", "Email", "Telephone"]}
+                        />
                     </div>
 
                     <table className="table">
                         <thead className="table-header">
                             <tr>
-                                <th> Nom complet</th>
+                                <th>Nom complet</th>
                                 <th>Poste</th>
-                                <th>Type Contrat</th>
+                                <th>Service</th>
                                 <th>E-mail</th>
-                                <th>Télephone</th>
+                                <th>Téléphone</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody className="table-body">
-                            {lignesAffichees.map((elm, i) => (
+                            {lignesAffichees.length > 0 ? lignesAffichees.map((elm, i) => (
                                 <tr key={i}>
-                                    <td>{elm.Nom}</td>
+                                    <td>{elm.Nom_intervenant}</td>
                                     <td>{elm.Poste}</td>
-                                    <td>{elm.contrat}</td>
-                                    <td>{elm.email}</td>
-                                    <td>{elm.Telephone}</td><td className='table_action'>
-                                        <span><FaPenToSquare /></span>
-                                        <button onClick={() => handleDeleteClick(elm)}>  <span><FaRegTrashAlt /></span></button>
-                                        <Link to={`/admin/intervenants/Intervenant/${elm.id}`} > <span><PiDotsThreeOutlineVerticalLight /></span></Link>
+                                    <td>{elm.Service}</td>
+                                    <td>{elm.Email}</td>
+                                    <td>{elm.Telephone}</td>
+                                    <td className='table_action'>
+                                        <Link to={`/admin/intervenants/Modifierintervenant/${elm.id}`}> <span><FaPenToSquare /></span> </Link>
+                                        <button onClick={() => handleDeleteClick(elm)}><span><FaRegTrashAlt /></span></button>
+                                        <Link to={`/admin/intervenants/Intervenant/${elm.id}`}><span><PiDotsThreeOutlineVerticalLight /></span></Link>
                                     </td>
                                 </tr>
-                            ))}
-
+                            )) :
+                                <tr>
+                                    <td colSpan={4} style={{ padding: 12 }}>
+                                        aucune Intervenant trouvée
+                                    </td>
+                                </tr>
+                            }
                         </tbody>
                     </table>
                 </div>
 
-                {/* ----------------componant pagination--------------------- */}
-
                 <Pagination
                     currentPage={currentPage}
                     totalPages={totalPages}
-                    paginate={paginate}
-                    MaxRows={MaxRows}
-                    totalItems={intervenants.length}
+                    paginate={setCurrentPage}
+                    maxRows={maxRows}
+                    totalItems={filteredData.length}
                 />
-                {/* ----------------componant ConfirmationDelete--------------------- */}
 
                 <ConfirmationDelete
                     affiche={afficheConfirme}
                     onCancel={cancelDelete}
                     onConfirm={confirmDelete}
                 />
-
-            </div >
-
+            </div>
         </>
-    )
+    );
 }
 
-export default ListeIntervenants
+export default ListeIntervenants;
