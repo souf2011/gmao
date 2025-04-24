@@ -442,5 +442,53 @@
       "description": "Regroupe l'ensemble des équipements mécaniques",
       "image": "mecanique"
     }
+    
+  ],
+  "interventions": [
+    {
+      "id": 1,
+      "equipement": "61335 - American terex HC 210",
+      "description": "Besoin des éléments de la flèche",
+      "statut": "Approvisionnement",
+      "etat": "Marche",
+      "responsable": "Othmanedouch",
+      "emplacement": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+    },
+    {
+      "id": 2,
+      "equipement": "61335 - American terex HC 210",
+      "description": "Besoin des éléments de la flèche",
+      "statut": "Approvisionnement",
+      "etat": "Marche",
+      "responsable": "Othmanedouch",
+      "emplacement": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+    },
+    {
+      "id": 3,
+      "equipement": "61335 - American terex HC 210",
+      "description": "Besoin des éléments de la flèche",
+      "statut": "Approvisionnement",
+      "etat": "Marche",
+      "responsable": "Othmanedouch",
+      "emplacement": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+    },
+    {
+      "id": 4,
+      "equipement": "61335 - American terex HC 210",
+      "description": "Besoin des éléments de la flèche",
+      "statut": "Approvisionnement",
+      "etat": "Marche",
+      "responsable": "Othmanedouch",
+      "emplacement": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+    },
+    {
+      "id": 5,
+      "equipement": "61335 - American terex HC 210",
+      "description": "Besoin des éléments de la flèche",
+      "statut": "Approvisionnement",
+      "etat": "Marche",
+      "responsable": "Othmanedouch",
+      "emplacement": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+    }
   ]
 }
