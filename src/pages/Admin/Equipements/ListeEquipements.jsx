@@ -89,6 +89,8 @@ function ListeEquipements() {
 
 
         <div className="container_content">
+
+          
           <div className="exportFiltrage">
             <FilterTable
               filterOptions={['Categorie', 'Emplacement', 'status']}
