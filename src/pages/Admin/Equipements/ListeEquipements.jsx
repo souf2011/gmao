@@ -138,7 +138,7 @@ function ListeEquipements() {
                     <td className='table_action'>
                     <Link to={`/admin/equipements/ModifierEquipement/${elm.id}`}> <span><FaPenToSquare /></span> </Link>
                     <button onClick={() => handleDeleteClick(elm)}>  <span><FaRegTrashAlt /></span></button>
-                      <span><PiDotsThreeOutlineVerticalLight /></span>
+                    <Link to={`/admin/equipements/DetailEquipement/${elm.id}`}>  <span><PiDotsThreeOutlineVerticalLight /></span></Link>
                     </td>
                   </tr>
                 )) :

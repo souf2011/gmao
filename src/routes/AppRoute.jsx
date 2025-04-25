@@ -28,6 +28,8 @@ import AjouterDemandeApprovisionnement from '../pages/Admin/Interventions/Demand
 import Test from '../pages/Test';
 import Modifierintervenant from '../pages/Admin/Intervenants/Modifierintervenant';
 import ModifierEquipement from '../pages/Admin/Equipements/ModifierEquipement';
+import DetailEquipement from '../pages/Admin/Equipements/DetailEquipement';
+import PlusDetails from '../pages/Admin/Equipements/PlusDetails';
 
 function AppRoute() {
     return (
@@ -38,6 +40,8 @@ function AppRoute() {
                 <Route path="equipements" element={<Equipements />} />
                 <Route path="equipements/AjouterEquipement" element={<AjouterEquipement />} />
                 <Route path="equipements/ModifierEquipement/:id" element={<ModifierEquipement />} />
+                <Route path="equipements/DetailEquipement/:id" element={<DetailEquipement />} />
+                <Route path="equipements/PlusDetails/:id" element={<PlusDetails />} />
 
 
 
@@ -46,7 +50,7 @@ function AppRoute() {
                 <Route path="PlusOptions/catégorie/AjouterCatégorie" element={<AjouterCatégorie />} />
                 <Route path="PlusOptions/catégorie/:id" element={<DétailCatégorie />} />
                 <Route path="PlusOptions/catégorie/Modifier/:id" element={<ModifierCategorie />} />
-               
+
 
                 {/* ------------------interventions------------------ */}
                 <Route path="interventions" element={<Interventions />} />

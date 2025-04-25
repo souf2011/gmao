@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import Header from '../../../components/Header';
 import ConfirmationDelete from '../../../components/ConfirmationDelete';
-import userImage from '../../../assets/images/user.png';
-import { Link } from 'react-router-dom';
+import userImage from '../../../assets/images/avatar.png';
+import { Link, useParams } from 'react-router-dom';
 import { FaRegTrashAlt, FaChevronLeft } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";
 
 function ProfileIntervenant() {
     const [afficheConfirme, setAfficheConfirme] = useState(false);
-    const [intervenant, setIntervenant] = useState([]);
+    const [intervenant, setIntervenant] = useState(null);
+    const { id } = useParams();
 
     const handleDeleteClick = () => {
         setAfficheConfirme(true);
@@ -22,37 +23,22 @@ function ProfileIntervenant() {
         setAfficheConfirme(false);
     };
 
-
-
-
     const Retour = () => {
         window.history.back();
     };
 
     useEffect(() => {
-        // utilise fack data apres change par api 
-        const fetchData = () => {
-            const data = [
-                {
-                    id: 1,
-                    image: userImage,
-                    Nom: "AIT DOUCH Othmane",
-                    Genre: "Homme",
-                    DateNaissance: "1996-08-15",
-                    Email: "Othmanedouch@gmail.com",
-                    Telephone: "0662247107",
-                    Poste: "Chef de projet",
-                    DateEmbauche: "2022-03-01",
-                    TypeContrat: "CDI",
-                    Fichiers: "CV_Othmane.pdf"
-                }
-            ];
-            setIntervenant(data);
+        const fetchData = async () => {
+            try {
+                const response = await fetch(`http://localhost:3000/intervenants/${id}`);
+                const data = await response.json();
+                setIntervenant(data);
+            } catch (error) {
+                console.error('Erreur lors de la récupération des données :', error);
+            }
         };
-
         fetchData();
-    }, []);
-
+    }, [id]);
     return (
         <>
             <Header />
@@ -69,33 +55,36 @@ function ProfileIntervenant() {
                 </div>
                 <div className="container_content">
                     <div className="container_profile">
-                        {intervenant.map((elm, i) => (
-                            <div key={i} className="section_profil">
+                        {intervenant && (
+                            <div className="section_profil">
                                 <div className="section_profil_left">
-                                    <img src={elm.image} alt="intervenant" />
+                                    <img
+                                        src={intervenant.image ? `http://localhost:3000/uploads/${intervenant.image}` : userImage}
+                                        alt="intervenant"
+                                    />
                                     <div className='info'>
-                                        <h2>{elm.Nom}</h2>
-                                        <p> {elm.Poste}</p>
+                                        <h2>{intervenant.Nom_intervenant}</h2>
+                                        <p>{intervenant.Poste}</p>
                                     </div>
                                     <div className="profile_actions">
-                                        <button className="btn_edit"><span><FaPenToSquare /></span>Modifier</button>
-                                        <button className="btn_delete" onClick={() => handleDeleteClick(elm)}>
+                                        <Link to={`/admin/intervenants/Modifierintervenant/${intervenant.id}`}> <button className="btn_edit"><span><FaPenToSquare /></span>Modifier</button></Link>
+                                        <button className="btn_delete" onClick={handleDeleteClick}>
                                             <span><FaRegTrashAlt /></span> Supprimer
                                         </button>
                                     </div>
                                 </div>
                                 <div className="section_profil_right">
-                                    <p><span> Genre :  </span> {elm.Genre}</p>
-                                    <p><span>Date de naissance : </span>  {elm.DateNaissance}</p>
-                                    <p><span>Email : </span>  {elm.Email}</p>
-                                    <p><span>Téléphone :</span>   {elm.Telephone}</p>
-                                    <p><span>Poste :</span>   {elm.Poste}</p>
-                                    <p><span>Date d'embauche :</span>   {elm.DateEmbauche}</p>
-                                    <p><span>Contrat :</span>   {elm.TypeContrat}</p>
-                                    <p><span>Fichier :</span>   <Link to="#">{elm.Fichiers}</Link></p>
+                                    <p><span>Genre :</span> {intervenant.Genre}</p>
+                                    <p><span>Date de naissance :</span> {intervenant.Date_Naissance}</p>
+                                    <p><span>Email :</span> {intervenant.Email}</p>
+                                    <p><span>Téléphone :</span> {intervenant.Telephone}</p>
+                                    <p><span>Poste :</span> {intervenant.Poste}</p>
+                                    <p><span>Date d'embauche :</span> {intervenant.DateEmbauche}</p>
+                                    <p><span>Service :</span> {intervenant.Service}</p>
+                                    <p><span>Fichier :</span> <Link to="#">{intervenant.Fichier}</Link></p>
                                 </div>
                             </div>
-                        ))}
+                        )}
                     </div>
                 </div>
             </div>
