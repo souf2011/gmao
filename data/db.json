@@ -442,53 +442,223 @@
       "description": "Regroupe l'ensemble des équipements mécaniques",
       "image": "mecanique"
     }
-    
   ],
   "interventions": [
     {
-      "id": 1,
-      "equipement": "61335 - American terex HC 210",
+      "id": "1",
+      "equipement": "61335-American terex HC 210",
+      "responsable": "Othmanedouch@gmail.com",
       "description": "Besoin des éléments de la flèche",
+      "date": "2025-03-12",
+      "emplacement": "Vladuc Sakia El Hamra / Travaux pieux & palplanches",
+      "demandeur": "Ait Douch Mohamed",
       "statut": "Approvisionnement",
+      "priorite": "Elevée",
       "etat": "Marche",
-      "responsable": "Othmanedouch",
-      "emplacement": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+      "type": "Correctif",
+      "suivis": [
+        {
+          "id": "1",
+          "dateSuivi": "2025-03-12",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-01",
+          "nbHeures": "4 H",
+          "pourcentage": "50 %"
+        },
+        {
+          "id": "1",
+          "dateSuivi": "2025-03-13",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-02",
+          "nbHeures": "4 H",
+          "pourcentage": "60 %"
+        },
+        {
+          "id": " 1",
+          "dateSuivi": "2025-03-14",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-03",
+          "nbHeures": "4 H",
+          "pourcentage": "70 %"
+        },
+        {
+          "id": " 1",
+          "dateSuivi": "2025-03-15",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-04",
+          "nbHeures": "4 H",
+          "pourcentage": "80 %"
+        }
+      ]
     },
     {
-      "id": 2,
-      "equipement": "61335 - American terex HC 210",
+      "id": "2",
+      "equipement": "61335-American terex HC 210",
+      "responsable": "Othmanedouch@gmail.com",
       "description": "Besoin des éléments de la flèche",
+      "date": "2025-03-12",
+      "emplacement": "Vladuc Sakia El Hamra / Travaux pieux & palplanches",
+      "demandeur": "Ait Douch Mohamed",
       "statut": "Approvisionnement",
+      "priorite": "Elevée",
       "etat": "Marche",
-      "responsable": "Othmanedouch",
-      "emplacement": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+      "type": "Correctif",
+      "suivis": [
+        {
+          "id": " 2",
+          "dateSuivi": "2025-03-12",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-05",
+          "nbHeures": "4 H",
+          "pourcentage": "50 %"
+        },
+        {
+          "id": "2",
+          "dateSuivi": "2025-03-13",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-06",
+          "nbHeures": "4 H",
+          "pourcentage": "60 %"
+        },
+        {
+          "id": " 2",
+          "dateSuivi": "2025-03-14",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-07",
+          "nbHeures": "4 H",
+          "pourcentage": "70 %"
+        },
+        {
+          "id": "2",
+          "dateSuivi": "2025-03-15",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-08",
+          "nbHeures": "4 H",
+          "pourcentage": "80 %"
+        }
+      ]
     },
     {
-      "id": 3,
-      "equipement": "61335 - American terex HC 210",
+      "id": " 3",
+      "equipement": "61335-American terex HC 210",
+      "responsable": "Othmanedouch@gmail.com",
       "description": "Besoin des éléments de la flèche",
+      "date": "2025-03-12",
+      "emplacement": "Vladuc Sakia El Hamra / Travaux pieux & palplanches",
+      "demandeur": "Ait Douch Mohamed",
       "statut": "Approvisionnement",
+      "priorite": "Elevée",
       "etat": "Marche",
-      "responsable": "Othmanedouch",
-      "emplacement": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+      "type": "Correctif",
+      "suivis": [
+        {
+          "id": "3",
+          "dateSuivi": "2025-03-12",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-09",
+          "nbHeures": "4 H",
+          "pourcentage": "50 %"
+        },
+        {
+          "id": "3",
+          "dateSuivi": "2025-03-13",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-10",
+          "nbHeures": "4 H",
+          "pourcentage": "60 %"
+        },
+        {
+          "id": "3",
+          "dateSuivi": "2025-03-14",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-11",
+          "nbHeures": "4 H",
+          "pourcentage": "70 %"
+        },
+        {
+          "id": "3",
+          "dateSuivi": "2025-03-15",
+          "intervenant": "Ait Douch Mohamed",
+          "tache": "REF-2025-12",
+          "nbHeures": "4 H",
+          "pourcentage": "80 %"
+        }
+      ]
+    }
+  ],
+  "suivi_travaux": [
+    {
+      "id": "1",
+      "dateSuivi": "2025-03-13",
+      "intervenant": "Ait Douch Mohamed",
+      "tache": "REF-2025-02",
+      "nbHeures": "5",
+      "pourcentage": "50"
     },
     {
-      "id": 4,
-      "equipement": "61335 - American terex HC 210",
-      "description": "Besoin des éléments de la flèche",
-      "statut": "Approvisionnement",
-      "etat": "Marche",
-      "responsable": "Othmanedouch",
-      "emplacement": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+      "id": "2",
+      "dateSuivi": "2025-03-13",
+      "intervenant": "Ait Douch Mohamed",
+      "tache": "REF-2025-02",
+      "nbHeures": "6",
+      "pourcentage": "75"
     },
     {
-      "id": 5,
-      "equipement": "61335 - American terex HC 210",
-      "description": "Besoin des éléments de la flèche",
-      "statut": "Approvisionnement",
-      "etat": "Marche",
-      "responsable": "Othmanedouch",
-      "emplacement": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+      "id": "3",
+      "dateSuivi": "2025-03-13",
+      "intervenant": "Ait Douch Mohamed",
+      "tache": "REF-2025-02",
+      "nbHeures": "4",
+      "pourcentage": "60"
+    },
+    {
+      "id": "4",
+      "dateSuivi": "2025-03-13",
+      "intervenant": "Ait Douch Mohamed",
+      "tache": "REF-2025-02",
+      "nbHeures": "3",
+      "pourcentage": "40"
+    }
+  ],"demandes": [
+    {
+      "id": "1",
+      "numeroDA": "DA-4578",
+      "qte": 5,
+      "unite": "pièce",
+      "reference": "REF-2025-01",
+      "designation": "Pompe hydraulique",
+      "statut": "Statut",
+      "bc": "BC-2025-77"
+    },
+    {
+      "id": "2",
+      "numeroDA": "DA-4579",
+      "qte": 5,
+      "unite": "pièce",
+      "reference": "REF-2025-02",
+      "designation": "Pompe hydraulique",
+      "statut": "Statut",
+      "bc": "BC-2025-78"
+    },
+    {
+      "id": "3",
+      "numeroDA": "DA-4580",
+      "qte": 5,
+      "unite": "pièce",
+      "reference": "REF-2025-03",
+      "designation": "Pompe hydraulique",
+      "statut": "Statut",
+      "bc": "BC-2025-79"
+    },
+    {
+      "id": "4",
+      "numeroDA": "DA-4581",
+      "qte": 5,
+      "unite": "pièce",
+      "reference": "REF-2025-04",
+      "designation": "Pompe hydraulique",
+      "statut": "Statut",
+      "bc": "BC-2025-80"
     }
   ]
 }
