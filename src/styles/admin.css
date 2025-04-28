@@ -333,6 +333,7 @@ a {
     margin: 20px 0;
     font-size: 0.9rem;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+    
 
 }
 
@@ -351,6 +352,7 @@ a {
 .table-body td {
     padding: 12px 15px;
     border-bottom: 1px solid #e2e8f0;
+    
 }
 
 .status {
@@ -778,8 +780,7 @@ a {
     padding: 2px 16px;
 
 }
-
-/* -------------------------    ListeIntervention ------------------------ */
+/* ----------------------------------------ListeIntervention- ------------------------ */
 .action-wrapper {
     display: flex;
     align-items: center;
@@ -787,13 +788,365 @@ a {
 }
 
 
+/*---------------------------------------- Structure principale------------------------- */
+.container {
+    font-size: 14px;
+    padding: 1.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .container_intervention {
+    display: grid;
+    grid-template-columns: 1.5fr 3fr;
+    gap: 2rem;
+    background-color: transparent;
+  }
+ 
+  .intervention_left {
+    background-color: #FFFFFF;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 280px;
+    word-break: break-word;
+  }
+  .intervention_header h2 {
+    font-weight: 600;
+    font-size: 16px;
+    color: #000000;
+    margin: 0 0 1rem 0;
+    word-break: break-word;
+  }
+  .info_block {
+    margin-bottom: 1rem;
+  }
+  .info_block h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+    font-size: 14px;
+    color: #8B909A;
+    margin: 0 0 0.25rem 0;
+    white-space: nowrap;
+    
+  }
+  .description_icon {
+    font-size: 14px;
+    cursor: pointer;
+    color: #8B909A;
+    transition: color 0.2s ease;
+  }
+  .description_icon:hover {
+    color: #000000;
+  }
+  .info_block p {
+    font-weight: 700;
+    font-size: 14px;
+    color: #000000;
+    margin: 0;
+    word-break: break-word;
+    white-space: normal;
+  }
+  .intervention_actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .intervention_right {
+    background-color: #FFFFFF;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 3rem; 
+    color: #8B909A;
+    font-size: 14px;
+    min-width: 320px;
+  }
+  .detail_item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    white-space: nowrap; 
+  }
+  .detail_item h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+    margin: 0;
+    min-width: 110px;
+    color: #8B909A;
+    flex-shrink: 0;
+    white-space: nowrap; 
+  }
+  .detail_item h4 svg {
+    font-size: 16px;
+    color: #8B909A;
+  }
+  .detail_item p {
+    font-weight: 400;
+    color: #000000;
+    margin: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; 
+  }
+
+  /*-------------------------------suivi-travaux----------------------------*/
+  .form_suivi {
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .form_table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .form_table thead tr {
+    color: #9ca3af;
+    font-size: 12px;
+    font-weight: 400;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .form_table th,
+  .form_table td {
+    padding: 12px 16px;
+    text-align: left;
+    min-width: 110px;
+  }
+  
+  .form_table th:nth-child(2),
+  .form_table td:nth-child(2) {
+    min-width: 130px;
+  }
+  
+  .form_table th:nth-child(5),
+  .form_table td:nth-child(5) {
+    min-width: 130px;
+  }
+  
+  .form_input {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #6b7280;
+    outline: none;
+    box-sizing: border-box;
+  }
+  
+  .form_buttons {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+  
+  .btn_ajouter {
+    background-color: #a1a5aa;
+    color: #fff;
+    border-radius: 8px;
+    border: none;
+    padding: 10px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;      
+    align-items: center;       
+     gap: 8px;
+    
+  }
+
+  
+  .btn_ajouter:hover {
+    background-color: #8c9094;
+  }
+ 
+  .btn_enregistrer {
+    background-color:var(--primary-color);
+    color: #fff;
+    border-radius: 8px;
+    border: none;
+    padding: 10px 24px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .btn_enregistrer:hover {
+    background-color: #d18f1f;
+  }
+  
+  .suivi_table {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem 1.5rem 2rem 1.5rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+    max-width: 100%;
+    overflow-x: auto;
+    font-family: 'Inter', sans-serif;
+    color: #1a1a1a;
+    margin-top: 2rem;
+  }
+  
+  .suivi_table_content {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8a8a8a;
+    text-transform: uppercase;
+  }
+  
+  .suivi_table_content thead th {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #e6e6e6;
+    white-space: nowrap;
+  }
+  
+  .suivi_table_content tbody tr {
+    background: white;
+    border-radius: 0.5rem;
+    border-bottom: 1px solid #e6e6e6;
+  }
+  
+  .suivi_table_content tbody tr td {
+    padding: 0.75rem 0.75rem;
+    vertical-align: middle;
+    color: #1a1a1a;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  
+  .suivi_table_content tbody tr:hover {
+    background-color: #f9f9f9;
+  }
+  
+  p {
+    font-size: 0.875rem;
+    color: #8a8a8a;
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+  .table-header-suivi {
+    font-weight: bold;
+    text-align: left;
+    font-size: 1.2rem;
+    color: #000000;
+   
+  }
+/* -----------------------------------ajoute D.A-------------------------------------- */
 
 
+.form_container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    color: #1a1a1a;
+    margin-top: 2rem;
+  }
+  
+  .form_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8a8a8a;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  
+  .form_table thead tr {
+    color: #9ca3af;
+    font-size: 12px;
+    font-weight: 400;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #fefefe;
+  }
+  
+  .form_table th,
+  .form_table td {
+    padding: 12px 16px;
+    text-align: left;
+    white-space: nowrap;
+    min-width: 110px;
+    vertical-align: middle;
+  }
+  
+  .form_table th:nth-child(2),
+  .form_table td:nth-child(2) {
+    min-width: 130px;
+  }
+  
+  .form_table th:nth-child(5),
+  .form_table td:nth-child(5) {
+    min-width: 130px;
+  }
+  
+  .form_table tbody tr {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: background-color 0.2s ease;
+  }
+  
+  .form_table tbody tr:hover {
+    background-color: #f9f9f9;
+  }
+  
+  .input_field {
+    width: 100%;
+  padding: 0.25rem 0.75rem;
+    font-size: 14px;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    outline: none;
+    transition: border-color 0.2s ease, outline-color 0.2s ease;
+    box-sizing: border-box;
+ 
+  }
+  
+  .input_field::placeholder {
+    color: #d1d5db;
+   
+  }
+  
+  .input_field:focus {
+    
+    color: #374151;
+  }
+  
+  .form_buttons {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+ 
 
-
-
-
-
+ 
 
 
 

@@ -24,13 +24,19 @@ import Login from '../pages/Login';
 import NotFound from '../pages/NotFound';
 import AjouterIntervenant from '../pages/Admin/Intervenants/AjouterIntervenant';
 import ProfileIntervenant from '../pages/Admin/Intervenants/ProfileIntervenant';
-import AjouterDemandeApprovisionnement from '../pages/Admin/Interventions/DemandeApprovisionnement/AjouterDemandeApprovisionnement';
+
 import Test from '../pages/Test';
 import Modifierintervenant from '../pages/Admin/Intervenants/Modifierintervenant';
 import ModifierEquipement from '../pages/Admin/Equipements/ModifierEquipement';
 import DetailEquipement from '../pages/Admin/Equipements/DetailEquipement';
 import PlusDetails from '../pages/Admin/Equipements/PlusDetails';
-
+import DetailIntervention from '../pages/Admin/Interventions/DetailIntervention';
+import SuiviTravaux from '../pages/Admin/Interventions/SuiviTravaux';
+import ListeDemandeApprovisionnement from '../pages/Admin/Interventions/DemandeApprovisionnement/ListeDemandeApprovisionnement';
+import AjouterDemandeApprovisionnement from '../pages/Admin/Interventions/DemandeApprovisionnement/AjouterDemandeApprovisionnement';
+import ModifierIntervention from '../pages/Admin/Interventions/ModifierIntervention';
+import ModifierSuiviTravaux from '../pages/Admin/Interventions/ModifierSuiviTravaux';
+import ModifierDA from '../pages/Admin/Interventions/DemandeApprovisionnement/ModifierDA';
 function AppRoute() {
     return (
         <Routes>
@@ -55,9 +61,15 @@ function AppRoute() {
                 {/* ------------------interventions------------------ */}
                 <Route path="interventions" element={<Interventions />} />
                 <Route path="interventions/DemandeIntervention" element={<DemandeIntervention />} />
-
+                <Route path="interventions/:id" element={<DetailIntervention />} />
+                <Route path="interventions/ModifierIntervention/:id" element={<ModifierIntervention />} />
+                <Route path="interventions/suiviTravaux" element={<SuiviTravaux />} />
+                <Route path="interventions/ModifierSuiviTravaux/:id" element={<ModifierSuiviTravaux />} />
+                <Route path="interventions/DemandeApprovisionnement" element={<ListeDemandeApprovisionnement />} />
+                <Route path="interventions/DemandeApprovisionnement/ModifierDA/:id" element={<ModifierDA />} />
+                <Route path="interventions/DemandeApprovisionnement/AjouterDemandeApprovisionnement" element={<AjouterDemandeApprovisionnement />} />
                 {/* ------------------Intervenant------------------ */}
-                <Route path="intervenants" element={<Intervenants />} />
+                < Route path="intervenants" element={<Intervenants />} />
                 <Route path="intervenants/AjouterIntervenant" element={<AjouterIntervenant />} />
                 <Route path="intervenants/Modifierintervenant/:id" element={<Modifierintervenant />} />
                 <Route path="intervenants/Intervenant/:id" element={<ProfileIntervenant />} />
@@ -83,4 +95,4 @@ function AppRoute() {
     )
 }
 
-export default AppRoute
+export default AppRoute;

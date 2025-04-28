@@ -123,11 +123,13 @@ function ListeInterventions() {
                                 <td>{elm.emplacement}</td>
                                 <td className="table_action">
                                     <div className="action-wrapper">
-                                        <span><FaPenToSquare /></span>
+                                        <Link to={`/admin/interventions/ModifierIntervention/${elm.id}`}>
+                                            <span><FaPenToSquare /></span>
+                                        </Link>
                                         <button onClick={() => handleDeleteClick(elm)}>
                                             <span><FaRegTrashAlt /></span>
                                         </button>
-                                        <span><PiDotsThreeOutlineVerticalLight /></span>
+                                        <Link to={`/admin/interventions/${elm.id}`}>  <span><PiDotsThreeOutlineVerticalLight /></span></Link>
                                     </div>
                                 </td>
 
