@@ -130,10 +130,12 @@ function ListeIntervenants() {
                                     <td>{elm.Email}</td>
                                     <td>{elm.Telephone}</td>
                                     <td className='table_action'>
+                                    <div className="action-wrapper">
                                         <Link to={`/admin/intervenants/Modifierintervenant/${elm.id}`}> <span><FaPenToSquare /></span> </Link>
                                         <button onClick={() => handleDeleteClick(elm)}><span><FaRegTrashAlt /></span></button>
                                         <Link to={`/admin/intervenants/Intervenant/${elm.id}`}><span><PiDotsThreeOutlineVerticalLight /></span></Link>
-                                    </td>
+                                        </div> 
+                                        </td>
                                 </tr>
                             )) :
                                 <tr>
