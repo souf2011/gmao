@@ -50,7 +50,7 @@ function AppRoute() {
                 <Route path="PlusOptions/catégorie/AjouterCatégorie" element={<AjouterCatégorie />} />
                 <Route path="PlusOptions/catégorie/:id" element={<DétailCatégorie />} />
                 <Route path="PlusOptions/catégorie/Modifier/:id" element={<ModifierCategorie />} />
-
+               
 
                 {/* ------------------interventions------------------ */}
                 <Route path="interventions" element={<Interventions />} />
