@@ -19,7 +19,7 @@ function ModifierIntervention() {
 
     useEffect(() => {
         
-        fetch('http://localhost:3000/interventions')
+        fetch('http://localhost:4000/interventions')
             .then((response) => response.json())
             .then((data) => {
                 const intervention = data.find(item => item.id === id);  

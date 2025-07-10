@@ -96,7 +96,7 @@ function AjouterEquipement() {
                                     <div className="form-grid">
                                         <div className="form-item">
                                             <label htmlFor="Code_Equipement">Code l'équipement </label>
-                                            <input type="text" id="Code_Equipement" name="Code_Equipement" placeholder="Saisir le Code Equipement" value={formData.Code_Equipement || ''} onChange={handleChange} required />
+                                            <input type="number" id="Code_Equipement" name="Code_Equipement" placeholder="Saisir le Code Equipement" value={formData.Code_Equipement || ''} onChange={handleChange} required />
                                         </div>
                                         <div className="form-item">
                                             <label htmlFor="Categorie_Equipement">Catégorie Equipement  </label>
@@ -150,6 +150,11 @@ function AjouterEquipement() {
                                         </div>
                                     </div>
                                     <div className="form-grid">
+                                        
+                                    <div className="form-item">
+                                            <label htmlFor="Marque">Marque </label>
+                                            <input type="text" id="Marque" name="Marque" placeholder="Marque" value={formData.Marque || ''} onChange={handleChange} />
+                                        </div>
                                         <div className="form-item">
                                             <label htmlFor="Image_Emplacement">Image de l'équipement</label>
                                             <input type="file" id="Image_Emplacement" name="Image_Emplacement" style={{ display: 'none' }} onChange={handleChange} />
@@ -159,9 +164,6 @@ function AjouterEquipement() {
                                                     <span><IoImageOutline /></span>
                                                 </div>
                                             </label>
-                                        </div>
-                                        <div className="form-item">
-
                                         </div>
                                     </div>
                                     <div className="form-button">

@@ -17,6 +17,8 @@ function ListeInterventions() {
     const [interventions, setInterventions] = useState([]);
     const [afficheConfirme, setAfficheConfirme] = useState(false);
     const [interventionToDelete, setInterventionToDelete] = useState(null);
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState("");
 
 
 
@@ -25,7 +27,7 @@ function ListeInterventions() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://localhost:3000/interventions');
+                const response = await axios.get('http://localhost:4000/interventions');
                 setInterventions(response.data);
             } catch (err) {
                 console.error('Erreur lors de la requête :', err);
@@ -46,16 +48,18 @@ function ListeInterventions() {
     };
     const confirmDelete = async () => {
         try {
-            await axios.delete(`http://localhost:3000/interventions/${interventionToDelete.id}`);
+            await axios.delete(`http://localhost:4000/interventions/${interventionToDelete.id}`);
             setInterventions(interventions.filter(item => item.id !== interventionToDelete.id));
             setAfficheConfirme(false);
         } catch (error) {
             console.error('Erreur lors de la suppression :', error);
+            setError(error);
         }
     };
 
     const cancelDelete = () => setAfficheConfirme(false);
     // -----------------------import hook pagination avec filtrage ---------------->
+
     const {
         selectedType,
         selectedValue,
@@ -93,7 +97,7 @@ function ListeInterventions() {
                         onFilterChange={handleFilterChange}
                     />
                     <ExportButtons
-                        data={lignesAffichees}
+                        data={interventions}
                         fileName="Liste des interventions"
                         columns={["equipement", "description", "statut", "etat", "responsable", "emplacement"]}
                     />
@@ -113,32 +117,32 @@ function ListeInterventions() {
                         </tr>
                     </thead>
                     <tbody className="table-body">
-                        {lignesAffichees.length > 0 ? lignesAffichees.map((elm) => (
-                            <tr key={elm.id}>
-                                <td>{elm.equipement}</td>
-                                <td>{elm.description}</td>
-                                <td>{elm.statut}</td>
-                                <td>{elm.etat}</td>
-                                <td>{elm.responsable}</td>
-                                <td>{elm.emplacement}</td>
-                                <td className="table_action">
-                                    <div className="action-wrapper">
-                                        <Link to={`/admin/interventions/ModifierIntervention/${elm.id}`}>
-                                            <span><FaPenToSquare /></span>
-                                        </Link>
-                                        <button onClick={() => handleDeleteClick(elm)}>
-                                            <span><FaRegTrashAlt /></span>
-                                        </button>
-                                        <Link to={`/admin/interventions/${elm.id}`}>  <span><PiDotsThreeOutlineVerticalLight /></span></Link>
-                                    </div>
-                                </td>
-
-                            </tr>
-                        )) :
-                            <tr>
-                                <td colSpan={7}>aucun interventions trouver</td>
-                            </tr>
-                        }
+                        {!error ?
+                                lignesAffichees.length > 0 ? lignesAffichees.map((elm) => (
+                                    <tr key={elm.id}>
+                                        <td>{elm.equipement}</td>
+                                        <td>{elm.description}</td>
+                                        <td>{elm.statut}</td>
+                                        <td>{elm.etat}</td>
+                                        <td>{elm.responsable}</td>
+                                        <td>{elm.emplacement}</td>
+                                        <td className="table_action">
+                                            <div className="action-wrapper">
+                                                <Link to={`/admin/interventions/ModifierIntervention/${elm.id}`}>
+                                                    <span><FaPenToSquare /></span>
+                                                </Link>
+                                                <button onClick={() => handleDeleteClick(elm)}>
+                                                    <span><FaRegTrashAlt /></span>
+                                                </button>
+                                                <Link to={`/admin/interventions/${elm.id}`}>  <span><PiDotsThreeOutlineVerticalLight /></span></Link>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                )) :
+                                    <tr>
+                                        <td colSpan={7}>aucun interventions trouver</td>
+                                    </tr>
+                                : error}
                     </tbody>
                 </table>
 

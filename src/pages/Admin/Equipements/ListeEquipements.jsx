@@ -7,56 +7,62 @@ import { Link } from 'react-router-dom';
 import Pagination from '../../../components/Pagination';
 import ConfirmationDelete from '../../../components/ConfirmationDelete';
 import axios from 'axios';
-import Sucess from '../../../components/sucess';
 import FilterTable from '../../../components/FilterTable';
 import useFiltragePagination from '../../../hookes/PaginationFiltrage';
 import ExportButtons from '../../../components/ExportButtons';
-
+import axiosClent from '../../../api/axiosClent';
+import { toast, ToastContainer } from 'react-toastify';
 
 function ListeEquipements() {
-
   const [equipements, setEquipements] = useState([]);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState("");
+  const [afficheConfirme, setAfficheConfirme] = useState(false);
+  const [equipementDelete, setEquipementDelete] = useState(null);
+    const [loading, setLoading] = useState(true);
 
-  // --------------------fetch Data--------------------->
+  // --------------------fetch Data-------------------->
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('http://localhost:3000/equipements');
+        const response = await axiosClent.get('/equipements');
         setEquipements(response.data);
       } catch (err) {
         console.error('Erreur lors de la requête :', err);
-        setError(err.message);
+        toast.error("Erreur lors de la récupération des données !");
       } finally {
         setLoading(false);
       }
     };
 
     fetchData();
-  }, [equipements]);
-  // --------------------end Data--------------------->
-
+  }, []); 
   // -------------------confirmation------------------------>
-  const [afficheConfirme, setAfficheConfirme] = useState(false);
-  const handleDeleteClick = () => {
+
+  const handleDeleteClick = (elm) => {
+    setEquipementDelete(elm);
     setAfficheConfirme(true);
   };
-  const confirmDelete = () => {
-    setAfficheConfirme(false);
+
+  const confirmDelete = async () => {
+    try {
+      if (equipementDelete) {
+        await axiosClent.delete(`equipements/${equipementDelete.id}`);
+        setEquipements(prev => prev.filter(e => e.id !== equipementDelete.id));
+        toast.success('Equipement supprimé avec succès');
+      }
+    } catch (error) {
+      console.error('Erreur lors de la suppression :', error);
+      toast.error("Erreur lors de la suppression !");
+    } finally {
+      setAfficheConfirme(false);
+    }
   };
+
   const cancelDelete = () => {
     setAfficheConfirme(false);
   };
-  // ------------------end-confirmation------------------------>
-
-
-
 
   // -----------------------import hook pagination avec filtrage ---------------->
   const {
-    selectedType,
-    selectedValue,
     handleFilterChange,
     currentPage,
     setCurrentPage,
@@ -65,13 +71,6 @@ function ListeEquipements() {
     filteredData,
     maxRows
   } = useFiltragePagination(equipements, 4);
-
-
-
-
-
-
-
 
   return (
     <>
@@ -87,23 +86,19 @@ function ListeEquipements() {
           </div>
         </div>
 
-
         <div className="container_content">
-
-          
           <div className="exportFiltrage">
             <FilterTable
-              filterOptions={['Categorie', 'Emplacement', 'status']}
+              filterOptions={['Categorie', 'Emplacement', 'Status']}
               data={equipements}
               onFilterChange={handleFilterChange}
             />
             <ExportButtons
-              data={lignesAffichees}
+              data={equipements}
               fileName="Liste des Equipements"
-              columns={["Equipement", "Categorie", "N_Serie", "Emplacement", "Compteur", "status"]}
+              columns={["Nom_Equipement", "Categorie", "N_Serie", "Emplacement", "Compteur", "Status"]}
             />
           </div>
-
 
           <table className="table">
             <thead className="table-header">
@@ -118,43 +113,44 @@ function ListeEquipements() {
               </tr>
             </thead>
             <tbody className="table-body">
-              {loading ?
+              {loading ? (
                 <tr className="border-b hover:bg-gray-50 transition duration-200">
                   <td colSpan={7} className="px-4 py-2">
                     Chargement des Equipements...
                   </td>
-                </tr> : lignesAffichees.length > 0 ? lignesAffichees.map((elm, i) => (
+                </tr>
+              ) : lignesAffichees.length > 0 ? (
+                lignesAffichees.map((elm, i) => (
                   <tr key={i}>
-                    <td>{elm.Equipement}</td>
-                    <td>{elm.Categorie}</td>
+                    <td>{elm.Nom_Equipement}</td>
+                    <td>{elm.categories ? elm.categories.categorie_name : 'Non spécifié'}</td>
                     <td>{elm.N_Serie}</td>
-                    <td>{elm.Emplacement}</td>
+                    <td>{elm.emplacement ? elm.emplacement.name : 'Non spécifié'}</td>
                     <td>{elm.Compteur}</td>
                     <td>
-                      <span className={`status ${elm.status === 'En Cour' ? 'en_cour' : 'termine'}`}>
-                        {elm.status}
+                      <span className={`status ${elm.Status === 'disponible' ? 'disponible' : elm.Status === 'approvisionnement' ? 'approvisionnement' : elm.Status === 'en_reparation' ? 'en_reparation' : 'statut_inconnu'}`}>
+                        {elm.Status}
                       </span>
                     </td>
                     <td className='table_action'>
-                    <Link to={`/admin/equipements/ModifierEquipement/${elm.id}`}> <span><FaPenToSquare /></span> </Link>
-                    <button onClick={() => handleDeleteClick(elm)}>  <span><FaRegTrashAlt /></span></button>
-                    <Link to={`/admin/equipements/DetailEquipement/${elm.id}`}>  <span><PiDotsThreeOutlineVerticalLight /></span></Link>
+                      <Link to={`/admin/equipements/ModifierEquipement/${elm.id}`}> <span><FaPenToSquare /></span> </Link>
+                      <button onClick={() => handleDeleteClick(elm)}>  <span><FaRegTrashAlt /></span></button>
+                      <Link to={`/admin/equipements/DetailEquipement/${elm.id}`}>  <span><PiDotsThreeOutlineVerticalLight /></span></Link>
                     </td>
                   </tr>
-                )) :
-                  <tr>
-                    <td colSpan={4} style={{ padding: 12 }}>
-                      aucune Equipement trouvée
-                    </td>
-                  </tr>
-              }
-
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={4} style={{ padding: 12 }}>
+                    aucune Equipement trouvée
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
 
         {/* ----------------componant pagination--------------------- */}
-
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}
@@ -162,17 +158,19 @@ function ListeEquipements() {
           maxRows={maxRows}
           totalItems={filteredData.length}
         />
-        {/* ----------------componant ConfirmationDelete--------------------- */}
 
+        {/* ----------------componant ConfirmationDelete--------------------- */}
         <ConfirmationDelete
           affiche={afficheConfirme}
           onCancel={cancelDelete}
           onConfirm={confirmDelete}
         />
-      </div >
-
+      </div>
+      <ToastContainer
+        autoClose={1500}
+      />
     </>
-  )
+  );
 }
 
-export default ListeEquipements
+export default ListeEquipements;

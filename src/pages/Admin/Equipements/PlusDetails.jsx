@@ -34,7 +34,7 @@ function PlusDetails() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetch(`http://localhost:3000/equipements/${id}`);
+                const response = await fetch(`http://localhost:4000/equipements/${id}`);
                 const data = await response.json();
                 setEquipements(data);
             } catch (error) {

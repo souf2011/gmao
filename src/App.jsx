@@ -6,7 +6,7 @@ import AppRoute from "./routes/AppRoute";
 function App() {
   return (
     <BrowserRouter>
-      <AppRoute />
+        <AppRoute />
     </BrowserRouter>
 
   )

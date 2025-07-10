@@ -14,6 +14,7 @@ import InterventionActiveIcon from '../../assets/Icons/InterventionActive.svg';
 import { TbReportMoney } from "react-icons/tb";
 import { TbReport } from "react-icons/tb";
 import { MdFormatListBulletedAdd } from "react-icons/md";
+import { FaLocationDot } from "react-icons/fa6";
 
 
 function Sidebare() {
@@ -119,6 +120,17 @@ function Sidebare() {
 
                             {isOpenMenu && (
                                 <ul className="submenu">
+                                      <li>
+                                        <NavLink
+                                            to="/admin/PlusOptions/emplacements/"
+                                            className={({ isActive }) => isActive ? 'active' : ''}
+                                            end
+                                            onClick={() => setIsOpen(false)}
+                                        >
+                                            <span><FaLocationDot /></span>
+                                            <span className="link-text">Emplacements</span>
+                                        </NavLink>
+                                    </li>
                                     <li>
                                         <NavLink
                                             to="/admin/PlusOptions/catégorie/"

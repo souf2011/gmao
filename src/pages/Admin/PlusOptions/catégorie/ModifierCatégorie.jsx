@@ -1,18 +1,20 @@
 import { FaChevronLeft, FaList } from "react-icons/fa";
 import Header from "../../../../components/Header";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { IoImageOutline } from "react-icons/io5";
 import { useState, useEffect } from "react";
-import axios from 'axios';
+import axiosClent from "../../../../Api/AxiosClent";
 
 function ModifierCategorie() {
   const { id } = useParams();
-  const [erreur, setErreur] = useState('');
-  const [succes, setSucces] = useState('');
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
-    Nom_Categorie: '',
-    Image_Categorie: null,
-    Commentaire: ''
+    categorie_name: '',
+    categorie_description: '',
+    categorie_image: null,
   });
 
   const Retour = () => {
@@ -22,21 +24,16 @@ function ModifierCategorie() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('http://localhost:3000/categories');
-        const category = response.data.find(cat => String(cat.id) === String(id));
-
-        if (category) {
-          setFormData({
-            Nom_Categorie: category.nom || '',
-            Image_Categorie: category.image || null,
-            Commentaire: category.description || '',
-          });
-        } else {
-          setErreur('Catégorie non trouvée');
-        }
-      } catch (err) {
-        setErreur('Erreur lors de la récupération des données');
-        console.error(err);
+        const response = await axiosClent.get(`/categories/${id}`);
+        const data = response.data;
+        setFormData({
+          categorie_name: data.categorie_name || '',
+          categorie_description: data.categorie_description || '',
+          categorie_image: data.categorie_image || null,
+        });
+      } catch (error) {
+        console.error("Erreur lors de la récupération de la catégorie :", error);
+        toast.error("Impossible de charger les données de la catégorie.");
       }
     };
 
@@ -45,36 +42,43 @@ function ModifierCategorie() {
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
-    setFormData({
-      ...formData,
-      [name]: files ? files[0] : value
-    });
+    if (name === "categorie_image") {
+      setFormData({ ...formData, [name]: files[0] });
+    } else {
+      setFormData({ ...formData, [name]: value });
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (!formData.Nom_Categorie.trim()) {
-      setErreur('Veuillez saisir le nom de la catégorie');
-      setSucces('');
-      return;
-    }
-
     try {
-      const updatedData = {
-        id: parseInt(id),
-        nom: formData.Nom_Categorie,
-        image: formData.Image_Categorie instanceof File ? formData.Image_Categorie.name : formData.Image_Categorie,
-        description: formData.Commentaire
-      };
+      const formDataToSend = new FormData();
+      formDataToSend.append('categorie_name', formData.categorie_name);
+      formDataToSend.append('categorie_description', formData.categorie_description);
+      if (formData.categorie_image) {
+        formDataToSend.append('categorie_image', formData.categorie_image);
+      }
 
-      await axios.put(`http://localhost:3000/categories/${id}`, updatedData);
-      setSucces('Catégorie modifiée avec succès!');
-      setErreur('');
-    } catch (err) {
-      console.error(err);
-      setErreur('Erreur lors de la mise à jour de la catégorie');
-      setSucces('');
+      const response = await axiosClent.put(`/categories/${id}`, formDataToSend, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      });
+
+      navigate(`/admin/PlusOptions/categories/${id}`, {
+        state: { message: "Catégorie modifiée avec succès" }
+      });
+
+    } catch (error) {
+      console.error('Erreur lors de la modification :', error);
+      if (error.response && error.response.data.errors) {
+        // Display validation errors from server
+        Object.values(error.response.data.errors).forEach(err => {
+          toast.error(err[0]);
+        });
+      } else {
+        toast.error("Erreur lors de la modification !");
+      }
     }
   };
 
@@ -99,37 +103,34 @@ function ModifierCategorie() {
 
         <div className="container_content">
           <div className="container_formulaire">
-            <form onSubmit={handleSubmit}>
-              {erreur && <p className="form-error">{erreur}</p>}
-              {succes && <p className="form-success">{succes}</p>}
-
+            <form onSubmit={handleSubmit} encType="multipart/form-data">
               <div className="form-categorie">
                 <div className="form-grid">
                   <div className="form-item">
-                    <label htmlFor="Nom_Categorie">Nom Catégorie<span>*</span></label>
+                    <label htmlFor="categorie_name">Nom Catégorie<span>*</span></label>
                     <input
                       type="text"
-                      id="Nom_Categorie"
-                      name="Nom_Categorie"
+                      id="categorie_name"
+                      name="categorie_name"
                       placeholder="Saisir le nom de la catégorie"
-                      value={formData.Nom_Categorie}
+                      value={formData.categorie_name}
                       onChange={handleChange}
                       required
                     />
                   </div>
 
                   <div className="form-item">
-                    <label htmlFor="Image_Categorie">Image (optionnel)</label>
+                    <label htmlFor="categorie_image">Image (optionnel)</label>
                     <input
                       type="file"
-                      id="Image_Categorie"
-                      name="Image_Categorie"
+                      id="categorie_image"
+                      name="categorie_image"
                       style={{ display: 'none' }}
                       onChange={handleChange}
                     />
-                    <label htmlFor="Image_Categorie" className="label_image">
+                    <label htmlFor="categorie_image" className="label_image">
                       <div className="input_image">
-                        <span>{formData.Image_Categorie?.name || "Image (optionnel)"}</span>
+                        <span>{formData.categorie_image?.name || "Image (optionnel)"}</span>
                         <span><IoImageOutline /></span>
                       </div>
                     </label>
@@ -137,12 +138,12 @@ function ModifierCategorie() {
                 </div>
 
                 <div className="form-item">
-                  <label htmlFor="Commentaire">Commentaire</label>
+                  <label htmlFor="categorie_description">Commentaire</label>
                   <textarea
-                    id="Commentaire"
-                    name="Commentaire"
+                    id="categorie_description"
+                    name="categorie_description"
                     placeholder="Saisir un commentaire..."
-                    value={formData.Commentaire}
+                    value={formData.categorie_description}
                     onChange={handleChange}
                     rows="4"
                   />
@@ -158,6 +159,7 @@ function ModifierCategorie() {
           </div>
         </div>
       </div>
+      <ToastContainer />
     </>
   );
 }

@@ -5,6 +5,18 @@ import { Link } from 'react-router-dom';
 
 function ProfileUser() {
     const [isOpen, setIsOpen] = useState(false);
+
+    const [user, setUser] = useState({});
+    
+
+
+
+
+
+
+
+
+
     document.addEventListener('click', (e) => {
         const target = e.target.closest('.user-dropdown');
         if (!target) {

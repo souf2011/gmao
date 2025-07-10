@@ -30,7 +30,7 @@ function ModifierSuiviTravaux() {
 
     const handleModifier = async () => {
         try {
-            await axios.put(`http://localhost:3000/suivi_travaux/${id}`, formData);
+            await axios.put(`http://localhost:4000/suivi_travaux/${id}`, formData);
            
         } catch (error) {
             console.error('Erreur lors de la modification du suivi:', error);
@@ -40,7 +40,7 @@ function ModifierSuiviTravaux() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get(`http://localhost:3000/suivi_travaux/${id}`);
+                const response = await axios.get(`http://localhost:4000/suivi_travaux/${id}`);
                 setFormData(response.data);
             
             } catch (error) {

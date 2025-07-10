@@ -102,7 +102,7 @@ function AjouterDemandeApprovisionnement() {
                             </td>
                             <td>
                                 <input
-                                    type="NUMBER"
+                                    type="number"
                                     name="nda"
                                     placeholder="N° D.A"
                                     value={formData.numeroDA}

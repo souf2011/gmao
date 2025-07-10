@@ -6,14 +6,13 @@ import autoTable from "jspdf-autotable";
 
 const ExportElement = ({ data, fileName = "export", columns = null }) => {
     const exportToExcel = () => {
-        // Si data est un objet unique, on le met dans un tableau
         const filteredData = columns
             ? [data].map(row => {
                 let filtered = {};
                 columns.forEach(col => filtered[col] = row[col]);
                 return filtered;
             })
-            : [data]; // Encapsule l'objet dans un tableau si c'est un seul élément
+            : [data]; 
 
         const worksheet = XLSX.utils.json_to_sheet(filteredData);
         const workbook = XLSX.utils.book_new();
@@ -29,7 +28,7 @@ const ExportElement = ({ data, fileName = "export", columns = null }) => {
         if (!data) return;
 
         const cols = columns || Object.keys(data);
-        const rows = [cols.map(col => data[col])];  // Utilise un seul élément ici
+        const rows = [cols.map(col => data[col])];  
 
         autoTable(doc, {
             head: [cols],

@@ -37,6 +37,10 @@ import AjouterDemandeApprovisionnement from '../pages/Admin/Interventions/Demand
 import ModifierIntervention from '../pages/Admin/Interventions/ModifierIntervention';
 import ModifierSuiviTravaux from '../pages/Admin/Interventions/ModifierSuiviTravaux';
 import ModifierDA from '../pages/Admin/Interventions/DemandeApprovisionnement/ModifierDA';
+import ListsEmplacements from '../pages/Admin/PlusOptions/Emplacements/ListsEmplacements';
+import ModifierEmplacements from '../pages/Admin/PlusOptions/Emplacements/ModifierEmplacements';
+import DétailEmplacement from '../pages/Admin/PlusOptions/Emplacements/DétailEmplacement';
+import AjouterEmplacement from '../pages/Admin/PlusOptions/Emplacements/AjouterEmplacement';
 function AppRoute() {
     return (
         <Routes>
@@ -51,12 +55,17 @@ function AppRoute() {
 
 
 
-                {/* ------------------PlusOptions------------------ */}
+                {/* -------------------------PlusOptions------------------------------ */}
+                {/* ----------categorie------------ */}
                 <Route path="PlusOptions/catégorie/" element={<ListeCatégories />} />
                 <Route path="PlusOptions/catégorie/AjouterCatégorie" element={<AjouterCatégorie />} />
                 <Route path="PlusOptions/catégorie/:id" element={<DétailCatégorie />} />
                 <Route path="PlusOptions/catégorie/Modifier/:id" element={<ModifierCategorie />} />
-               
+                {/* --------------emplacements------------ */}
+                <Route path="PlusOptions/emplacements/" element={<ListsEmplacements />} />
+                <Route path="PlusOptions/emplacements/AjouterEmplacement" element={<AjouterEmplacement />} />
+                <Route path="PlusOptions/emplacements/ModifierEmplacement/:id" element={<ModifierEmplacements />} />
+                <Route path="PlusOptions/emplacements/:id" element={<DétailEmplacement />} />
 
                 {/* ------------------interventions------------------ */}
                 <Route path="interventions" element={<Interventions />} />
@@ -73,6 +82,7 @@ function AppRoute() {
                 <Route path="intervenants/AjouterIntervenant" element={<AjouterIntervenant />} />
                 <Route path="intervenants/Modifierintervenant/:id" element={<Modifierintervenant />} />
                 <Route path="intervenants/Intervenant/:id" element={<ProfileIntervenant />} />
+
                 {/* <Route path="test" element={<AjouterDemandeApprovisionnement />} /> */}
             </Route >
             <Route path="test" element={<Test />} />
@@ -90,6 +100,7 @@ function AppRoute() {
 
             {/* ------------------Partie Routes de Autres------------------- */}
             <Route path="/login" element={<Login />} />
+            <Route path="/" element={<Login />} />
             <Route path="*" element={<NotFound />} />
         </Routes >
     )

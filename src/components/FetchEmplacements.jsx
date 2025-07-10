@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import Select from 'react-select';
+import axiosClent from '../api/axiosClent';
 
 function FetchEmplacements({ formData, handleChange }) {
     const [emplacements, setEmplacements] = useState([]);
-    const [error, setError] = useState("");
-    const [loading, setLoading] = useState(true);
 
     const optionsEmplacement = emplacements.map(emp => ({
         value: emp.id,
@@ -16,21 +15,17 @@ function FetchEmplacements({ formData, handleChange }) {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://localhost:3000/Emplacement');
+                const response = await axiosClent.get('/emplacements');
                 setEmplacements(response.data);
             } catch (err) {
                 console.error('Erreur lors de la requête :', err);
-                setError(err.message);
-            } finally {
-                setLoading(false);
-            }
+            } 
         };
 
         fetchData();
     }, []);
     // --------------------end Data--------------------->
-    if (loading) return <div>Loading...</div>;
-    if (error) return <div>Error: {error}</div>;
+
 
     return (
         <div className="form-item">

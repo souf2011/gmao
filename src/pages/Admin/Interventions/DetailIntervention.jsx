@@ -35,7 +35,7 @@ function DetailIntervention() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const responseIntervention = await fetch(`http://localhost:3000/interventions/${id}`);
+                const responseIntervention = await fetch(`http://localhost:4000/interventions/${id}`);
                 const dataIntervention = await responseIntervention.json();
 
                 console.log(dataIntervention);

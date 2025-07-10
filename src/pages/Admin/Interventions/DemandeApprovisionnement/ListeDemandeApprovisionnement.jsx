@@ -21,7 +21,7 @@ function ListeDemandeApprovisionnement() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://localhost:3000/demandes');
+                const response = await axios.get('http://localhost:4000/demandes');
                 setDemandes(response.data);
             } catch (err) {
                 console.error('Erreur lors de la requête :', err);
@@ -84,7 +84,7 @@ function ListeDemandeApprovisionnement() {
                         onFilterChange={handleFilterChange}
                     />
                     <ExportButtons
-                        data={lignesAffichees}
+                        data={demandes}
                         fileName="Liste des demandes d'approvisionnement"
                         columns={["numeroDA","qte", "unite", "reference", "designation", "statut", "bonCommande"]}
                     />

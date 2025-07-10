@@ -35,7 +35,7 @@ function ModifierEquipement() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get(`http://localhost:3000/equipements/${id}`);
+                const response = await axios.get(`http://localhost:4000/equipements/${id}`);
                 const elm = response.data;
 
                 if (elm) {

@@ -2,21 +2,36 @@ import React, { useEffect, useState } from 'react';
 import Header from '../../../components/Header';
 import ConfirmationDelete from '../../../components/ConfirmationDelete';
 import userImage from '../../../assets/images/avatar.png';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { FaRegTrashAlt, FaChevronLeft } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";
+import axiosClent from '../../../api/axiosClent';
+import { toast } from 'react-toastify';
 
 function ProfileIntervenant() {
     const [afficheConfirme, setAfficheConfirme] = useState(false);
     const [intervenant, setIntervenant] = useState(null);
     const { id } = useParams();
+    const [loading, setLoading] = useState(true);
+    const navigate = useNavigate();
 
     const handleDeleteClick = () => {
         setAfficheConfirme(true);
     };
 
-    const confirmDelete = () => {
-        setAfficheConfirme(false);
+    // Confirmation de la suppression
+    const confirmDelete = async () => {
+        try {
+            await axiosClent.delete(`intervenants/${id}`);
+            setAfficheConfirme(false);
+            toast.success('Intervenant supprimé avec succès');
+            navigate('/admin/intervenants', {
+                state: { message: "Intervenant supprimé avec succès" }
+            });
+        } catch (error) {
+            console.error('Erreur lors de la suppression :', error);
+            toast.error("Erreur lors de la suppression !");
+        }
     };
 
     const cancelDelete = () => {
@@ -27,26 +42,33 @@ function ProfileIntervenant() {
         window.history.back();
     };
 
+    // Récupération des données de l'intervenant
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetch(`http://localhost:3000/intervenants/${id}`);
-                const data = await response.json();
-                setIntervenant(data);
+                const response = await axiosClent.get(`/intervenants/${id}`);
+                setIntervenant(response.data);
+                setLoading(false);
             } catch (error) {
                 console.error('Erreur lors de la récupération des données :', error);
+                setLoading(false);
             }
         };
         fetchData();
     }, [id]);
+
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+
     return (
         <>
             <Header />
             <div className='container'>
                 <div className='container_header'>
                     <div className='container_header_right'>
-                        <h1 className='container_title'>Liste des intervenant</h1>
-                        <p className='container_subtitle'>Gestion des profils des intervenant actifs</p>
+                        <h1 className='container_title'>Liste des intervenants</h1>
+                        <p className='container_subtitle'>Gestion des profils des intervenants actifs</p>
                         <span className="retour" onClick={Retour}><FaChevronLeft /> retour</span>
                     </div>
                     <div className='container_header_left'>
@@ -59,7 +81,7 @@ function ProfileIntervenant() {
                             <div className="section_profil">
                                 <div className="section_profil_left">
                                     <img
-                                        src={intervenant.image ? `http://localhost:3000/uploads/${intervenant.image}` : userImage}
+                                        src={intervenant.Image ? `${import.meta.env.VITE_BACKEND_URL}/storage/${intervenant.Image}` : userImage}
                                         alt="intervenant"
                                     />
                                     <div className='info'>
@@ -67,7 +89,9 @@ function ProfileIntervenant() {
                                         <p>{intervenant.Poste}</p>
                                     </div>
                                     <div className="profile_actions">
-                                        <Link to={`/admin/intervenants/Modifierintervenant/${intervenant.id}`}> <button className="btn_edit"><span><FaPenToSquare /></span>Modifier</button></Link>
+                                        <Link to={`/admin/intervenants/Modifierintervenant/${intervenant.id}`}>
+                                            <button className="btn_edit"><span><FaPenToSquare /></span>Modifier</button>
+                                        </Link>
                                         <button className="btn_delete" onClick={handleDeleteClick}>
                                             <span><FaRegTrashAlt /></span> Supprimer
                                         </button>

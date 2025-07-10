@@ -1,43 +1,48 @@
-import React, { useState } from 'react';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import '../styles/login.css';
-import logo from '../assets/images/logo.png';
-import axios from 'axios';
-
-const loginSchema = z.object({
-  username: z.string().min(1, { message: 'Username or email is required' }).email('Please enter a valid email'),
-  password: z.string().min(8, { message: 'Password must be at least 8 characters' })
-});
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "../styles/login.css";
+import logo from "../assets/images/logo.png";
+import axiosClent from "../Api/AxiosClent";
+import { useStateContext } from "../context/AppContext";
 
 function Login() {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    resolver: zodResolver(loginSchema)
-  });
+  // داخل function Login
+  const { setUser, setToken } = useStateContext();
 
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
 
-  const onSubmit = async (data) => {
     try {
-      // Obtenir le cookie CSRF
-      await axios.get('http://127.0.0.1:8000/sanctum/csrf-cookie', {
-        withCredentials: true,
-      });
+      const response = await axiosClent.post(
+        "/login",
+        { email, password },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+        }
+      );
 
-      // Envoyer la requête de login
-      const response = await axios.post('http://127.0.0.1:8000/login', data, {
-        withCredentials: true,
-      });
+      // Store user data in context
+      localStorage.setItem("ACCESS_TOKEN", response.data.token); // مثال
+      localStorage.setItem("User", JSON.stringify(response.data.user)); // مثال
+      setToken(response.data.token); // مثلا
+      setUser(response.data.user);
 
-      console.log('Login success:', response.data);
+      navigate("/admin");
     } catch (err) {
-      console.error('Login error:', err);
-      setError('Login failed. Please check your credentials.');
+      console.error("Login error:", err);
+      setError("Email ou mot de passe incorrect.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -46,45 +51,36 @@ function Login() {
       <div className="login-card">
         <img src={logo} alt="SGTM Logo" className="logo" />
         <h2 className="login-subtitle">Connexion à votre compte</h2>
-
         {error && <div className="error-message">{error}</div>}
 
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={handleSubmit}>
           <div className="form-fields">
             <div className="form-field">
               <input
-                type="text"
+                type="email"
                 className="field-input"
-                {...register('username')}
-                placeholder="Enter your email"
+                placeholder="Entrez votre email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               />
-              {errors.username && (
-                <p className="error-message">{errors.username.message}</p>
-              )}
             </div>
-
             <div className="form-field">
               <input
                 type="password"
                 className="field-input"
-                {...register('password')}
-                placeholder="Enter your password"
+                placeholder="Entrez votre mot de passe"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
               />
-              {errors.password && (
-                <p className="error-message">{errors.password.message}</p>
-              )}
             </div>
           </div>
 
           <div className="forgot-password">
             <a href="#">Mot de passe oublié ?</a>
           </div>
-          <button
-            type="submit"
-            className="login-button"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? 'Chargement...' : 'Se connecter'}
+
+          <button type="submit" className="login-button" disabled={loading}>
+            {loading ? "Chargement..." : "Se connecter"}
           </button>
         </form>
       </div>

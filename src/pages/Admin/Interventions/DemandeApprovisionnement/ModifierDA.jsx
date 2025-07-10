@@ -17,7 +17,7 @@ function AjouterDemandeApprovisionnement() {
 
 
     useEffect(() => {
-        fetch('http://localhost:3000/demandes')
+        fetch('http://localhost:4000/demandes')
             .then((response) => response.json())
             .then((data) => {
                 const demande = data.find(item => item.id === id);

@@ -224,48 +224,92 @@
   "Emplacement": [
     {
       "id": "1",
-      "name": "Pieux Gare Hay Reyad 11-2024"
+      "nom_emplacement": "Quai OCP Safi",
+      "description": "Zone de stockage de colonnes",
+      "address": "Quai OCP, Safi, Maroc",
+      "latitude": 32.0001,
+      "longitude": -9.2501
     },
     {
       "id": "2",
-      "name": "Viaduc Sakia El Hamra / Travaux pieux & palplanches"
+      "nom_emplacement": "Entrepôt Centrale Casablanca",
+      "description": "Entrepôt principal pour les équipements lourds",
+      "address": "Centrale Casablanca, Maroc",
+      "latitude": 33.5731,
+      "longitude": -7.5898
     },
     {
       "id": "3",
-      "name": "Dépôt FOSP"
+      "nom_emplacement": "Zone Industrielle Tanger",
+      "description": "Zone de stockage pour la production industrielle",
+      "address": "Tanger, Maroc",
+      "latitude": 35.7595,
+      "longitude": -5.8322
     },
     {
       "id": "4",
-      "name": "Embellissement du pont rail ONCF sur oued Bouregreg 01-2024"
+      "nom_emplacement": "Parc Logistique Rabat",
+      "description": "Centre logistique pour les équipements et outils",
+      "address": "Rabat, Maroc",
+      "latitude": 34.0207,
+      "longitude": -6.8416
     },
     {
       "id": "5",
-      "name": "BU FOSP_Structures métalliques & Appontements Bouregreg"
+      "nom_emplacement": "Zone Portuaire Agadir",
+      "description": "Zone de stockage portuaire",
+      "address": "Agadir, Maroc",
+      "latitude": 30.42,
+      "longitude": -9.5985
+    },
+    {
+      "nom_emplacement": "Site de Construction Marrakech",
+      "description": "Chantier de construction pour nouveaux projets",
+      "address": "Marrakech, Maroc",
+      "latitude": 31.634,
+      "longitude": -8.0049,
+      "id": "ac6f"
     },
     {
       "id": "6",
-      "name": "Quai OCP SAFI / Travaux colonnes ballastées offshore"
+      "nom_emplacement": "Entrepôt Fès",
+      "description": "Stockage d'équipements et matériaux",
+      "address": "Fès, Maroc",
+      "latitude": 34.033,
+      "longitude": -5.0003
     },
     {
       "id": "7",
-      "name": "Port NWM"
+      "nom_emplacement": "Centre Logistique Oujda",
+      "description": "Centre pour le stockage et la gestion des stocks",
+      "address": "Oujda, Maroc",
+      "latitude": 34.6863,
+      "longitude": -1.9104
     },
     {
       "id": "8",
-      "name": "SGTM"
+      "nom_emplacement": "Zone Industrielle Kenitra",
+      "description": "Zone industrielle pour l'assemblage et stockage",
+      "address": "Kenitra, Maroc",
+      "latitude": 34.262,
+      "longitude": -6.5771
     },
     {
       "id": "9",
-      "name": "CB_Quai OCP_SAFI"
+      "nom_emplacement": "Site d'Assemblage Casablanca",
+      "description": "Site pour l'assemblage des équipements lourds",
+      "address": "Casablanca, Maroc",
+      "latitude": 33.5731,
+      "longitude": -7.5898
     }
   ],
   "intervenants": [
     {
       "id": "1",
-      "Nom_intervenant": "Othmane AIT DOUCH",
+      "Nom_intervenant": "Nom Prenom",
       "Date_Naissance": "1990-04-20",
       "Telephone": "0662247107",
-      "Email": "Othmanedouch@gmail.com",
+      "Email": "NomPrenom@gmail.com",
       "Genre": "Homme",
       "Poste": "Chef de projet",
       "CIN": "AB123456",
@@ -421,8 +465,8 @@
     {
       "id": "3",
       "nom": "Mécanique & Machine",
-      "description": "Regroupe l'ensemble des équipements mécaniques",
-      "image": "mecanique"
+      "image": "mecanique",
+      "description": "Regroupe l'ensemble des équipements mécaniques"
     },
     {
       "id": "4",
@@ -447,11 +491,11 @@
     {
       "id": "1",
       "equipement": "61335-American terex HC 210",
-      "responsable": "Othmanedouch@gmail.com",
+      "responsable": "NomPrenom@gmail.com",
       "description": "Besoin des éléments de la flèche",
       "date": "2025-03-12",
       "emplacement": "Vladuc Sakia El Hamra / Travaux pieux & palplanches",
-      "demandeur": "Ait Douch Mohamed",
+      "demandeur": "Nom  Prenom",
       "statut": "Approvisionnement",
       "priorite": "Elevée",
       "etat": "Marche",
@@ -460,7 +504,7 @@
         {
           "id": "1",
           "dateSuivi": "2025-03-12",
-          "intervenant": "Ait Douch Mohamed",
+          "intervenant": "Nom  Prenom",
           "tache": "REF-2025-01",
           "nbHeures": "4 H",
           "pourcentage": "50 %"
@@ -468,7 +512,7 @@
         {
           "id": "1",
           "dateSuivi": "2025-03-13",
-          "intervenant": "Ait Douch Mohamed",
+          "intervenant": "Nom  Prenom",
           "tache": "REF-2025-02",
           "nbHeures": "4 H",
           "pourcentage": "60 %"
@@ -476,7 +520,7 @@
         {
           "id": " 1",
           "dateSuivi": "2025-03-14",
-          "intervenant": "Ait Douch Mohamed",
+          "intervenant": "Nom  Prenom",
           "tache": "REF-2025-03",
           "nbHeures": "4 H",
           "pourcentage": "70 %"
@@ -484,55 +528,8 @@
         {
           "id": " 1",
           "dateSuivi": "2025-03-15",
-          "intervenant": "Ait Douch Mohamed",
+          "intervenant": "Nom  Prenom",
           "tache": "REF-2025-04",
-          "nbHeures": "4 H",
-          "pourcentage": "80 %"
-        }
-      ]
-    },
-    {
-      "id": "2",
-      "equipement": "61335-American terex HC 210",
-      "responsable": "Othmanedouch@gmail.com",
-      "description": "Besoin des éléments de la flèche",
-      "date": "2025-03-12",
-      "emplacement": "Vladuc Sakia El Hamra / Travaux pieux & palplanches",
-      "demandeur": "Ait Douch Mohamed",
-      "statut": "Approvisionnement",
-      "priorite": "Elevée",
-      "etat": "Marche",
-      "type": "Correctif",
-      "suivis": [
-        {
-          "id": " 2",
-          "dateSuivi": "2025-03-12",
-          "intervenant": "Ait Douch Mohamed",
-          "tache": "REF-2025-05",
-          "nbHeures": "4 H",
-          "pourcentage": "50 %"
-        },
-        {
-          "id": "2",
-          "dateSuivi": "2025-03-13",
-          "intervenant": "Ait Douch Mohamed",
-          "tache": "REF-2025-06",
-          "nbHeures": "4 H",
-          "pourcentage": "60 %"
-        },
-        {
-          "id": " 2",
-          "dateSuivi": "2025-03-14",
-          "intervenant": "Ait Douch Mohamed",
-          "tache": "REF-2025-07",
-          "nbHeures": "4 H",
-          "pourcentage": "70 %"
-        },
-        {
-          "id": "2",
-          "dateSuivi": "2025-03-15",
-          "intervenant": "Ait Douch Mohamed",
-          "tache": "REF-2025-08",
           "nbHeures": "4 H",
           "pourcentage": "80 %"
         }
@@ -541,11 +538,11 @@
     {
       "id": " 3",
       "equipement": "61335-American terex HC 210",
-      "responsable": "Othmanedouch@gmail.com",
+      "responsable": "NomPrenom@gmail.com",
       "description": "Besoin des éléments de la flèche",
       "date": "2025-03-12",
       "emplacement": "Vladuc Sakia El Hamra / Travaux pieux & palplanches",
-      "demandeur": "Ait Douch Mohamed",
+      "demandeur": "Nom  Prenom",
       "statut": "Approvisionnement",
       "priorite": "Elevée",
       "etat": "Marche",
@@ -554,7 +551,7 @@
         {
           "id": "3",
           "dateSuivi": "2025-03-12",
-          "intervenant": "Ait Douch Mohamed",
+          "intervenant": "Nom  Prenom",
           "tache": "REF-2025-09",
           "nbHeures": "4 H",
           "pourcentage": "50 %"
@@ -562,7 +559,7 @@
         {
           "id": "3",
           "dateSuivi": "2025-03-13",
-          "intervenant": "Ait Douch Mohamed",
+          "intervenant": "Nom  Prenom",
           "tache": "REF-2025-10",
           "nbHeures": "4 H",
           "pourcentage": "60 %"
@@ -570,7 +567,7 @@
         {
           "id": "3",
           "dateSuivi": "2025-03-14",
-          "intervenant": "Ait Douch Mohamed",
+          "intervenant": "Nom  Prenom",
           "tache": "REF-2025-11",
           "nbHeures": "4 H",
           "pourcentage": "70 %"
@@ -578,7 +575,7 @@
         {
           "id": "3",
           "dateSuivi": "2025-03-15",
-          "intervenant": "Ait Douch Mohamed",
+          "intervenant": "Nom  Prenom",
           "tache": "REF-2025-12",
           "nbHeures": "4 H",
           "pourcentage": "80 %"
@@ -590,7 +587,7 @@
     {
       "id": "1",
       "dateSuivi": "2025-03-13",
-      "intervenant": "Ait Douch Mohamed",
+      "intervenant": "Nom  Prenom",
       "tache": "REF-2025-02",
       "nbHeures": "5",
       "pourcentage": "50"
@@ -598,7 +595,7 @@
     {
       "id": "2",
       "dateSuivi": "2025-03-13",
-      "intervenant": "Ait Douch Mohamed",
+      "intervenant": "Nom  Prenom",
       "tache": "REF-2025-02",
       "nbHeures": "6",
       "pourcentage": "75"
@@ -606,7 +603,7 @@
     {
       "id": "3",
       "dateSuivi": "2025-03-13",
-      "intervenant": "Ait Douch Mohamed",
+      "intervenant": "Nom  Prenom",
       "tache": "REF-2025-02",
       "nbHeures": "4",
       "pourcentage": "60"
@@ -614,12 +611,13 @@
     {
       "id": "4",
       "dateSuivi": "2025-03-13",
-      "intervenant": "Ait Douch Mohamed",
+      "intervenant": "Nom  Prenom",
       "tache": "REF-2025-02",
       "nbHeures": "3",
       "pourcentage": "40"
     }
-  ],"demandes": [
+  ],
+  "demandes": [
     {
       "id": "1",
       "numeroDA": "DA-4578",

@@ -34,7 +34,7 @@ function Modifierintervenant() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get(`http://localhost:3000/intervenants/${id}`);
+                const response = await axios.get(`http://localhost:4000/intervenants/${id}`);
                 const elm = response.data;
                 if (elm) {
                     setFormData({

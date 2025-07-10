@@ -6,18 +6,19 @@ import { PiDotsThreeOutlineVerticalLight } from "react-icons/pi";
 import { Link } from 'react-router-dom';
 import Pagination from '../../../components/Pagination';
 import ConfirmationDelete from '../../../components/ConfirmationDelete';
-import axios from 'axios';
 import FilterTable from '../../../components/FilterTable';
 import useFiltragePagination from '../../../hookes/PaginationFiltrage';
 import ExportButtons from '../../../components/ExportButtons';
-
+import axiosClient from '../../../api/axiosClent';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function ListeIntervenants() {
     const [intervenants, setIntervenants] = useState([]);
     const [afficheConfirme, setAfficheConfirme] = useState(false);
     const [intervenantDelete, setIntervenantDelete] = useState(null);
-    const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
+
 
 
 
@@ -26,11 +27,11 @@ function ListeIntervenants() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://localhost:3000/intervenants');
+                const response = await axiosClient.get('/intervenants');
                 setIntervenants(response.data);
+                setLoading(false);
             } catch (err) {
                 console.error('Erreur lors de la requête :', err);
-                setError(err.message);
             } finally {
                 setLoading(false);
             }
@@ -49,14 +50,16 @@ function ListeIntervenants() {
     const cancelDelete = () => setAfficheConfirme(false);
 
     const confirmDelete = async () => {
+        if (!intervenantDelete) return;
+
         try {
-            if (intervenantDelete) {
-                await axios.delete(`http://localhost:3000/intervenants/${intervenantDelete.id}`);
-                setIntervenants(intervenants.filter(elm => elm.id !== intervenantDelete.id));
-                setAfficheConfirme(false);
-            }
+            await axiosClient.delete(`intervenants/${intervenantDelete.id}`);
+            setIntervenants(prev => prev.filter(e => e.id !== intervenantDelete.id));
+            setAfficheConfirme(false);
+            toast.success('intervenants supprimé avec succès');
         } catch (error) {
             console.error('Erreur lors de la suppression :', error);
+            toast.error("Erreur lors de la suppression !");
         }
     };
     // ------------------end-confirmation------------------------>
@@ -67,8 +70,6 @@ function ListeIntervenants() {
 
     // -----------------------import hook pagination avec filtrage ---------------->
     const {
-        selectedType,
-        selectedValue,
         handleFilterChange,
         currentPage,
         setCurrentPage,
@@ -97,14 +98,13 @@ function ListeIntervenants() {
                 <div className="container_content">
 
                     <div className="exportFiltrage">
-                        {/* filtrage choiser type de filtre */}
                         <FilterTable
                             filterOptions={['Poste', 'Service']}
                             data={intervenants}
                             onFilterChange={handleFilterChange}
                         />
                         <ExportButtons
-                            data={lignesAffichees}
+                            data={intervenants}
                             fileName="Liste des Intervenants"
                             columns={["Nom_intervenant", "Poste", "Service", "Email", "Telephone"]}
                         />
@@ -122,27 +122,34 @@ function ListeIntervenants() {
                             </tr>
                         </thead>
                         <tbody className="table-body">
-                            {lignesAffichees.length > 0 ? lignesAffichees.map((elm, i) => (
-                                <tr key={i}>
-                                    <td>{elm.Nom_intervenant}</td>
-                                    <td>{elm.Poste}</td>
-                                    <td>{elm.Service}</td>
-                                    <td>{elm.Email}</td>
-                                    <td>{elm.Telephone}</td>
-                                    <td className='table_action'>
-                                    <div className="action-wrapper">
-                                        <Link to={`/admin/intervenants/Modifierintervenant/${elm.id}`}> <span><FaPenToSquare /></span> </Link>
-                                        <button onClick={() => handleDeleteClick(elm)}><span><FaRegTrashAlt /></span></button>
-                                        <Link to={`/admin/intervenants/Intervenant/${elm.id}`}><span><PiDotsThreeOutlineVerticalLight /></span></Link>
-                                        </div> 
-                                        </td>
-                                </tr>
-                            )) :
+                            {loading ? (
                                 <tr>
-                                    <td colSpan={4} style={{ padding: 12 }}>
-                                        aucune Intervenant trouvée
+                                    <td colSpan={6} style={{ padding: 12 }}>
+                                        Chargement des données...
                                     </td>
                                 </tr>
+                            ) : (
+                                lignesAffichees.length > 0 ? lignesAffichees.map((elm, i) => (
+                                    <tr key={i}>
+                                        <td>{elm.Nom_intervenant}</td>
+                                        <td>{elm.Poste}</td>
+                                        <td>{elm.Service}</td>
+                                        <td>{elm.Email}</td>
+                                        <td>{elm.Telephone}</td>
+                                        <td className='table_action'>
+                                            <div className="action-wrapper">
+                                                <Link to={`/admin/intervenants/Modifierintervenant/${elm.id}`}> <span><FaPenToSquare /></span> </Link>
+                                                <button onClick={() => handleDeleteClick(elm)}><span><FaRegTrashAlt /></span></button>
+                                                <Link to={`/admin/intervenants/Intervenant/${elm.id}`}><span><PiDotsThreeOutlineVerticalLight /></span></Link>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                )) :
+                                    <tr>
+                                        <td colSpan={4} style={{ padding: 12 }}>
+                                            aucune Intervenant trouvée
+                                        </td>
+                                    </tr>)
                             }
                         </tbody>
                     </table>
@@ -162,6 +169,9 @@ function ListeIntervenants() {
                     onConfirm={confirmDelete}
                 />
             </div>
+            <ToastContainer
+                autoClose={1500}
+            />
         </>
     );
 }
