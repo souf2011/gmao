@@ -6,7 +6,7 @@ import { FaPlus, FaSearch, FaRegTrashAlt, FaChevronLeft } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";
 import { PiDotsThreeOutlineVerticalLight } from "react-icons/pi";
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import axiosClient from '../../../api/axiosClent';
 import useFiltragePagination from '../../../hookes/PaginationFiltrage';
 import ExportButtons from '../../../components/ExportButtons';
 import FilterTable from '../../../components/FilterTable';
@@ -27,7 +27,7 @@ function ListeInterventions() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://localhost:4000/interventions');
+                const response = await  await axiosClient.get('/intervention');
                 setInterventions(response.data);
             } catch (err) {
                 console.error('Erreur lors de la requête :', err);
@@ -48,7 +48,7 @@ function ListeInterventions() {
     };
     const confirmDelete = async () => {
         try {
-            await axios.delete(`http://localhost:4000/interventions/${interventionToDelete.id}`);
+            await axiosClient.delete(`/intervention/${interventionToDelete.id}`);
             setInterventions(interventions.filter(item => item.id !== interventionToDelete.id));
             setAfficheConfirme(false);
         } catch (error) {
