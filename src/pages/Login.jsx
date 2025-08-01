@@ -34,10 +34,15 @@ function Login() {
       // Store user data in context
       localStorage.setItem("ACCESS_TOKEN", response.data.token); // مثال
       localStorage.setItem("User", JSON.stringify(response.data.user)); // مثال
+      localStorage.setItem("role", response.data.user.role);
       setToken(response.data.token); // مثلا
       setUser(response.data.user);
 
-      navigate("/admin");
+      if (response.data.user.role === 'admin') {
+        navigate('/admin');
+      } else {
+        navigate('/admin'); // Or any other user dashboard/home page
+      }
     } catch (err) {
       console.error("Login error:", err);
       setError("Email ou mot de passe incorrect.");

@@ -12,7 +12,7 @@ import DétailCatégorie from '../pages/Admin/PlusOptions/catégorie/DétailCat�
 import ModifierCategorie from '../pages/Admin/PlusOptions/catégorie/ModifierCatégorie';
 import DemandeIntervention from '../pages/Admin/Interventions/DemandeIntervention';
 
-
+import Main from '../pages/Admin/Gestion_des_utilisateurs/Main_gestion.jsx';
 // ------------------utilisateur routes ------------>
 // import UserLayout from '../layouts/UserLayout';
 // import Home from '../pages/user/Home';
@@ -41,10 +41,13 @@ import ListsEmplacements from '../pages/Admin/PlusOptions/Emplacements/ListsEmpl
 import ModifierEmplacements from '../pages/Admin/PlusOptions/Emplacements/ModifierEmplacements';
 import DétailEmplacement from '../pages/Admin/PlusOptions/Emplacements/DétailEmplacement';
 import AjouterEmplacement from '../pages/Admin/PlusOptions/Emplacements/AjouterEmplacement';
+import Main_gestion from "../pages/Admin/Gestion_des_utilisateurs/Main_gestion.jsx";
+import NotAuthorized from "../components/NotAuthorized.jsx";
+import AdminRoute from "../components/AdminRoute.jsx";
 function AppRoute() {
     return (
         <Routes>
-            {/* ------------------Partie Routes de admin------------------- */}
+            {/* ------------------ Admin Routes ------------------- */}
             <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<Dashboard />} />
                 <Route path="equipements" element={<Equipements />} />
@@ -53,21 +56,29 @@ function AppRoute() {
                 <Route path="equipements/DetailEquipement/:id" element={<DetailEquipement />} />
                 <Route path="equipements/PlusDetails/:id" element={<PlusDetails />} />
 
+                {/* ✅ Protect this route with AdminRoute */}
+                <Route
+                    path="gestion_des_utilisateurs/main_gestion"
+                    element={
+                        <AdminRoute>
+                            <Main_gestion />
+                        </AdminRoute>
+                    }
+                />
 
-
-                {/* -------------------------PlusOptions------------------------------ */}
-                {/* ----------categorie------------ */}
+                {/* PlusOptions - catégorie */}
                 <Route path="PlusOptions/catégorie/" element={<ListeCatégories />} />
                 <Route path="PlusOptions/catégorie/AjouterCatégorie" element={<AjouterCatégorie />} />
                 <Route path="PlusOptions/catégorie/:id" element={<DétailCatégorie />} />
                 <Route path="PlusOptions/catégorie/Modifier/:id" element={<ModifierCategorie />} />
-                {/* --------------emplacements------------ */}
+
+                {/* PlusOptions - emplacements */}
                 <Route path="PlusOptions/emplacements/" element={<ListsEmplacements />} />
                 <Route path="PlusOptions/emplacements/AjouterEmplacement" element={<AjouterEmplacement />} />
                 <Route path="PlusOptions/emplacements/ModifierEmplacement/:id" element={<ModifierEmplacements />} />
                 <Route path="PlusOptions/emplacements/:id" element={<DétailEmplacement />} />
 
-                {/* ------------------interventions------------------ */}
+                {/* Interventions */}
                 <Route path="interventions" element={<Interventions />} />
                 <Route path="interventions/DemandeIntervention" element={<DemandeIntervention />} />
                 <Route path="interventions/:id" element={<DetailIntervention />} />
@@ -77,32 +88,22 @@ function AppRoute() {
                 <Route path="interventions/DemandeApprovisionnement" element={<ListeDemandeApprovisionnement />} />
                 <Route path="interventions/DemandeApprovisionnement/ModifierDA/:id" element={<ModifierDA />} />
                 <Route path="interventions/DemandeApprovisionnement/AjouterDemandeApprovisionnement" element={<AjouterDemandeApprovisionnement />} />
-                {/* ------------------Intervenant------------------ */}
-                < Route path="intervenants" element={<Intervenants />} />
+
+                {/* Intervenants */}
+                <Route path="intervenants" element={<Intervenants />} />
                 <Route path="intervenants/AjouterIntervenant" element={<AjouterIntervenant />} />
                 <Route path="intervenants/Modifierintervenant/:id" element={<Modifierintervenant />} />
                 <Route path="intervenants/Intervenant/:id" element={<ProfileIntervenant />} />
+            </Route>
 
-                {/* <Route path="test" element={<AjouterDemandeApprovisionnement />} /> */}
-            </Route >
-            <Route path="test" element={<Test />} />
-
-
-
-            {/* ------------------Partie Routes de utilisateur------------------- */}
-
-            {/* <Route path="/" element={<UserLayout />}>
-                <Route index element={<Home />} />
-                <Route path="equipements" element={<EquipementsList />} />
-                <Route path="demande-intervention" element={<DemandeIntervention />} />
-            </Route> */}
-
-
-            {/* ------------------Partie Routes de Autres------------------- */}
+            {/* ------------------ Other Routes OUTSIDE AdminLayout ------------------- */}
             <Route path="/login" element={<Login />} />
+            <Route path="/not-authorized" element={<NotAuthorized />} />
+            <Route path="test" element={<Test />} />
             <Route path="/" element={<Login />} />
             <Route path="*" element={<NotFound />} />
-        </Routes >
+        </Routes>
+
     )
 }
 

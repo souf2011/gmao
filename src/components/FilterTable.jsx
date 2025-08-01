@@ -37,7 +37,7 @@ function FilterTable({ filterOptions, data, onFilterChange }) {
                     type="text"
                     id="search"
                     name="search"
-                    placeholder="Rechercher un Intervenant"
+                    placeholder="Rechercher "
                     className="search_input"
                     onChange={handleSearchChange}
                 />

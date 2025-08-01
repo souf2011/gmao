@@ -5,7 +5,7 @@ import '../../styles/sidebare.css';
 // ----------------import Icons From Icons React------------------>
 import { RxDashboard } from "react-icons/rx";
 import { RiUserSettingsLine } from "react-icons/ri";
-import { FaChevronDown, FaTools, FaTags ,FaToolbox } from "react-icons/fa";
+import {FaChevronDown, FaTools, FaTags, FaToolbox, FaUsers} from "react-icons/fa";
 import { FiLayers, FiMapPin, FiSettings, FiLogOut } from "react-icons/fi";
 import { TfiBarChart } from "react-icons/tfi";
 import { FaChevronLeft } from "react-icons/fa";
@@ -50,6 +50,12 @@ function Sidebare() {
                             <NavLink to="/admin/" end className={({ isActive }) => isActive ? 'active' : ''} onClick={() => setIsOpen(false)}>
                                 <span><RxDashboard /></span>
                                 <span className="link-text">Dashboard</span>
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/admin/gestion_des_utilisateurs/main_gestion" className={({ isActive }) => isActive ? 'active' : ''} onClick={() => setIsOpen(false)}>
+                                <span><FaUsers /></span>
+                                <span className="link-text">Gestion des utilisateurs</span>
                             </NavLink>
                         </li>
                         <li>
