@@ -45,7 +45,7 @@ function GestionUtilisateurs() {
     const confirmDelete = async () => {
         if (!userToDelete) return;
         try {
-            await axiosClient.delete(`/utilisateurs/${userToDelete.id}`); // Adjust endpoint
+            await axiosClient.delete(`/users/${userToDelete.id}`); // Adjust endpoint
             setUsers(prev => prev.filter(u => u.id !== userToDelete.id));
             toast.success('Utilisateur supprimé avec succès');
         } catch (error) {
@@ -77,7 +77,7 @@ function GestionUtilisateurs() {
                         <p className="container_subtitle">Liste des comptes utilisateurs et leurs rôles</p>
                     </div>
                     <div className="container_header_left">
-                        <Link to="/admin/gestion_des_utilisateurs/ajouter" className="btn_link">
+                        <Link to="/admin/gestion_des_utilisateurs/AddUser" className="btn_link">
                             <span><FaPlus /></span> Ajouter un utilisateur
                         </Link>
                     </div>
@@ -93,7 +93,7 @@ function GestionUtilisateurs() {
                         <ExportButtons
                             data={users}
                             fileName="Liste_des_utilisateurs"
-                            columns={["nom", "email", "role", "telephone"]}
+                            columns={["nom", "email", "role"]}
                         />
                     </div>
 
@@ -104,7 +104,8 @@ function GestionUtilisateurs() {
                                 <th>Nom</th>
                                 <th>Email</th>
                                 <th>Rôle</th>
-                                <th>Password</th>
+                                <th>Date de création</th>
+                                <th>Dernière connexion</th>
                                 <th>Actions</th>
                             </tr>
                             </thead>
@@ -114,12 +115,13 @@ function GestionUtilisateurs() {
                                     <td>{user.name}</td>
                                     <td>{user.email}</td>
                                     <td>{user.role}</td>
-                                    <td>{user.password}</td>
+                                    <td>{new Date(user.created_at).toLocaleString()}</td>
+                                    <td>{user.last_login ? new Date(user.last_login).toLocaleString() : 'Jamais connecté'}</td>
                                     <td className="table_action">
                                         <td className='table_action'>
-                                            <Link to={`/admin/gestion_des_utilisateurs/${user.id}`}> <span><FaPenToSquare /></span> </Link>
+                                            <Link to={`/admin/gestion_des_utilisateurs/ModifyUser/${user.id}`}> <span><FaPenToSquare /></span> </Link>
                                             <button onClick={() => handleDeleteClick(user)}>  <span><FaRegTrashAlt /></span></button>
-                                            <Link to={`/admin/gestion_des_utilisateurs/${user.id}`}>  <span><PiDotsThreeOutlineVerticalLight /></span></Link>
+                                            <Link to={`/admin/gestion_des_utilisateurs/PlusDetailsUser/${user.id}`}>  <span><PiDotsThreeOutlineVerticalLight /></span></Link>
                                         </td>
                                     </td>
                                 </tr>

@@ -24,7 +24,7 @@ import Login from '../pages/Login';
 import NotFound from '../pages/NotFound';
 import AjouterIntervenant from '../pages/Admin/Intervenants/AjouterIntervenant';
 import ProfileIntervenant from '../pages/Admin/Intervenants/ProfileIntervenant';
-
+import PlusDetailsUser from '../pages/Admin/Gestion_des_utilisateurs/PlusDetailsUser.jsx';
 import Test from '../pages/Test';
 import Modifierintervenant from '../pages/Admin/Intervenants/Modifierintervenant';
 import ModifierEquipement from '../pages/Admin/Equipements/ModifierEquipement';
@@ -44,6 +44,8 @@ import AjouterEmplacement from '../pages/Admin/PlusOptions/Emplacements/AjouterE
 import Main_gestion from "../pages/Admin/Gestion_des_utilisateurs/Main_gestion.jsx";
 import NotAuthorized from "../components/NotAuthorized.jsx";
 import AdminRoute from "../components/AdminRoute.jsx";
+import ModifyUser from "../pages/Admin/Gestion_des_utilisateurs/ModifyUser.jsx";
+import AddUser from "../pages/Admin/Gestion_des_utilisateurs/AddUser.jsx";
 function AppRoute() {
     return (
         <Routes>
@@ -54,7 +56,7 @@ function AppRoute() {
                 <Route path="equipements/AjouterEquipement" element={<AjouterEquipement />} />
                 <Route path="equipements/ModifierEquipement/:id" element={<ModifierEquipement />} />
                 <Route path="equipements/DetailEquipement/:id" element={<DetailEquipement />} />
-                <Route path="equipements/PlusDetails/:id" element={<PlusDetails />} />
+                <Route path="equipements/PlusDetailsUser/:id" element={<PlusDetails />} />
 
                 {/* ✅ Protect this route with AdminRoute */}
                 <Route
@@ -65,6 +67,33 @@ function AppRoute() {
                         </AdminRoute>
                     }
                 />
+                <Route
+                    path="gestion_des_utilisateurs/PlusDetailsUser/:id"
+                    element={
+                        <AdminRoute>
+                            <PlusDetailsUser />
+                        </AdminRoute>
+                     }
+                />
+                <Route
+                    path="gestion_des_utilisateurs/ModifyUser/:id"
+                    element={
+                        <AdminRoute>
+                            <ModifyUser  />
+                        </AdminRoute>
+                    }
+                />
+                <Route
+                    path="gestion_des_utilisateurs/AddUser"
+                    element={
+                        <AdminRoute>
+                            <AddUser  />
+                        </AdminRoute>
+                    }
+                />
+
+
+
 
                 {/* PlusOptions - catégorie */}
                 <Route path="PlusOptions/catégorie/" element={<ListeCatégories />} />
