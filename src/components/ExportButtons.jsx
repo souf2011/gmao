@@ -28,7 +28,22 @@ const ExportButtons = ({ data, fileName = "export", columns = null }) => {
         if (data.length === 0) return;
 
         const cols = columns || Object.keys(data[0]);
-        const rows = data.map(obj => cols.map(col => obj[col]));
+
+        const rows = data.map(obj =>
+            cols.map(col => {
+                const value = obj[col];
+
+                if (col === 'last_login') {
+                    return value ? new Date(value).toLocaleString('fr-FR') : 'Jamais connecté';
+                }
+
+                if (col === 'created_at') {
+                    return value ? new Date(value).toLocaleString('fr-FR') : '';
+                }
+
+                return value !== null && value !== undefined ? value.toString() : '';
+            })
+        );
 
         autoTable(doc, {
             head: [cols],
@@ -39,6 +54,7 @@ const ExportButtons = ({ data, fileName = "export", columns = null }) => {
         doc.text(`Export: ${fileName}`, 14, 15);
         doc.save(`${fileName}.pdf`);
     };
+
 
     const handleExportChange = (e) => {
         const value = e.target.value;

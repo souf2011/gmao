@@ -2,24 +2,51 @@ import React, { useEffect, useState } from 'react';
 import Header from '../../../components/Header';
 import ConfirmationDelete from '../../../components/ConfirmationDelete';
 import userImage from '../../../assets/images/user.png';
-import { Link, useParams } from 'react-router-dom';
+import {Link, useNavigate, useParams} from 'react-router-dom';
 import { FaRegTrashAlt, FaChevronLeft } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";
 import axiosClent from "../../../Api/AxiosClent.js";
+import {toast} from "react-toastify";
 
 function PlusDetailsUser() {
     const [showConfirm, setShowConfirm] = useState(false);
     const [user, setUser] = useState(null);
     const { id } = useParams();
-    console.log("User ID:", id);
+    const [showMore, setShowMore] = useState(false);
+
+    const navigate = useNavigate();
+    function calculateAge(birthdate) {
+        const birth = new Date(birthdate);
+        const today = new Date();
+        let age = today.getFullYear() - birth.getFullYear();
+        const m = today.getMonth() - birth.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+            age--;
+        }
+        return age;
+    }
+    const toggleDetails = () => {
+        setShowMore(prev => !prev);
+    };
+
     const handleDeleteClick = () => {
         setShowConfirm(true);
     };
 
-    const confirmDelete = () => {
-        // TODO: delete logic here (axios/fetch)
-        setShowConfirm(false);
+    const confirmDelete = async () => {
+        try {
+            await axiosClent.delete(`/users/${id}`);
+            // Optionally show a success notification
+            toast.success("Utilisateur supprimé avec succès !");
+            setShowConfirm(false);
+            navigate('/admin/gestion_des_utilisateurs/main_gestion');
+        } catch (error) {
+            console.error("Erreur lors de la suppression :", error);
+            toast.error("Impossible de supprimer l'utilisateur.");
+            setShowConfirm(false);
+        }
     };
+
 
     const cancelDelete = () => {
         setShowConfirm(false);
@@ -33,7 +60,7 @@ function PlusDetailsUser() {
         const fetchUser = async () => {
             try {
                 const response = await axiosClent(`/users/${id}`);
-                setUser(response.data); // Axios puts JSON in response.data
+                setUser(response.data);
             } catch (error) {
                 console.error('Erreur lors de la récupération des données utilisateur :', error);
             }
@@ -41,7 +68,6 @@ function PlusDetailsUser() {
 
         fetchUser();
     }, [id]);
-
 
     return (
         <>
@@ -71,7 +97,6 @@ function PlusDetailsUser() {
                                 </div>
 
                                 <div className='historique'>
-                                    {/* You can add links like user activity/history if needed */}
                                     <Link>Historique des connexions</Link>
                                     <Link>Rôles attribués</Link>
                                 </div>
@@ -85,28 +110,39 @@ function PlusDetailsUser() {
                                             <p><strong>Nom :</strong> {user?.name}</p>
                                             <p><strong>Email :</strong> {user?.email}</p>
                                             <p><strong>Rôle :</strong> {user?.role}</p>
-                                            {/* Add more fields if available */}
                                         </div>
                                     </div>
 
                                     <div className="equipementDtail_right_header_bottom">
-                                        <Link to={`/admin/gestion_des_utilisateurs/PlusDetails/${id}`} className='btn_more'>
-                                            <FaPenToSquare /> Plus de détails
-                                        </Link>
-                                        <Link to={`/admin/gestion_des_utilisateurs/PlusDetails/${id}`} className='btn_edit'>
+                                        <button className='btn_more' onClick={toggleDetails}>
+                                            <FaPenToSquare /> {showMore ? "Moins de détails" : "Plus de détails"}
+                                        </button>
+
+                                        <Link to={`/admin/gestion_des_utilisateurs/ModifyUser/${id}`} className='btn_edit'>
                                             <FaPenToSquare /> Modifier
                                         </Link>
+
                                         <button className='btn_delete' onClick={handleDeleteClick}>
                                             <FaRegTrashAlt /> Supprimer
                                         </button>
-                                    </div>
+
+                                        {showMore && (
+                                            <div className="more-details">
+                                                <h3>Informations complémentaires</h3>
+                                                <p><strong>Téléphone :</strong> {user?.phone || 'Non renseigné'}</p>
+                                                <p><strong>Adresse :</strong> {user?.address || 'Non renseignée'}</p>
+                                                <p><strong>Âge :</strong> {user?.birthdate ? calculateAge(user.birthdate) + ' ans' : 'Non renseigné'}</p>
+                                                <p><strong>Date de création :</strong> {user?.created_at ? new Date(user.created_at).toLocaleDateString() : '---'}</p>
+                                                <p><strong>Dernière mise à jour :</strong> {user?.updated_at ? new Date(user.updated_at).toLocaleDateString() : '---'}</p>
+                                            </div>
+                                        )}
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
+            </div>
             <ConfirmationDelete
                 affiche={showConfirm}
                 onCancel={cancelDelete}

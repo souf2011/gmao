@@ -57,7 +57,13 @@ function Login() {
         <img src={logo} alt="SGTM Logo" className="logo" />
         <h2 className="login-subtitle">Connexion à votre compte</h2>
         {error && <div className="error-message">{error}</div>}
-
+        <div className="forgot-password">
+          <p>Vous n’avez pas de compte ?</p>
+          <a href="#"  onClick={() => navigate('/inscription')}
+          >
+            S'inscrire
+          </a>
+        </div>
         <form onSubmit={handleSubmit}>
           <div className="form-fields">
             <div className="form-field">

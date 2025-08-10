@@ -1,12 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { FaSearch } from 'react-icons/fa'; 
+import { FaSearch } from 'react-icons/fa';
 
 function FilterTable({ filterOptions, data, onFilterChange }) {
     const [selectedType, setSelectedType] = useState('');
     const [selectedValue, setSelectedValue] = useState('');
 
-    const getUniqueValues = (type) => {
-        const values = data.map(item => item[type]).filter(Boolean);
+    const getUniqueValues = (key) => {
+        const values = data.map(item => {
+            if (key === 'last_login') {
+                return item[key] ? new Date(item[key]).toLocaleString('fr-FR') : 'Jamais connecté';
+            } else if (key === 'created_at') {
+                return item[key] ? new Date(item[key]).toLocaleString('fr-FR') : '';
+            } else {
+                return item[key] ?? '';
+            }
+        });
+
         return [...new Set(values)];
     };
 
@@ -50,11 +59,10 @@ function FilterTable({ filterOptions, data, onFilterChange }) {
                 <select value={selectedType} onChange={(e) => setSelectedType(e.target.value)}>
                     <option value="">Type Filtrage</option>
                     {filterOptions.map((option, index) => (
-                        <option key={index} value={option}>{option}</option>
+                        <option key={index} value={option.value}>{option.label}</option>
                     ))}
                 </select>
             </div>
-
             <div className="select_filter_table">
                 <select
                     value={selectedValue}

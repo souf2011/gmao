@@ -46,6 +46,7 @@ import NotAuthorized from "../components/NotAuthorized.jsx";
 import AdminRoute from "../components/AdminRoute.jsx";
 import ModifyUser from "../pages/Admin/Gestion_des_utilisateurs/ModifyUser.jsx";
 import AddUser from "../pages/Admin/Gestion_des_utilisateurs/AddUser.jsx";
+import Inscription from "../pages/Inscription.jsx";
 function AppRoute() {
     return (
         <Routes>
@@ -127,6 +128,7 @@ function AppRoute() {
 
             {/* ------------------ Other Routes OUTSIDE AdminLayout ------------------- */}
             <Route path="/login" element={<Login />} />
+            <Route path="/inscription" element={<Inscription />} />
             <Route path="/not-authorized" element={<NotAuthorized />} />
             <Route path="test" element={<Test />} />
             <Route path="/" element={<Login />} />

@@ -52,7 +52,9 @@ body {
 
 .form-field {
   position: relative;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  color:rgba(255, 255, 255, 0.7);
+
 }
 
 .field-input {
@@ -61,22 +63,26 @@ body {
   background: var(--input-bg);
   border: 1px solid var(--white);
   border-radius: 5px;
-  color: var(--text-white);
   font-size: 1rem;
   outline: none;
   transition: border-color 0.3s ease;
+  appearance: none;
+  color:rgba(255, 255, 255, 0.7);
 }
 
-.field-input::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+
+select option {
+  background-color: black  ; /* light gray like a placeholder */
 }
+
+
 
 .field-input:focus {
   border-color: var(--primary-orange);
 }
 
 .forgot-password {
-  text-align: right;
+  text-align: center;
   margin: 1rem 0 2rem 0;
 }
 

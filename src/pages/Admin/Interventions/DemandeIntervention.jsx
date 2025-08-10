@@ -1,8 +1,8 @@
 import { FaChevronLeft } from "react-icons/fa";
 import Header from "../../../components/Header";
 import { IoImageOutline } from "react-icons/io5";
-import { useState } from "react";
-
+import { useState, useEffect } from "react";
+import axiosClent from '../../../api/axiosClent';
 function DemandeIntervention() {
   const [formData, setFormData] = useState({
     equipement: "",
@@ -11,9 +11,23 @@ function DemandeIntervention() {
     type: "",
     priorite: "",
     demandeur: "",
-    etat: "",
+    responsable: "",
     file: null,
   });
+  const [responsables, setResponsables] = useState([]);
+
+  useEffect(() => {
+    const fetchResponsables = async () => {
+      try {
+        const response = await axiosClent.get('/users?role=intervenant'); // adapte l’URL à ton API
+        setResponsables(response.data);
+      } catch (err) {
+        console.error("Erreur chargement responsables :", err);
+      }
+    };
+
+    fetchResponsables();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
@@ -23,11 +37,32 @@ function DemandeIntervention() {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Formulaire soumis avec les données suivantes :", formData);
-    alert("Formulaire soumis (simulation) !");
+  const handleSubmit = async (e) => {
+    console.log('handleSubmit appelé');
+    e.preventDefault(); // empêche le rechargement de la page
+
+    const data = new FormData(); // pour envoyer les données multipart/form-data
+    data.append('equipement', formData.equipement);
+    data.append('description', formData.descriptionPanne);
+    data.append('emplacement', formData.emplacement);
+    data.append('type', formData.type);
+    data.append('priorite', formData.priorite);
+    data.append('demandeur', formData.demandeur);
+    data.append('intervenant_id', formData.responsable);
+
+    if (formData.file) {
+      data.append('file', formData.file);
+    }
+
+    try {
+      await axiosClent.post('/intervention', data);
+      alert('Intervention enregistrée avec succès');
+      // reset du formulaire possible ici si tu veux
+    } catch (error) {
+      console.error("Erreur d'enregistrement :", error);
+    }
   };
+
 
   const Retour = () => {
     window.history.back();
@@ -139,22 +174,23 @@ function DemandeIntervention() {
                     required
                   />
                 </div>
-
                 <div className="form-item">
-                  <label htmlFor="etat">Etat</label>
-                  <select
-                    id="etat"
-                    name="etat"
-                    value={formData.etat}
+                  <label htmlFor="responsable">Responsable</label>
+                <select
+                    id="responsable"
+                    name="responsable"
+                    value={formData.responsable}
                     onChange={handleChange}
                     required
-                  >
-                    <option value="">Sélectionner l'Etat</option>
-                    <option value="nouveau">Marche</option>
-                    <option value="en_cours">Marche</option>
-                    <option value="termine">Marche</option>
-                  </select>
-                </div>
+                >
+                  <option value="">Sélectionner un responsable</option>
+                  {responsables.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.name}
+                      </option>
+                  ))}
+                </select>
+              </div>
 
                 <div className="form-item">
                   <label htmlFor="file">File de Intervention (optionnel)</label>
@@ -175,7 +211,7 @@ function DemandeIntervention() {
               </div>
 
               <div className="form-button">
-                <button type="submit" className="btn_submit">
+                <button type="submit" className="btn_submit" >
                   Enregistrer 
                 </button>
               </div>

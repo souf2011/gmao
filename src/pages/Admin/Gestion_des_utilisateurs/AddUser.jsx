@@ -2,12 +2,15 @@ import { FaChevronLeft } from "react-icons/fa";
 import Header from '../../../components/Header';
 import { useState } from 'react';
 import axiosClent from '../../../api/axiosClent';
+import {useNavigate} from "react-router-dom";
+
+
 
 function AddUser() {
     const [formData, setFormData] = useState({});
     const [erreur, setErreur] = useState('');
     const [succes, setSucces] = useState('');
-
+    const navigate = useNavigate();
     const handleRetour = () => {
         window.history.back();
     };
@@ -20,9 +23,12 @@ function AddUser() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const requiredFields = ['name', 'email', 'password', 'role'];
+        const requiredFields = ['name', 'email', 'password', 'role','Confirmpassword'];
         const isValid = requiredFields.every(field => (formData[field] || '').trim() !== '');
-
+        if (formData.password !== formData.Confirmpassword) {
+            setErreur("Les mots de passe ne correspondent pas.");
+            return;
+        }
         if (!isValid) {
             setErreur("Veuillez remplir tous les champs obligatoires.");
             return;
@@ -30,15 +36,21 @@ function AddUser() {
 
         try {
             // Trim all form fields before sending
-            const trimmedData = {};
-            requiredFields.forEach(field => {
-                trimmedData[field] = formData[field].trim();
-            });
-
+            const trimmedData = {
+                name: formData.name.trim(),
+                email: formData.email.trim(),
+                password: formData.password.trim(),
+                role: formData.role.trim()
+            };
             await axiosClent.post('/users', trimmedData);
             setSucces("Utilisateur ajouté avec succès !");
+            setTimeout(() => {
+                setSucces('');
+                navigate('/admin');
+                }, 1000); // Hide the message after 3 seconds
+
             setErreur('');
-            setFormData({ name: '', email: '', password: '', role: '' });
+            setFormData({ name: '', email: '', password: '', role: '',Confirmpassword: '' });
         } catch (error) {
             console.error(error);
             // If API returns errors, show them:
@@ -79,6 +91,7 @@ function AddUser() {
                                         placeholder="Saisir le nom complet"
                                         value={formData.name || ''}
                                         onChange={handleChange}
+
                                         required
                                     />
                                 </div>
@@ -91,6 +104,7 @@ function AddUser() {
                                         placeholder="exemple@email.com"
                                         value={formData.email || ''}
                                         onChange={handleChange}
+                                        pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
                                         required
                                     />
                                 </div>
@@ -107,7 +121,11 @@ function AddUser() {
                                         value={formData.password || ''}
                                         onChange={handleChange}
                                         required
+                                        pattern=".{8,20}"
+                                        onInvalid={(e) => e.target.setCustomValidity("Le mot de passe doit contenir entre 8 et 20 caractères.")}
+                                        onInput={(e) => e.target.setCustomValidity("")}
                                     />
+
                                 </div>
                                 <div className="form-item">
                                     <label htmlFor="role">Rôle</label>
@@ -127,6 +145,25 @@ function AddUser() {
                                     </select>
                                 </div>
                             </div>
+                            <div className="form-item">
+                                <label htmlFor="Confirmpassword">Confirmer votre Mot de passe</label>
+                                <input
+                                    type="password"
+                                    id="Confirmpassword"
+                                    name="Confirmpassword"
+                                    placeholder="confirmer votre mot de passe"
+                                    value={formData.Confirmpassword || ''}
+                                    onChange={handleChange}
+                                    required
+                                    style={{ width: '485px' }}
+                                    pattern=".{8,20}"
+                                    onInvalid={(e) => e.target.setCustomValidity("Le mot de passe doit contenir entre 8 et 20 caractères.")}
+                                    onInput={(e) => e.target.setCustomValidity("")}
+
+                                />
+                            </div>
+
+
                             {succes && <p style={{ color: 'green' }}>{succes}</p>}
                             {erreur && <p style={{ color: 'red' }}>{erreur}</p>}
 

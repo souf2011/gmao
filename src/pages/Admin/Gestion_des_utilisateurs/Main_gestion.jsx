@@ -86,14 +86,20 @@ function GestionUtilisateurs() {
                 <div className="container_content">
                     <div className="exportFiltrage">
                         <FilterTable
-                            filterOptions={['Nom', 'Email', 'Rôle']}
+                            filterOptions={[
+                                { label: "Nom", value: "name" },
+                                { label: "Email", value: "email" },
+                                { label: "Rôle", value: "role" },
+                                { label: "Date de création", value: "created_at" },
+                                { label: "Dernière connexion", value: "last_login" }
+                            ]}
                             data={users}
                             onFilterChange={handleFilterChange}
                         />
                         <ExportButtons
                             data={users}
                             fileName="Liste_des_utilisateurs"
-                            columns={["nom", "email", "role"]}
+                            columns={["name", "email", "role", "created_at", "last_login"]}
                         />
                     </div>
 

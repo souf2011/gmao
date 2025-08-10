@@ -1,14 +1,40 @@
 import React, { useState, useRef, useEffect } from "react";
 import { FaBell } from "react-icons/fa";
-
+import axiosClent from "../api/axiosClent";
 
 function Notifications() {
   const [isOpen, setIsOpen] = useState(false);
+  const [notifications, setNotifications] = useState([]);
   const dropdownRef = useRef(null);
+
+
+  const fetchNotifications = async () => {
+    try {
+      const { data } = await axiosClent.get("/notifications");
+      setNotifications(data);
+    } catch (error) {
+      console.error("Error fetching notifications:", error);
+    }
+  };
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
   };
+
+  const handleConfirmUser = async (userId) => {
+    try {
+      await axiosClent.post(`/users/${userId}/confirm`);
+      setNotifications((prev) => prev.filter((n) => n.related_id !== userId));
+      alert("Utilisateur confirmé avec succès !");
+    } catch (error) {
+      console.error("Erreur lors de la confirmation :", error);
+      alert("Impossible de confirmer l'utilisateur.");
+    }
+  };
+
+  useEffect(() => {
+    fetchNotifications()
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -23,39 +49,36 @@ function Notifications() {
   }, []);
 
   return (
-    <div className="Notifications">
-      <div
-        className="icon"
-        onClick={toggleDropdown}
-      >
-        <span className="bell">
-          <FaBell />
-        </span>
-        <span className="numbers">
-          3
-        </span>
-      </div>
-
-      {isOpen && (
-        <div ref={dropdownRef} className="notification-dropdown">
-          <h3 className="dropdown-title">Notifications</h3>
-          <ul className="notification-list">
-            <li className="notification-item">
-              <span className="notification-message">Nouvelle adhésion reçue</span>
-              <span className="notification-time">10 min</span>
-            </li>
-            <li className="notification-item">
-              <span className="notification-message">Membre expiré</span>
-              <span className="notification-time">1 h</span>
-            </li>
-            <li className="notification-item">
-              <span className="notification-message">Rapport généré</span>
-              <span className="notification-time">Yesterday</span>
-            </li>
-          </ul>
+      <div className="Notifications">
+        <div className="icon" onClick={toggleDropdown}>
+          <span className="bell"><FaBell /></span>
+          <span className="numbers">{notifications.length}</span>
         </div>
-      )}
-    </div>
+
+        {isOpen && (
+            <div ref={dropdownRef} className="notification-dropdown">
+              <h3 className="dropdown-title">Notifications</h3>
+              <ul className="notification-list">
+                {notifications.map((n) => (
+                    <li className="notification-item" key={n.id}>
+                      <span className="notification-message">{n.message}</span>
+                      <span className="notification-time">
+                  {new Date(n.created_at).toLocaleString()}
+                </span>
+                      {n.type === "new-user" && (
+                          <button
+                              className="confirm-btn"
+                              onClick={() => handleConfirmUser(n.related_id)}
+                          >
+                            Confirmer
+                          </button>
+                      )}
+                    </li>
+                ))}
+              </ul>
+            </div>
+        )}
+      </div>
   );
 }
 
