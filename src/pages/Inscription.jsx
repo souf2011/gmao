@@ -1,20 +1,20 @@
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/login.css";
 import logo from "../assets/images/logo.png";
 import axiosClent from "../Api/AxiosClent";
 
 function Inscription() {
+
     const [form, setForm] = useState({
-        name: "",
+        first_name: "",
+        last_name: "",
         email: "",
         password: "",
         confirmPassword: "",
         phone: "",
         address: "",
         birthdate: "",
-        img: null,
-        role: "",
     });
 
     const [error, setError] = useState(null);
@@ -22,41 +22,33 @@ function Inscription() {
     const navigate = useNavigate();
 
     const handleChange = (e) => {
-        const { name, value, files, type } = e.target;
-
-        if (type === "file") {
-            setForm({ ...form, img: files[0] });
-        } else {
-            setForm({ ...form, [name]: value });
-        }
+        const { name, value } = e.target;
+        setForm({ ...form, [name]: value });
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError(null);
 
+        // Password validations
         if (form.password !== form.confirmPassword) {
             setError("Les mots de passe ne correspondent pas.");
             return;
         }
-
         if (form.password.length < 8) {
             setError("Le mot de passe doit contenir au moins 8 caractères.");
             return;
         }
 
         const formData = new FormData();
-        formData.append('name', form.name);
-        formData.append('email', form.email);
-        formData.append('password', form.password);
-        formData.append('password_confirmation', form.confirmPassword); // this is required
-        formData.append('phone', form.phone);
-        formData.append('address', form.address);
-        formData.append('birthdate', form.birthdate);
-        formData.append('role', form.role);
-        formData.append('img', form.img); //
-
-
+        formData.append("first_name", form.first_name);
+        formData.append("last_name", form.last_name);
+        formData.append("email", form.email);
+        formData.append("password", form.password);
+        formData.append("password_confirmation", form.confirmPassword);
+        formData.append("phone", form.phone);
+        formData.append("address", form.address);
+        formData.append("birthdate", form.birthdate);
 
         setLoading(true);
 
@@ -67,7 +59,6 @@ function Inscription() {
                     Accept: "application/json",
                 },
             });
-
             navigate("/login");
         } catch (error) {
             if (error.response?.status === 422) {
@@ -94,10 +85,21 @@ function Inscription() {
                         <div className="form-field">
                             <input
                                 type="text"
-                                name="name"
+                                name="first_name"
                                 className="field-input"
-                                placeholder="Nom complet"
-                                value={form.name}
+                                placeholder="Prénom"
+                                value={form.first_name}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                        <div className="form-field">
+                            <input
+                                type="text"
+                                name="last_name"
+                                className="field-input"
+                                placeholder="Nom"
+                                value={form.last_name}
                                 onChange={handleChange}
                                 required
                             />
@@ -136,22 +138,6 @@ function Inscription() {
                             />
                         </div>
                         <div className="form-field">
-                            <select
-                                name="role"
-                                className="field-input"
-                                value={form.role}
-                                onChange={handleChange}
-                                required
-                            >
-                                <option value="">Sélectionner un rôle</option>
-                                <option value="admin">Admin</option>
-                                <option value="technicien">Technicien</option>
-                                <option value="responsable_materiel">Responsable matériel</option>
-                                <option value="GestionnaireStock">Gestionnaire du stock</option>
-                                <option value="Acheteur">Acheteur</option>
-                            </select>
-                        </div>
-                        <div className="form-field">
                             <input
                                 type="tel"
                                 name="phone"
@@ -179,16 +165,6 @@ function Inscription() {
                                 name="birthdate"
                                 className="field-input"
                                 value={form.birthdate}
-                                onChange={handleChange}
-                                required
-                            />
-                        </div>
-                        <div className="form-field">
-                            <input
-                                type="file"
-                                name="img"
-                                className="field-input"
-                                accept="image/*"
                                 onChange={handleChange}
                                 required
                             />

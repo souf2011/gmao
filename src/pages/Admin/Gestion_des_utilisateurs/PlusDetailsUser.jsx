@@ -60,6 +60,7 @@ function PlusDetailsUser() {
         const fetchUser = async () => {
             try {
                 const response = await axiosClent(`/users/${id}`);
+                console.log('User data from API:', response.data);
                 setUser(response.data);
             } catch (error) {
                 console.error('Erreur lors de la récupération des données utilisateur :', error);
@@ -91,7 +92,7 @@ function PlusDetailsUser() {
                                         alt="utilisateur"
                                     />
                                     <div className='info'>
-                                        <h2>{user?.name}</h2>
+                                        <h2>{user?.first_name}</h2>
                                         <p>{user?.email}</p>
                                     </div>
                                 </div>
@@ -107,9 +108,10 @@ function PlusDetailsUser() {
                                     <div className="equipementDtail_right_header_top">
                                         <h2>Informations</h2>
                                         <div className="info">
-                                            <p><strong>Nom :</strong> {user?.name}</p>
+                                            <p><strong>Nom :</strong> {user?.first_name}</p>
+                                            <p><strong>Prenom :</strong> {user?.last_name}</p>
                                             <p><strong>Email :</strong> {user?.email}</p>
-                                            <p><strong>Rôle :</strong> {user?.role}</p>
+                                            <p><strong>Rôle :</strong> {user?.role?.role}</p>
                                         </div>
                                     </div>
 

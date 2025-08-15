@@ -3,7 +3,8 @@ import { Navigate } from "react-router-dom";
 
 function AdminRoute({ children }) {
     const role = localStorage.getItem("role");
-    if (role !== "admin") {
+    console.log("Role from localStorage:", role);
+    if (role !== 'ADMIN') {
         return <Navigate to="/not-authorized" replace />;
     }
     return children;

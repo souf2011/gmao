@@ -1,16 +1,20 @@
 import React, { useState, useRef, useEffect } from "react";
 import { FaBell } from "react-icons/fa";
 import axiosClent from "../api/axiosClent";
+import {useNavigate} from "react-router-dom";
 
 function Notifications() {
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const dropdownRef = useRef(null);
-
-
+  const token = localStorage.getItem("authToken");
+  const navigate=useNavigate();
   const fetchNotifications = async () => {
     try {
-      const { data } = await axiosClent.get("/notifications");
+      const { data } = await axiosClent.get("/notifications", {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
       setNotifications(data);
     } catch (error) {
       console.error("Error fetching notifications:", error);
@@ -21,15 +25,8 @@ function Notifications() {
     setIsOpen(!isOpen);
   };
 
-  const handleConfirmUser = async (userId) => {
-    try {
-      await axiosClent.post(`/users/${userId}/confirm`);
-      setNotifications((prev) => prev.filter((n) => n.related_id !== userId));
-      alert("Utilisateur confirmé avec succès !");
-    } catch (error) {
-      console.error("Erreur lors de la confirmation :", error);
-      alert("Impossible de confirmer l'utilisateur.");
-    }
+  const handleConfirmUser = async (user_Id) => {
+  navigate(`/confirmeuser/${user_Id}`);
   };
 
   useEffect(() => {
@@ -69,6 +66,7 @@ function Notifications() {
                           <button
                               className="confirm-btn"
                               onClick={() => handleConfirmUser(n.related_id)}
+
                           >
                             Confirmer
                           </button>

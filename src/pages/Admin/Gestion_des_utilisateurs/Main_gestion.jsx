@@ -9,7 +9,7 @@ import ConfirmationDelete from '../../../components/ConfirmationDelete';
 import FilterTable from '../../../components/FilterTable';
 import useFiltragePagination from '../../../hookes/PaginationFiltrage';
 import ExportButtons from '../../../components/ExportButtons';
-import axiosClient from '../../../api/axiosClent';
+import axiosClent from '../../../api/axiosClent';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -19,11 +19,10 @@ function GestionUtilisateurs() {
     const [userToDelete, setUserToDelete] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    // Fetch data
     useEffect(() => {
         const fetchUsers = async () => {
             try {
-                const response = await axiosClient.get('/users'); // Update API path if needed
+                const response = await axiosClent.get('/users'); // Update API path if needed
                 setUsers(response.data);
             } catch (error) {
                 console.error('Erreur de chargement des utilisateurs:', error);
@@ -45,8 +44,8 @@ function GestionUtilisateurs() {
     const confirmDelete = async () => {
         if (!userToDelete) return;
         try {
-            await axiosClient.delete(`/users/${userToDelete.id}`); // Adjust endpoint
-            setUsers(prev => prev.filter(u => u.id !== userToDelete.id));
+            await axiosClent.delete(`/users/${userToDelete.user_id}`); // Adjust endpoint
+            setUsers(prev => prev.filter(u => u.user_id !== userToDelete.user_id));
             toast.success('Utilisateur supprimé avec succès');
         } catch (error) {
             console.error('Erreur de suppression:', error);
@@ -58,13 +57,13 @@ function GestionUtilisateurs() {
 
     // Filtering & pagination
     const {
+        lignesAffichees,
         handleFilterChange,
         currentPage,
         setCurrentPage,
         totalPages,
-        lignesAffichees,
         filteredData,
-        maxRows
+        maxRows,
     } = useFiltragePagination(users, 5);
 
     return (
@@ -85,11 +84,14 @@ function GestionUtilisateurs() {
 
                 <div className="container_content">
                     <div className="exportFiltrage">
+
                         <FilterTable
                             filterOptions={[
-                                { label: "Nom", value: "name" },
+                                { label: "Prenom", value: "first_name" },
+                                { label: "Nom", value: "last_name" },
                                 { label: "Email", value: "email" },
-                                { label: "Rôle", value: "role" },
+                                { label: "Rôle", value: "role.role_label" },
+                                { label: "Service", value: "service.service_name" },
                                 { label: "Date de création", value: "created_at" },
                                 { label: "Dernière connexion", value: "last_login" }
                             ]}
@@ -107,9 +109,11 @@ function GestionUtilisateurs() {
                         <table className="table">
                             <thead className="table-header">
                             <tr>
+                                <th>Prenom</th>
                                 <th>Nom</th>
                                 <th>Email</th>
                                 <th>Rôle</th>
+                                <th>Service</th>
                                 <th>Date de création</th>
                                 <th>Dernière connexion</th>
                                 <th>Actions</th>
@@ -117,18 +121,18 @@ function GestionUtilisateurs() {
                             </thead>
                             <tbody className="table-body">
                             {lignesAffichees.map(user => (
-                                <tr key={user.id}>
-                                    <td>{user.name}</td>
+                                <tr key={user.user_id}>
+                                    <td>{user.first_name}</td>
+                                    <td>{user.last_name}</td>
                                     <td>{user.email}</td>
-                                    <td>{user.role}</td>
+                                    <td>{user.role?.role_label || '—'}</td>
+                                    <td>{user.service?.service_name || '—'}</td>
                                     <td>{new Date(user.created_at).toLocaleString()}</td>
                                     <td>{user.last_login ? new Date(user.last_login).toLocaleString() : 'Jamais connecté'}</td>
                                     <td className="table_action">
-                                        <td className='table_action'>
-                                            <Link to={`/admin/gestion_des_utilisateurs/ModifyUser/${user.id}`}> <span><FaPenToSquare /></span> </Link>
+                                            <Link to={`/admin/gestion_des_utilisateurs/ModifyUser/${user.user_id}`}> <span><FaPenToSquare /></span> </Link>
                                             <button onClick={() => handleDeleteClick(user)}>  <span><FaRegTrashAlt /></span></button>
-                                            <Link to={`/admin/gestion_des_utilisateurs/PlusDetailsUser/${user.id}`}>  <span><PiDotsThreeOutlineVerticalLight /></span></Link>
-                                        </td>
+                                            <Link to={`/admin/gestion_des_utilisateurs/PlusDetailsUser/${user.user_id}`}>  <span><PiDotsThreeOutlineVerticalLight /></span></Link>
                                     </td>
                                 </tr>
                             ))}

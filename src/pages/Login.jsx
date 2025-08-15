@@ -5,6 +5,7 @@ import logo from "../assets/images/logo.png";
 import axiosClent from "../Api/AxiosClent";
 import { useStateContext } from "../context/AppContext";
 
+
 function Login() {
   // داخل function Login
   const { setUser, setToken } = useStateContext();
@@ -31,18 +32,20 @@ function Login() {
         }
       );
 
+
       // Store user data in context
-      localStorage.setItem("ACCESS_TOKEN", response.data.token); // مثال
+      console.log("User role from response:", response.data.user.role);
+      const token = response.data.token;
+      localStorage.setItem("authToken", token); // مثال
       localStorage.setItem("User", JSON.stringify(response.data.user)); // مثال
       localStorage.setItem("role", response.data.user.role);
-      setToken(response.data.token); // مثلا
-      setUser(response.data.user);
+      console.log("Role saved:", localStorage.getItem("role"));
+      setToken(response.data.token);
+      setUser(response.data.user.role);
 
-      if (response.data.user.role === 'admin') {
-        navigate('/admin');
-      } else {
-        navigate('/admin'); // Or any other user dashboard/home page
-      }
+
+      navigate('/admin');
+
     } catch (err) {
       console.error("Login error:", err);
       setError("Email ou mot de passe incorrect.");

@@ -4,7 +4,9 @@ import { FaSearch } from 'react-icons/fa';
 function FilterTable({ filterOptions, data, onFilterChange }) {
     const [selectedType, setSelectedType] = useState('');
     const [selectedValue, setSelectedValue] = useState('');
+    const [searchValue, setSearchValue] = useState('');
 
+    // Get unique values for dropdown filters
     const getUniqueValues = (key) => {
         const values = data.map(item => {
             if (key === 'last_login') {
@@ -15,28 +17,64 @@ function FilterTable({ filterOptions, data, onFilterChange }) {
                 return item[key] ?? '';
             }
         });
-
         return [...new Set(values)];
     };
-
+    const getNestedValue = (obj, path) => {
+        return path.split('.').reduce((acc, key) => acc && acc[key], obj);
+    };
+    // Reset value when filter type changes
     useEffect(() => {
         setSelectedValue('');
-        onFilterChange('', '');
     }, [selectedType]);
 
+    // Whenever filters or search change, update parent
     useEffect(() => {
-        if (selectedType && selectedValue) {
-            onFilterChange(selectedType, selectedValue);
-        }
-    }, [selectedValue]);
+        let filtered = data;
 
-    const handleSearchChange = (e) => {
-        const searchValue = e.target.value;
-        if (searchValue.trim() === '') {
-            onFilterChange('', '');
-        } else {
-            onFilterChange('Nom', searchValue);
+        // 1️⃣ Filter by dropdown if selected
+        if (selectedType && selectedValue) {
+            filtered = filtered.filter(item => {
+                let val = getNestedValue(item, selectedType);
+                if (selectedType === 'last_login') {
+                    val = val ? new Date(val).toLocaleString('fr-FR') : 'Jamais connecté';
+                } else if (selectedType === 'created_at') {
+                    val = val ? new Date(val).toLocaleString('fr-FR') : '';
+                }
+                return String(val) === String(selectedValue);
+            });
         }
+        function flattenValues(obj) {
+            let values = [];
+
+            for (const key in obj) {
+                const val = obj[key];
+                if (val && typeof val === 'object' && !Array.isArray(val)) {
+                    // Recursively get values from nested object
+                    values = values.concat(flattenValues(val));
+                } else {
+                    values.push(val);
+                }
+            }
+
+            return values;
+        }
+        // 2️⃣ Filter by search across all columns
+        // Apply deep search
+        if (searchValue.trim() !== '') {
+            const search = searchValue.toLowerCase();
+            filtered = filtered.filter(item =>
+                flattenValues(item).some(val =>
+                    String(val).toLowerCase().includes(search)
+                )
+            );
+        }
+
+        onFilterChange(filtered); // Send filtered data to parent
+    }, [selectedType, selectedValue, searchValue, data, onFilterChange]);
+
+    // Handle search input
+    const handleSearchChange = (e) => {
+        setSearchValue(e.target.value);
     };
 
     return (
@@ -46,8 +84,9 @@ function FilterTable({ filterOptions, data, onFilterChange }) {
                     type="text"
                     id="search"
                     name="search"
-                    placeholder="Rechercher "
+                    placeholder="Rechercher"
                     className="search_input"
+                    value={searchValue}
                     onChange={handleSearchChange}
                 />
                 <label htmlFor="search" className="search_label">
@@ -63,6 +102,7 @@ function FilterTable({ filterOptions, data, onFilterChange }) {
                     ))}
                 </select>
             </div>
+
             <div className="select_filter_table">
                 <select
                     value={selectedValue}

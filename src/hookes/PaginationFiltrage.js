@@ -1,13 +1,34 @@
 import { useState, useMemo } from 'react';
 
-const FiltragePagination = (data, maxRows = 4) => {
+const useFiltragePagination = (data, maxRows = 5) => {
     const [selectedType, setSelectedType] = useState('');
     const [selectedValue, setSelectedValue] = useState('');
     const [searchQuery, setSearchQuery] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
 
+    // Helper: get nested value from object using "a.b.c" path
+    const getNestedValue = (obj, path) => {
+        return path.split('.').reduce((acc, key) => acc?.[key], obj);
+    };
+
+    // Flatten object for deep search
+    const flattenValues = (obj) => {
+        let values = [];
+        for (const key in obj) {
+            const val = obj[key];
+            if (val && typeof val === 'object' && !Array.isArray(val)) {
+                values = values.concat(flattenValues(val));
+            } else {
+                values.push(val);
+            }
+        }
+        return values;
+    };
+
     const handleFilterChange = (type, value) => {
-        if (type === 'Nom') {
+        console.log('TYPE:', type, 'VALUE:', value);
+        if (type === 'first_name') {
+            // Treat as search
             setSearchQuery(value);
             setSelectedType('');
             setSelectedValue('');
@@ -22,55 +43,34 @@ const FiltragePagination = (data, maxRows = 4) => {
     const filteredData = useMemo(() => {
         let filtered = data;
 
-        // First filter based on selectedType and selectedValue
+        // 1️⃣ Filter by dropdown selection
         if (selectedType && selectedValue) {
             filtered = filtered.filter(item => {
-                const value = item[selectedType];
+                let val = getNestedValue(item, selectedType);
 
-                // Special case: last_login is null or undefined
-                if (!value && selectedType === 'last_login') {
-                    return 'jamais connecté'.includes(selectedValue.toLowerCase());
-                }
-
-                // Handle date fields
+                // Handle dates
                 if (selectedType === 'created_at' || selectedType === 'last_login') {
-                    const formatted = value
-                        ? new Date(value).toLocaleString('fr-FR')
-                        : 'jamais connecté';
-                    return formatted.toLowerCase().includes(selectedValue.toLowerCase());
+                    val = val ? new Date(val).toLocaleString('fr-FR') : 'Jamais connecté';
                 }
 
-                // Default case for other types
-                return value?.toString().toLowerCase().includes(selectedValue.toLowerCase());
+                return String(val).toLowerCase() === String(selectedValue).toLowerCase();
             });
         }
 
-        // Then filter based on the search query
-        if (searchQuery) {
-            filtered = filtered.filter(item => {
-                const query = searchQuery.toLowerCase();
-                const formattedCreatedAt = item.created_at
-                    ? new Date(item.created_at).toLocaleString('fr-FR')
-                    : '';
-                const formattedLastLogin = item.last_login
-                    ? new Date(item.last_login).toLocaleString('fr-FR')
-                    : 'jamais connecté';
-
-                return (
-                    item.name?.toLowerCase().includes(query) ||
-                    item.email?.toLowerCase().includes(query) ||
-                    item.role?.toLowerCase().includes(query) ||
-                    formattedCreatedAt.toLowerCase().includes(query) ||
-                    formattedLastLogin.toLowerCase().includes(query)
-                );
-            });
+        // 2️⃣ Filter by search across all fields
+        if (searchQuery.trim() !== '') {
+            const query = searchQuery.toLowerCase();
+            filtered = filtered.filter(item =>
+                flattenValues(item).some(val =>
+                    String(val).toLowerCase().includes(query)
+                )
+            );
         }
 
         return filtered;
     }, [data, selectedType, selectedValue, searchQuery]);
 
-
-
+    // Pagination
     const totalPages = Math.ceil(filteredData.length / maxRows);
     const lastIndex = currentPage * maxRows;
     const firstIndex = lastIndex - maxRows;
@@ -90,4 +90,4 @@ const FiltragePagination = (data, maxRows = 4) => {
     };
 };
 
-export default FiltragePagination;
+export default useFiltragePagination;
