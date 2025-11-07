@@ -4,12 +4,27 @@ import { saveAs } from "file-saver";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
+// Helper: safely access nested values (e.g., "role.role_label")
+const getNestedValue = (obj, path) =>
+    path.split(".").reduce((acc, key) => (acc ? acc[key] : undefined), obj);
+
+// Helper: make header labels nicer
+const formatHeader = (key) => {
+    const parts = key.split(".");
+    let last = parts[parts.length - 1];
+    return last
+        .replace(/_/g, " ") // replace underscores
+        .replace(/\b\w/g, (c) => c.toUpperCase()); // capitalize words
+};
+
 const ExportButtons = ({ data, fileName = "export", columns = null }) => {
     const exportToExcel = () => {
         const filteredData = columns
-            ? data.map(row => {
+            ? data.map((row) => {
                 let filtered = {};
-                columns.forEach(col => filtered[col] = row[col]);
+                columns.forEach((col) => {
+                    filtered[formatHeader(col)] = getNestedValue(row, col) ?? "";
+                });
                 return filtered;
             })
             : data;
@@ -28,25 +43,26 @@ const ExportButtons = ({ data, fileName = "export", columns = null }) => {
         if (data.length === 0) return;
 
         const cols = columns || Object.keys(data[0]);
+        const headers = cols.map((c) => formatHeader(c));
 
-        const rows = data.map(obj =>
-            cols.map(col => {
-                const value = obj[col];
+        const rows = data.map((obj) =>
+            cols.map((col) => {
+                let value = getNestedValue(obj, col);
 
-                if (col === 'last_login') {
-                    return value ? new Date(value).toLocaleString('fr-FR') : 'Jamais connecté';
+                // Special formatting for dates
+                if (col === "last_login") {
+                    return value ? new Date(value).toLocaleString("fr-FR") : "Jamais connecté";
+                }
+                if (col === "created_at") {
+                    return value ? new Date(value).toLocaleString("fr-FR") : "";
                 }
 
-                if (col === 'created_at') {
-                    return value ? new Date(value).toLocaleString('fr-FR') : '';
-                }
-
-                return value !== null && value !== undefined ? value.toString() : '';
+                return value !== null && value !== undefined ? value.toString() : "";
             })
         );
 
         autoTable(doc, {
-            head: [cols],
+            head: [headers],
             body: rows,
             startY: 20,
         });
@@ -54,7 +70,6 @@ const ExportButtons = ({ data, fileName = "export", columns = null }) => {
         doc.text(`Export: ${fileName}`, 14, 15);
         doc.save(`${fileName}.pdf`);
     };
-
 
     const handleExportChange = (e) => {
         const value = e.target.value;

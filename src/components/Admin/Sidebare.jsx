@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import {NavLink, useLocation, useNavigate} from 'react-router-dom';
 import logo from '../../assets/images/logo.png';
 import '../../styles/sidebare.css';
 // ----------------import Icons From Icons React------------------>
@@ -15,13 +15,14 @@ import { TbReportMoney } from "react-icons/tb";
 import { TbReport } from "react-icons/tb";
 import { MdFormatListBulletedAdd } from "react-icons/md";
 import { FaLocationDot } from "react-icons/fa6";
+import {toast} from "react-toastify";
 
 
 function Sidebare() {
     const [isOpen, setIsOpen] = useState(false);
     const [isOpenMenu, setIsOpenMenu] = useState(false);
     const location = useLocation();
-
+    const navigate =useNavigate();
 
     const toggleSidebar = () => {
         setIsOpen(!isOpen);
@@ -32,7 +33,17 @@ function Sidebare() {
     const isSubmenuActive =
         location.pathname.startsWith('/admin/PlusOptions/catégorie/') ||
         location.pathname.startsWith('/admin/PlusOptions/Gammes');
+    const handleLogout = () => {
+        // 🧹 clear localStorage / sessionStorage
+        localStorage.removeItem("user_id");
+        localStorage.removeItem("token"); // if you store it
 
+        // ✅ optional: notify
+        toast.success("Déconnecté avec succès");
+
+        // 🔄 redirect to login
+        navigate("/login");
+    };
     return (
         <>
             {isOpen && <div className="overlay" onClick={toggleSidebar}></div>}
@@ -86,94 +97,43 @@ function Sidebare() {
                                 <span className="link-text">Intervenants</span>
                             </NavLink>
                         </li>
-                        <li>
-                            <NavLink to="/admin/stocks" className={({ isActive }) => isActive ? 'active' : ''} onClick={() => setIsOpen(false)}>
-                                <span><FiLayers /></span>
-                                <span className="link-text">Stocks</span>
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink to="/admin/achats" className={({ isActive }) => isActive ? 'active' : ''} onClick={() => setIsOpen(false)}>
-                                <span><TfiBarChart /></span>
-                                <span className="link-text">Achats</span>
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink to="/admin/Budgets" className={({ isActive }) => isActive ? 'active' : ''} onClick={() => setIsOpen(false)}>
-                                <span><TbReportMoney /></span>
-                                <span className="link-text">Budgets</span>
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink to="/admin/Rapports" className={({ isActive }) => isActive ? 'active' : ''} onClick={() => setIsOpen(false)}>
-                                <span><TbReport /></span>
-                                <span className="link-text">Rapports</span>
-                            </NavLink>
-                        </li>
-                        <li>
-                            <div
-                                onClick={() => {
-                                    // setIsOpen(false);
-                                    toggleMenu();
-                                }}
-                            >
-                                <span><MdFormatListBulletedAdd /></span>
-                                <span className="link-text">Plus d'options</span>
-                                <span className={`menu-arrow ${isOpenMenu ? 'open' : ''}`}>
-                                    <FaChevronDown size={12} />
-                                </span>
-                            </div>
 
-                            {isOpenMenu && (
-                                <ul className="submenu">
-                                      <li>
-                                        <NavLink
-                                            to="/admin/PlusOptions/emplacements/"
-                                            className={({ isActive }) => isActive ? 'active' : ''}
-                                            end
-                                            onClick={() => setIsOpen(false)}
-                                        >
-                                            <span><FaLocationDot /></span>
-                                            <span className="link-text">Emplacements</span>
-                                        </NavLink>
-                                    </li>
-                                    <li>
-                                        <NavLink
-                                            to="/admin/PlusOptions/catégorie/"
-                                            className={({ isActive }) => isActive ? 'active' : ''}
-                                            end
-                                            onClick={() => setIsOpen(false)}
-                                        >
-                                            <span><FaTags /></span>
-                                            <span className="link-text">Catégories</span>
-                                        </NavLink>
-                                    </li>
-                                    <li>
-                                        <NavLink
-                                            to="/admin/PlusOptions/Gammes"
-                                            className={({ isActive }) => isActive ? 'active' : ''}
-                                            end
-                                            onClick={() => setIsOpen(false)}
-                                        >
-                                            <span><FaToolbox /></span>
-                                            <span className="link-text"> Gammes maintenance</span>
-                                        </NavLink>
-                                    </li>
-                                </ul>
-                            )}
-                        </li>
                         <li>
-                            <NavLink to="/admin/settings" className={({ isActive }) => isActive ? 'active' : ''} onClick={() => setIsOpen(false)}>
-                                <span><FiSettings /></span>
-                                <span className="link-text">Menu settings</span>
+                            <NavLink to="/admin/Rapports/ListeRapport" className={({ isActive }) => isActive ? 'active' : ''} onClick={() => setIsOpen(false)}>
+                                <span><TbReport /></span>
+                                <span className="link-text">Statistic</span>
                             </NavLink>
                         </li>
+                        <li>
+                            <NavLink
+                                to="/admin/PlusOptions/catégorie/"
+                                className={({ isActive }) => isActive ? 'active' : ''}
+                                end
+                                onClick={() => setIsOpen(false)}
+                            >
+                                <span><FaTags /></span>
+                                <span className="link-text">Catégories</span>
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink
+                                to="/admin/PlusOptions/emplacements/"
+                                className={({ isActive }) => isActive ? 'active' : ''}
+                                end
+                                onClick={() => setIsOpen(false)}
+                            >
+                                <span><FaLocationDot /></span>
+                                <span className="link-text">Emplacements</span>
+                            </NavLink>
+                        </li>
+
+
                     </ul>
                     <ul className="sidebare_content_bottom">
                         <li>
-                            <NavLink to="/deconnexion" className={({ isActive }) => isActive ? 'active' : ''} onClick={() => setIsOpen(false)}>
+                            <NavLink to="/login" className={({ isActive }) => isActive ? 'active' : ''} onClick={() => setIsOpen(false)}>
                                 <span><FiLogOut /></span>
-                                <span className="link-text">Déconnexion</span>
+                                <span className="link-text" >Déconnexion</span>
                             </NavLink>
                         </li>
                     </ul>

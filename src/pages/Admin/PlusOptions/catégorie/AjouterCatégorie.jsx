@@ -3,13 +3,12 @@ import Header from "../../../../components/Header";
 import { Link, useNavigate } from "react-router-dom";
 import { IoImageOutline } from "react-icons/io5";
 import { useState } from "react";
-import axiosClient from "../../../../Api/AxiosClent";
+import axiosClent from "../../../../Api/AxiosClent";
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 const useForm = (initialState) => {
     const [formData, setFormData] = useState(initialState);
-
 
     const handleChange = (e) => {
         const { name, value, files } = e.target;
@@ -28,9 +27,9 @@ const useForm = (initialState) => {
 
 function AjouterCategorie() {
     const { formData, handleChange, setFormData } = useForm({
-        categorie_name: '',
-        categorie_image: null,
-        categorie_description: ''
+        nom: '',
+        description: '',
+        image: null
     });
     const [loading, setLoading] = useState(false);
     const [imagePreview, setImagePreview] = useState(null);
@@ -55,21 +54,25 @@ function AjouterCategorie() {
         setLoading(true);
 
         const formDataToSend = new FormData();
-        formDataToSend.append('categorie_name', formData.categorie_name);
-        formDataToSend.append('categorie_description', formData.categorie_description);
-        if (formData.categorie_image) {
-            formDataToSend.append('categorie_image', formData.categorie_image);
+        formDataToSend.append('nom', formData.nom);
+        formDataToSend.append('description', formData.description);
+        if (formData.image) {
+            formDataToSend.append('image', formData.image);
         }
 
         try {
-            const response = await axiosClient.post('/categories', formDataToSend);
+            await axiosClent.post('/categories', formDataToSend, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+            });
+
             toast.success("Catégorie ajoutée avec succès !");
             setFormData({
-                categorie_name: '',
-                categorie_image: null,
-                categorie_description: ''
+                nom: '',
+                description: '',
+                image: null
             });
             setImagePreview(null);
+
             setTimeout(() => {
                 navigate('/admin/PlusOptions/catégorie/');
             }, 2000);
@@ -107,34 +110,34 @@ function AjouterCategorie() {
                             <div className="form-categorie">
                                 <div className="form-grid">
                                     <div className="form-item">
-                                        <label htmlFor="categorie_name">Nom Catégorie <span>*</span></label>
+                                        <label htmlFor="nom">Nom Catégorie <span>*</span></label>
                                         <input
                                             type="text"
-                                            id="categorie_name"
-                                            name="categorie_name"
+                                            id="nom"
+                                            name="nom"
                                             placeholder="Saisir le nom de la catégorie"
-                                            value={formData.categorie_name}
+                                            value={formData.nom}
                                             onChange={handleChange}
                                             required
                                         />
                                     </div>
 
                                     <div className="form-item">
-                                        <label htmlFor="categorie_image">Image (optionnel)</label>
+                                        <label htmlFor="image">Image (optionnel)</label>
                                         <input
                                             type="file"
-                                            id="categorie_image"
-                                            name="categorie_image"
+                                            id="image"
+                                            name="image"
                                             accept="image/*"
                                             style={{ display: 'none' }}
                                             onChange={handleImageChange}
                                         />
-                                        <label htmlFor="categorie_image" className="label_image">
+                                        <label htmlFor="image" className="label_image">
                                             <div className={`input_image ${imagePreview ? 'has-preview' : ''}`}>
                                                 {imagePreview ? (
                                                     <img src={imagePreview} alt="Preview"
-                                                        className="image-preview"
-                                                        style={{ width: '40px', objectFit: 'cover' }}
+                                                         className="image-preview"
+                                                         style={{ width: '40px', objectFit: 'cover' }}
                                                     />
                                                 ) : (
                                                     <>
@@ -148,12 +151,12 @@ function AjouterCategorie() {
                                 </div>
 
                                 <div className="form-item">
-                                    <label htmlFor="categorie_description">Commentaire</label>
+                                    <label htmlFor="description">Commentaire</label>
                                     <textarea
-                                        id="categorie_description"
-                                        name="categorie_description"
+                                        id="description"
+                                        name="description"
                                         placeholder="Saisir un commentaire..."
-                                        value={formData.categorie_description}
+                                        value={formData.description}
                                         onChange={handleChange}
                                         rows="4"
                                     />
@@ -169,9 +172,7 @@ function AjouterCategorie() {
                     </div>
                 </div>
             </div>
-            <ToastContainer
-                autoClose={2000}
-            />
+            <ToastContainer autoClose={2000} />
         </>
     );
 }

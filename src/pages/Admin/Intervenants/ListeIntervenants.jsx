@@ -9,9 +9,9 @@ import ConfirmationDelete from '../../../components/ConfirmationDelete';
 import FilterTable from '../../../components/FilterTable';
 import useFiltragePagination from '../../../hookes/PaginationFiltrage';
 import ExportButtons from '../../../components/ExportButtons';
-import axiosClient from '../../../api/axiosClent';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import axiosClent from "../../../api/axiosClent";
 
 function ListeIntervenants() {
     const [intervenants, setIntervenants] = useState([]);
@@ -27,8 +27,8 @@ function ListeIntervenants() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axiosClient.get('/intervenants');
-                setIntervenants(response.data);
+                const response = await axiosClent.get('/users-intervenants');
+                setIntervenants(response.data.users);
                 setLoading(false);
             } catch (err) {
                 console.error('Erreur lors de la requête :', err);
@@ -53,7 +53,7 @@ function ListeIntervenants() {
         if (!intervenantDelete) return;
 
         try {
-            await axiosClient.delete(`intervenants/${intervenantDelete.id}`);
+            await axiosClent.delete(`intervenants/${intervenantDelete.id}`);
             setIntervenants(prev => prev.filter(e => e.id !== intervenantDelete.id));
             setAfficheConfirme(false);
             toast.success('intervenants supprimé avec succès');
@@ -106,7 +106,7 @@ function ListeIntervenants() {
                         <ExportButtons
                             data={intervenants}
                             fileName="Liste des Intervenants"
-                            columns={["Nom_intervenant", "Poste", "Service", "Email", "Telephone"]}
+                            columns={["first_name","last_name","role.role", "service.service_name", "email", "phone"]}
                         />
                     </div>
 
@@ -131,11 +131,11 @@ function ListeIntervenants() {
                             ) : (
                                 lignesAffichees.length > 0 ? lignesAffichees.map((elm, i) => (
                                     <tr key={i}>
-                                        <td>{elm.Nom_intervenant}</td>
-                                        <td>{elm.Poste}</td>
-                                        <td>{elm.Service}</td>
-                                        <td>{elm.Email}</td>
-                                        <td>{elm.Telephone}</td>
+                                        <td>{elm.first_name} {elm.last_name}</td>
+                                        <td>{elm.role?.role}</td>
+                                        <td>{elm.service?.service_name}</td>
+                                        <td>{elm.email}</td>
+                                        <td>{elm.phone}</td>
                                         <td className='table_action'>
                                             <div className="action-wrapper">
                                                 <Link to={`/admin/intervenants/Modifierintervenant/${elm.id}`}> <span><FaPenToSquare /></span> </Link>

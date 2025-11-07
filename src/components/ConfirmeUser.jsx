@@ -131,23 +131,27 @@ function ConfirmUser() {
                                         </select>
                                     </div>
 
-                                    <div className="form-item">
-                                        <label>Service</label>
-                                        <select
-                                            name="service_id"
-                                            value={formData.service_id}
-                                            onChange={handleChange}
-                                            required
-                                        >
-                                            <option value="">Sélectionnez un service</option>
-                                            {services.map(s => (
-                                                <option key={s.service_id} value={s.service_id}>
-                                                    {s.service_name}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </div>
+                                    {/* Show service only if the selected role is Intervenant */}
+                                    {roles.find(r => r.role_id === Number(formData.role_id))?.role_label === 'Intervenant' && (
+                                        <div className="form-item">
+                                            <label>Service</label>
+                                            <select
+                                                name="service_id"
+                                                value={formData.service_id}
+                                                onChange={handleChange}
+                                                required
+                                            >
+                                                <option value="">Sélectionnez un service</option>
+                                                {services.map(s => (
+                                                    <option key={s.service_id} value={s.service_id}>
+                                                        {s.service_name}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </div>
+                                    )}
                                 </div>
+
 
                                 <div className="form-button">
                                     <button type="submit" className="btn_submit">

@@ -22,7 +22,8 @@ function AjouterEmplacement() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await axiosClent.post("/emplacements", formData);
+            await axiosClent.post("/emplacements", formData);
+
             setFormData({
                 nom_emplacement: "",
                 address: "",
@@ -30,16 +31,18 @@ function AjouterEmplacement() {
                 longitude: "",
                 description: "",
             });
+
             toast.success("Emplacement ajouté avec succès");
 
             setTimeout(() => {
                 window.location.href = "/admin/PlusOptions/emplacements/";
-            }, 2500); 
+            }, 2500);
         } catch (err) {
             console.error("Erreur lors de la requête :", err);
             toast.error("Erreur lors de l'ajout de l'emplacement !");
         }
     };
+
 
     const Retour = () => {
         window.history.back();

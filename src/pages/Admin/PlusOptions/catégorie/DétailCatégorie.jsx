@@ -6,7 +6,7 @@ import { FaPenToSquare } from "react-icons/fa6";
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import axiosClient from "../../../../Api/AxiosClent";
 import { toast } from 'react-toastify';
-import default_image_url from '../../../../assets/images/default_image.png';
+
 
 function DetailCategorie() {
   const { id } = useParams();

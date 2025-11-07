@@ -21,34 +21,29 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await axiosClent.post(
-        "/login",
-        { email, password },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-        }
-      );
+      const response = await axiosClent.post("/login", { email, password });
 
-
-      // Store user data in context
-      console.log("User role from response:", response.data.user.role);
+      const user = response.data.user;
       const token = response.data.token;
-      localStorage.setItem("authToken", token); // مثال
-      localStorage.setItem("User", JSON.stringify(response.data.user)); // مثال
-      localStorage.setItem("role", response.data.user.role);
-      console.log("Role saved:", localStorage.getItem("role"));
-      setToken(response.data.token);
-      setUser(response.data.user.role);
+
+      // Store in localStorage
+      localStorage.setItem("authToken", token);
+      localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem("role", user.role);
+      localStorage.setItem("user_id",user.user_id);
+      // Set context
+      setUser(user);
+      setToken(token);
 
 
       navigate('/admin');
-
     } catch (err) {
       console.error("Login error:", err);
-      setError("Email ou mot de passe incorrect.");
+      if (err.response && err.response.data && err.response.data.message) {
+        setError(err.response.data.message);
+      } else {
+        setError("Une erreur est survenue, veuillez réessayer.");
+      }
     } finally {
       setLoading(false);
     }
@@ -88,11 +83,6 @@ function Login() {
               />
             </div>
           </div>
-
-          <div className="forgot-password">
-            <a href="#">Mot de passe oublié ?</a>
-          </div>
-
           <button type="submit" className="login-button" disabled={loading}>
             {loading ? "Chargement..." : "Se connecter"}
           </button>

@@ -1,15 +1,18 @@
-import React, { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import { FaChevronLeft, FaPlus } from 'react-icons/fa6';
 import Header from '../../../../components/Header';
+import axiosClent from "../../../../Api/AxiosClent.js";
 
 function AjouterDemandeApprovisionnement() {
+    const [intervenant,setIntervenant]=useState([])
     const [formData, setFormData] = useState({
+        intervenant_id:'',
         qte: '',
         unite: '',
         reference: '',
         designation: '',
         numeroDA: '',
-        statut: '',
+        statut: 'en cours',
         bc: '',
     });
     const handleRetour = () => {
@@ -18,17 +21,43 @@ function AjouterDemandeApprovisionnement() {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData((prev) => ({
+        setFormData(prev => ({
             ...prev,
-            [name]: value,
+            [name]: value, // keep as string for inputs and select
         }));
     };
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axiosClent.get('/users-intervenants');
+                setIntervenant(response.data.users);
+            } catch (err) {
+                console.error('Erreur lors de la requête :', err);
+            }
+        };
 
-    const handleSubmit = (e) => {
+        fetchData();
+    }, []);
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log('Demande enregistrée:', formData);
-    };
 
+        // Convert integers only here before sending
+        const payload = {
+            ...formData,
+            intervenant_id: Number(formData.intervenant_id),
+            qte: Number(formData.qte),
+        };
+
+        try {
+            console.log('Submitting payload:', payload);
+            await axiosClent.post("/aprovisionements", payload);
+            alert("Demande enregistrée avec succès ✅");
+            window.history.back();
+        } catch (error) {
+            console.error("Erreur lors de l'enregistrement :", error.response?.data);
+            alert("Échec de l'enregistrement ❌");
+        }
+    };
     return (
         <>
             <Header />
@@ -49,12 +78,12 @@ function AjouterDemandeApprovisionnement() {
                 <table className="form_table">
                     <thead>
                         <tr>
-                            <th>QTE</th>
+                            <th>N° D.A</th>
                             <th>UNITÉ</th>
+                            <th>INTERVENANT</th>
                             <th>RÉFÉRENCE</th>
                             <th>DÉSIGNATION</th>
-                            <th>N° D.A</th>
-                            <th>STATUT</th>
+                            <th>QTE</th>
                             <th>BC</th>
                         </tr>
                     </thead>
@@ -62,10 +91,10 @@ function AjouterDemandeApprovisionnement() {
                         <tr>
                             <td>
                                 <input
-                                    type="number"
-                                    name="qte"
-                                    placeholder="QTE"
-                                    value={formData.qte}
+                                    type="text"
+                                    name="numeroDA"
+                                    placeholder="N°D.A"
+                                    value={formData.numeroDA}
                                     onChange={handleChange}
                                     className="input_field"
                                 />
@@ -80,6 +109,24 @@ function AjouterDemandeApprovisionnement() {
                                     className="input_field"
                                 />
                             </td>
+                            <div className="form-item">
+                                <select
+                                    id="intervenant_id"
+                                    name="intervenant_id"
+                                    value={formData.intervenant_id}
+                                    onChange={handleChange}
+                                    required
+                                >
+
+                                    <option value="">Sélectionner un intervenant</option>
+                                    {intervenant.map((i) => (
+                                        <option key={i.user_id} value={i.user_id}>
+                                            {i.last_name} {i.first_name}
+                                        </option>
+                                    ))}
+
+                                </select>
+                            </div>
                             <td>
                                 <input
                                     type="text"
@@ -102,23 +149,12 @@ function AjouterDemandeApprovisionnement() {
                             </td>
                             <td>
                                 <input
-                                    type="number"
-                                    name="nda"
-                                    placeholder="N° D.A"
-                                    value={formData.numeroDA}
-                                    onChange={handleChange}
-                                    className="input_field"
-                                />
-                            </td>
-                            <td>
-                                <input
                                     type="text"
-                                    name="statut"
-                                    placeholder="STATUT"
-                                    value={formData.statut}
+                                    name="qte"
+                                    placeholder="QTE"
+                                    value={formData.qte}
                                     onChange={handleChange}
                                     className="input_field"
-
                                 />
                             </td>
                             <td>
@@ -136,11 +172,6 @@ function AjouterDemandeApprovisionnement() {
                 </table>
 
                 <div className="form_buttons">
-                    <button type="button" className="btn_ajouter">
-                        <FaPlus />
-                        Ajouter
-                    </button>
-
                     <button type="submit" className="btn_enregistrer">
                         Enregistrer Demande
                     </button>

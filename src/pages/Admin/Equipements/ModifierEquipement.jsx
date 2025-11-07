@@ -1,10 +1,11 @@
 import { FaChevronLeft } from "react-icons/fa";
 import Header from '../../../components/Header';
 import { IoImageOutline } from "react-icons/io5";
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import FetchEmplacements from "../../../components/FetchEmplacements";
-import { useParams } from "react-router-dom";
-import axios from "axios";
+import {useNavigate, useParams} from "react-router-dom";
+import axiosClent from "../../../Api/AxiosClent.js";
+import {toast} from "react-toastify";
 
 function ModifierEquipement() {
     const handleRetour = () => {
@@ -13,8 +14,11 @@ function ModifierEquipement() {
 
     const { id } = useParams();
     const [erreur, setErreur] = useState('');
+    const [emplacements,setEmplacements]= useState([])
     const [succes, setSucces] = useState('');
+    const navigate = useNavigate();
     const [formData, setFormData] = useState({
+        Emplacement:'',
         Code_Equipement: '',
         Categorie_Equipement: '',
         N_Serie: '',
@@ -29,17 +33,18 @@ function ModifierEquipement() {
         Prix_Location: '',
         Prochaine_Vidange: '',
         Nom_Fichier: '',
-        Commentaire: ''
+        Commentaire: '',
     });
 
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get(`http://localhost:4000/equipements/${id}`);
+                const response = await axiosClent.get(`/equipements/${id}`);
                 const elm = response.data;
-
+                setFormData(response.data)
                 if (elm) {
                     setFormData({
+                        Emplacement: elm.Emplacement || '' ,
                         Code_Equipement: elm.Code_Equipement || '',
                         Categorie_Equipement: elm.Categorie_Equipement || '',
                         N_Serie: elm.N_Serie || '',
@@ -54,7 +59,7 @@ function ModifierEquipement() {
                         Prix_Location: elm.Prix_Location || '',
                         Prochaine_Vidange: elm.Prochaine_Vidange || '',
                         Nom_Fichier: elm.Nom_Fichier || '',
-                        Commentaire: elm.Commentaire || ''
+                        Commentaire: elm.Commentaire || '' ,
                     });
                 } else {
                     setErreur('Équipement non trouvé');
@@ -69,27 +74,37 @@ function ModifierEquipement() {
     }, [id]);
 
     const handleChange = (e) => {
-        const { name, value, files } = e.target;
-        if (e.target.type === 'file') {
-            setFormData({ ...formData, [name]: files[0] });
+        if (e.target.type === "file") {
+            setFormData({ ...formData, [e.target.name]: e.target.files[0] });
         } else {
-            setFormData({ ...formData, [name]: value });
+            setFormData({ ...formData, [e.target.name]: e.target.value });
         }
     };
 
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axiosClent.get(`/emplacements`);
+                setEmplacements(response.data);
+            } catch (err) {
+                console.error('Erreur lors de la requête :', err);
+                toast.error("Erreur lors de la récupération des données !");
+            }
+        };
+        fetchData();
+    }, []);
     const handleSubmit = async (e) => {
         e.preventDefault();
+
         try {
-            await axios.put(`http://localhost:3000/equipements/${id}`, formData);
-            setSucces('Équipement mis à jour avec succès!');
-            setErreur('');
+            await axiosClent.put(`/equipements/${id}`, formData); // send JSON
+            alert("Équipement mis à jour avec succès !");
+            navigate("/admin/equipements");
         } catch (err) {
-            setErreur('Erreur lors de la mise à jour');
-            setSucces('');
-            console.error(err);
+            alert("Erreur lors de la mise à jour !");
+            console.error(err.response?.data || err);
         }
     };
-
 
     return (
         <>
@@ -133,7 +148,11 @@ function ModifierEquipement() {
                                         onChange={handleChange}
                                         required
                                     >
-                                        <option value="">Toutes les catégories</option>
+                                        {formData.Categorie_Equipement && (
+                                            <option value={formData.Categorie_Equipement}>
+                                                {formData.Categorie_Equipement}
+                                            </option>
+                                        )}
                                         <option value="terrassement">Engins de terrassement</option>
                                         <option value="levage">Matériel de levage</option>
                                         <option value="coffrage">Équipements de coffrage et étaiement</option>
@@ -151,8 +170,28 @@ function ModifierEquipement() {
                                         <option value="autres">Autres équipements spécialisés</option>
                                     </select>
                                 </div>
+                                 <div className="form-item">
+                                <label htmlFor="Categorie_Equipement">Status de l'equipement</label>
+                                <select
+                                    id="status"
+                                    name="status"
+                                    value={formData.status}
+                                    onChange={handleChange}
+                                    required
+                                >
+                                    {formData.status && (
+                                        <option value={formData.status}>
+                                            {formData.status}
+                                        </option>
+                                    )}
+                                    <option value="En Stock">En stock</option>
+                                    <option value="Disponible">Disponible</option>
+                                    <option value="En Service">En Service</option>
+                                    <option value="En Attente">En Attente</option>
+                                    <option value="En Reparation">En Réparation</option>
+                                </select>
                             </div>
-
+                    </div>
                             <div className="form-grid">
                                 <div className="form-item">
                                     <label htmlFor="N_Serie">N° Série</label>
@@ -192,7 +231,28 @@ function ModifierEquipement() {
                                         onChange={handleChange}
                                     />
                                 </div>
-                                <FetchEmplacements handleChange={handleChange} formData={formData} />
+                                <div className="form-item">
+                                    <label htmlFor="Categorie_Equipement">Emplacements</label>
+                                    <select
+                                        id="id_emplacements"
+                                        name="id_emplacements"
+                                        value={formData.Emplacement}
+                                        onChange={handleChange}
+                                        required
+                                    >
+                                        {formData.Emplacement && (
+                                            <option value={formData.Emplacement}>
+                                                {formData.Emplacement}
+                                            </option>
+                                        )}
+                                        {emplacements.map((emp) => (
+                                            <option key={emp.id} value={emp.nom_emplacement}>
+                                                {emp.nom_emplacement}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+
                             </div>
 
                             <div className="form-grid">
@@ -338,7 +398,7 @@ function ModifierEquipement() {
                                     />
                                     <label htmlFor="Fichier_file" className="label_image">
                                         <div className="input_image">
-                                            <span>Télécharger le fichier</span>
+                                            <span>{formData.Nom_Fichier || "Télécharger le fichier"}</span>
                                         </div>
                                     </label>
                                 </div>

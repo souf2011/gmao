@@ -6,24 +6,28 @@ import { PiDotsThreeOutlineVerticalLight } from "react-icons/pi";
 import { Link } from 'react-router-dom';
 import Pagination from '../../../components/Pagination';
 import ConfirmationDelete from '../../../components/ConfirmationDelete';
-import axios from 'axios';
 import FilterTable from '../../../components/FilterTable';
 import useFiltragePagination from '../../../hookes/PaginationFiltrage';
 import ExportButtons from '../../../components/ExportButtons';
 import axiosClent from '../../../api/axiosClent';
 import { toast, ToastContainer } from 'react-toastify';
 
+
 function ListeEquipements() {
   const [equipements, setEquipements] = useState([]);
   const [afficheConfirme, setAfficheConfirme] = useState(false);
   const [equipementDelete, setEquipementDelete] = useState(null);
-    const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [filters, setFilters] = useState({});
+
+
 
   // --------------------fetch Data-------------------->
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await axiosClent.get('/equipements');
+        console.log("Fetched equipements:", response.data);
         setEquipements(response.data);
       } catch (err) {
         console.error('Erreur lors de la requête :', err);
@@ -70,8 +74,7 @@ function ListeEquipements() {
     lignesAffichees,
     filteredData,
     maxRows
-  } = useFiltragePagination(equipements, 4);
-
+  } = useFiltragePagination(equipements, filters, 4)
   return (
     <>
       <Header />
@@ -89,14 +92,12 @@ function ListeEquipements() {
         <div className="container_content">
           <div className="exportFiltrage">
             <FilterTable
-              filterOptions={['Categorie', 'Emplacement', 'Status']}
-              data={equipements}
               onFilterChange={handleFilterChange}
             />
             <ExportButtons
               data={equipements}
               fileName="Liste des Equipements"
-              columns={["Nom_Equipement", "Categorie", "N_Serie", "Emplacement", "Compteur", "Status"]}
+              columns={["Equipement", "Categorie", "N_Serie", "Emplacement", "Compteur", "status"]}
             />
           </div>
 
@@ -121,21 +122,46 @@ function ListeEquipements() {
                 </tr>
               ) : lignesAffichees.length > 0 ? (
                 lignesAffichees.map((elm, i) => (
+
                   <tr key={i}>
-                    <td>{elm.Nom_Equipement}</td>
-                    <td>{elm.categories ? elm.categories.categorie_name : 'Non spécifié'}</td>
+                    <td>{elm.Equipement}</td>
+                    <td>{elm.Categorie}</td>
                     <td>{elm.N_Serie}</td>
-                    <td>{elm.emplacement ? elm.emplacement.name : 'Non spécifié'}</td>
+                    <td>{elm.Emplacement}</td>
                     <td>{elm.Compteur}</td>
                     <td>
-                      <span className={`status ${elm.Status === 'disponible' ? 'disponible' : elm.Status === 'approvisionnement' ? 'approvisionnement' : elm.Status === 'en_reparation' ? 'en_reparation' : 'statut_inconnu'}`}>
-                        {elm.Status}
-                      </span>
+  <span
+      style={{
+        padding: '4px 8px',
+        borderRadius: '6px',
+        fontWeight: 'bold',
+        color: elm.status === 'Besoin de maintenance'
+            ? 'white'
+            : elm.status === 'Disponible'
+                ? 'green'
+                : elm.status === 'En Réparation'
+                    ? 'orange'
+                    : 'gray',
+        backgroundColor: elm.status === 'Besoin de maintenance'
+            ? 'red'
+            : elm.status === 'Disponible'
+                ? '#d4edda'
+                : elm.status === 'En Réparation'
+                    ? '#f8d7da'
+                    : '#e2e3e5',
+      }}
+  >
+    {elm.status}
+  </span>
                     </td>
+
                     <td className='table_action'>
                       <Link to={`/admin/equipements/ModifierEquipement/${elm.id}`}> <span><FaPenToSquare /></span> </Link>
                       <button onClick={() => handleDeleteClick(elm)}>  <span><FaRegTrashAlt /></span></button>
                       <Link to={`/admin/equipements/DetailEquipement/${elm.id}`}>  <span><PiDotsThreeOutlineVerticalLight /></span></Link>
+                      <Link to={`/admin/equipements/MaintenancePreventive/${elm.id}`} className="btn_link">
+                        <span><FaList /></span> Maintenance Préventive
+                      </Link>
                     </td>
                   </tr>
                 ))

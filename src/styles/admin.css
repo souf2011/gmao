@@ -183,7 +183,10 @@ a {
     gap: 5px;
     cursor: pointer;
 }
-
+.useremail {
+    font-size: 0.7rem; /* smaller text */
+    color: #555;       /* optional: softer color */
+}
 .retour svg {
     width: 8px;
 }

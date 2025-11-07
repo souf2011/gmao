@@ -6,7 +6,7 @@ import { FaRegTrashAlt, FaChevronLeft } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";
 import ExportElement from '../../../components/ExportElement';
 import axiosClent from '../../../api/axiosClent';
-import default_image_url from '../../../assets/images/default_image.png';
+
 import { toast, ToastContainer } from 'react-toastify';
 
 function DetailEquipement() {
@@ -17,18 +17,17 @@ function DetailEquipement() {
 
     const handleDeleteClick = () => {
         setAfficheConfirme(true);
+
     };
 
     const confirmDelete = async () => {
         try {
-            if (equipementDelete) {
-                const response = await axiosClent.delete(`/equipements/${equipementDelete.id}`);
+                const response = await axiosClent.delete(`/equipements/${id}`);
                 if (response.status === 200) {
                     toast.success('Équipement supprimé avec succès');
                 } else {
                     toast.error("Erreur lors de la suppression de l'équipement");
                 }
-            }
         } catch (error) {
             console.error('Erreur lors de la suppression :', error);
             toast.error("Erreur lors de la suppression !");
@@ -98,15 +97,15 @@ function DetailEquipement() {
                                         }}
                                     />
                                     <div className='info'>
-                                        <h2>{equipements?.Nom_Equipement}</h2>
+                                        <h2>{equipements?.Equipement}</h2>
                                         <p>{equipements?.Code_Equipement}</p>
                                     </div>
                                 </div>
 
                                 <div className='historique'>
-                                    <Link>Historique d'intervention</Link>
+                                    <Link to={`/admin/equipements/DetailEquipement/${id}/Historique_interventions`} >Historique d'intervention</Link>
                                     <Link>Historique location</Link>
-                                    <Link>Historique d'intervenant</Link>
+                                    <Link to={`/admin/equipements/DetailEquipement/${id}/Historique_intervenant`}>Historique d'intervenant</Link>
                                     <Link>Article</Link>
                                     <Link>Demande d'achat</Link>
                                 </div>
@@ -117,9 +116,9 @@ function DetailEquipement() {
                                         <h2>Informations</h2>
 
                                         <div className="info">
-                                            <p><strong>Nom de l'équipement :</strong> {equipements?.Nom_Equipement}</p>
+                                            <p><strong>Nom de l'équipement :</strong> {equipements?.Equipement}</p>
                                             <p><strong>Numéro de série :</strong> {equipements?.N_Serie}</p>
-                                            <p><strong>Emplacement :</strong> {equipements?.emplacement?.Nom_Emplacement}</p>
+                                            <p><strong>Emplacement :</strong> {equipements?.Emplacement}</p>
                                             <p><strong>Modèle de l'équipement :</strong> {equipements?.Modele_Equipement}</p>
                                             <p><strong>Compteur :</strong> {equipements?.Compteur}</p>
                                         </div>

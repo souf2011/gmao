@@ -10,6 +10,7 @@ import axios from 'axios';
 import useFiltragePagination from '../../../../hookes/PaginationFiltrage';
 import ExportButtons from '../../../../components/ExportButtons';
 import FilterTable from '../../../../components/FilterTable';
+import axiosClent from "../../../../Api/AxiosClent.js";
 
 function ListeDemandeApprovisionnement() {
     const [demandes, setDemandes] = useState([]);
@@ -21,7 +22,7 @@ function ListeDemandeApprovisionnement() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://localhost:4000/demandes');
+                const response = await axiosClent.get('/aprovisionements');
                 setDemandes(response.data);
             } catch (err) {
                 console.error('Erreur lors de la requête :', err);
@@ -38,7 +39,7 @@ function ListeDemandeApprovisionnement() {
 
     const confirmDelete = async () => {
         try {
-            await axios.delete(`http://localhost:3000/demandes/${demandeToDelete.id}`);
+            await axios.delete(`/aprovisionement/${demandeToDelete.id}`);
             setDemandes(demandes.filter(item => item.id !== demandeToDelete.id));
             setAfficheConfirme(false);
         } catch (error) {
@@ -70,7 +71,7 @@ function ListeDemandeApprovisionnement() {
                     <span className="retour" onClick={Retour}><FaChevronLeft /> retour</span>
                 </div>
                 <div className="container_header_left">
-                    <Link to="/admin/interventions/demandeapprovisionnement/ajouterdemandeapprovisionnement" className="btn_link">
+                    <Link to="ajouterdemandeapprovisionnement" className="btn_link">
                         <span><FaPlus /> </span>Ajouter une demande
                     </Link>
                 </div>
@@ -86,7 +87,7 @@ function ListeDemandeApprovisionnement() {
                     <ExportButtons
                         data={demandes}
                         fileName="Liste des demandes d'approvisionnement"
-                        columns={["numeroDA","qte", "unite", "reference", "designation", "statut", "bonCommande"]}
+                        columns={["numeroDA","qte", "unite", "reference", "designation", "bonCommande"]}
                     />
                 </div>
 
@@ -96,9 +97,9 @@ function ListeDemandeApprovisionnement() {
                             <th>N° D.A</th>
                             <th>QTE</th>
                             <th>UNITÉ</th>
+                            <th>DEMANDEUR</th>
                             <th>RÉFÉRENCE</th>
                             <th>DÉSIGNATION</th>
-                            <th>STATUT</th>
                             <th>B.C</th>
                             <th>ACTIONS</th>
                         </tr>
@@ -110,9 +111,9 @@ function ListeDemandeApprovisionnement() {
                                     <td>{elm.numeroDA}</td>
                                     <td>{elm.qte}</td>
                                     <td>{elm.unite}</td>
+                                    <td>{elm.user?.first_name} {elm.user?.last_name}</td>
                                     <td>{elm.reference}</td>
                                     <td>{elm.designation}</td>
-                                    <td>{elm.statut}</td>
                                     <td>{elm.bc}</td>
                                     <td className="table_action">
                                         <div className="action-wrapper">

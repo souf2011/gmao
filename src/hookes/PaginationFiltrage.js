@@ -1,93 +1,88 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo } from "react";
 
-const useFiltragePagination = (data, maxRows = 5) => {
-    const [selectedType, setSelectedType] = useState('');
-    const [selectedValue, setSelectedValue] = useState('');
-    const [searchQuery, setSearchQuery] = useState('');
+function useFiltragePagination(data, filtersInit = {}, rowsPerPage = 5) {
     const [currentPage, setCurrentPage] = useState(1);
+    const [filters, setFilters] = useState(filtersInit);
 
-    // Helper: get nested value from object using "a.b.c" path
-    const getNestedValue = (obj, path) => {
-        return path.split('.').reduce((acc, key) => acc?.[key], obj);
+    const handleFilterChange = (newFilter) => {
+        setFilters(newFilter);
+        setCurrentPage(1); // reset pagination on filter change
     };
 
-    // Flatten object for deep search
+    // Flatten all object values recursively
     const flattenValues = (obj) => {
-        let values = [];
-        for (const key in obj) {
-            const val = obj[key];
-            if (val && typeof val === 'object' && !Array.isArray(val)) {
-                values = values.concat(flattenValues(val));
-            } else {
-                values.push(val);
-            }
-        }
-        return values;
+        if (obj === null || obj === undefined) return [];
+        if (obj instanceof Date) return [obj];
+        if (typeof obj !== "object") return [obj];
+        return Object.values(obj).flatMap(val => flattenValues(val));
     };
 
-    const handleFilterChange = (type, value) => {
-        console.log('TYPE:', type, 'VALUE:', value);
-        if (type === 'first_name') {
-            // Treat as search
-            setSearchQuery(value);
-            setSelectedType('');
-            setSelectedValue('');
-        } else {
-            setSelectedType(type);
-            setSelectedValue(value);
-            setSearchQuery('');
-        }
-        setCurrentPage(1);
+    // Convert date to YYYY-MM-DD format
+    const formatDate = (date) => {
+        const d = new Date(date);
+        if (isNaN(d)) return null;
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
     };
 
     const filteredData = useMemo(() => {
-        let filtered = data;
+        if (!data) return [];
+        if (!filters || Object.keys(filters).length === 0) return data;
 
-        // 1️⃣ Filter by dropdown selection
-        if (selectedType && selectedValue) {
-            filtered = filtered.filter(item => {
-                let val = getNestedValue(item, selectedType);
+        return data.filter(item => {
+            return Object.keys(filters).every(key => {
+                const filterVal = filters[key]?.toString().toLowerCase();
+                if (!filterVal) return true;
 
-                // Handle dates
-                if (selectedType === 'created_at' || selectedType === 'last_login') {
-                    val = val ? new Date(val).toLocaleString('fr-FR') : 'Jamais connecté';
-                }
+                const allValues = flattenValues(item);
 
-                return String(val).toLowerCase() === String(selectedValue).toLowerCase();
+                return allValues.some(v => {
+                    if (v === null || v === undefined) return false;
+
+                    // 🔹 Gestion des nombres
+                    if (typeof v === "number") {
+                        return v.toString().includes(filterVal);
+                    }
+
+                    // 🔹 Gestion des dates
+                    if (typeof v === "string" || v instanceof Date) {
+                        const d = new Date(v);
+                        if (!isNaN(d)) {
+                            const formatted = formatDate(d);
+                            // Match YYYY-MM-DD ou YYYY/MM/DD
+                            return (
+                                formatted === filterVal ||
+                                formatted.replace(/-/g, "/") === filterVal
+                            );
+                        }
+                    }
+
+                    // 🔹 Gestion du texte
+                    return v.toString().toLowerCase().includes(filterVal);
+                });
             });
-        }
+        });
+    }, [data, filters]);
 
-        // 2️⃣ Filter by search across all fields
-        if (searchQuery.trim() !== '') {
-            const query = searchQuery.toLowerCase();
-            filtered = filtered.filter(item =>
-                flattenValues(item).some(val =>
-                    String(val).toLowerCase().includes(query)
-                )
-            );
-        }
-
-        return filtered;
-    }, [data, selectedType, selectedValue, searchQuery]);
-
-    // Pagination
+    const maxRows = rowsPerPage;
     const totalPages = Math.ceil(filteredData.length / maxRows);
-    const lastIndex = currentPage * maxRows;
-    const firstIndex = lastIndex - maxRows;
-    const lignesAffichees = filteredData.slice(firstIndex, lastIndex);
+
+    const lignesAffichees = useMemo(() => {
+        const start = (currentPage - 1) * maxRows;
+        return filteredData.slice(start, start + maxRows);
+    }, [filteredData, currentPage, maxRows]);
 
     return {
-        selectedType,
-        selectedValue,
-        searchQuery,
         handleFilterChange,
         currentPage,
         setCurrentPage,
         totalPages,
         lignesAffichees,
         filteredData,
-        maxRows
+        maxRows,
     };
-};
+}
 
 export default useFiltragePagination;

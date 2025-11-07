@@ -3,10 +3,26 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import '../styles/pagination.css';
 
 const Pagination = ({ currentPage, totalPages, paginate, totalItems, maxRows }) => {
-    if (totalPages === 0) return null;
+    if (totalPages === 0 || totalItems === 0) return null;
 
     const debut = (currentPage - 1) * maxRows + 1;
     const fin = Math.min(currentPage * maxRows, totalItems);
+
+    // Ensure page stays within valid bounds
+    const goToPage = (page) => {
+        const validPage = Math.max(1, Math.min(page, totalPages));
+        paginate(validPage);
+    };
+
+    // Sliding window of pages for large totalPages
+    const pageNumbers = [];
+    const delta = 2; // number of pages to show before and after current
+    let start = Math.max(1, currentPage - delta);
+    let end = Math.min(totalPages, currentPage + delta);
+
+    for (let i = start; i <= end; i++) {
+        pageNumbers.push(i);
+    }
 
     return (
         <div className="pagination">
@@ -15,19 +31,35 @@ const Pagination = ({ currentPage, totalPages, paginate, totalItems, maxRows }) 
             </div>
 
             <div className="btn_pagination">
-                <button onClick={() => paginate(currentPage - 1)} disabled={currentPage === 1}>
+                <button onClick={() => goToPage(currentPage - 1)} disabled={currentPage === 1}>
                     <FaChevronLeft />
                 </button>
-                {[...Array(totalPages)].map((_, index) => (
+
+                {start > 1 && (
+                    <>
+                        <button onClick={() => goToPage(1)}>1</button>
+                        {start > 2 && <span className="dots">...</span>}
+                    </>
+                )}
+
+                {pageNumbers.map((num) => (
                     <button
-                        key={index}
-                        onClick={() => paginate(index + 1)}
-                        className={currentPage === index + 1 ? "active" : ""}
+                        key={num}
+                        onClick={() => goToPage(num)}
+                        className={currentPage === num ? "active" : ""}
                     >
-                        {index + 1}
+                        {num}
                     </button>
                 ))}
-                <button onClick={() => paginate(currentPage + 1)} disabled={currentPage === totalPages}>
+
+                {end < totalPages && (
+                    <>
+                        {end < totalPages - 1 && <span className="dots">...</span>}
+                        <button onClick={() => goToPage(totalPages)}>{totalPages}</button>
+                    </>
+                )}
+
+                <button onClick={() => goToPage(currentPage + 1)} disabled={currentPage === totalPages}>
                     <FaChevronRight />
                 </button>
             </div>

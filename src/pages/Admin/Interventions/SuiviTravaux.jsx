@@ -1,20 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import Header from '../../../components/Header';
-import axios from 'axios';
 import { FaPlus, FaRegTrashAlt, FaChevronLeft } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";
 import { PiDotsThreeOutlineVerticalLight } from "react-icons/pi";
 import Pagination from '../../../components/Pagination';
 import useFiltragePagination from '../../../hookes/PaginationFiltrage';
-import { Link } from 'react-router-dom';
+import {Link, useLocation} from 'react-router-dom';
 import ConfirmationDelete from '../../../components/ConfirmationDelete';
+import axiosClent from "../../../Api/AxiosClent.js";
 function SuiviTravaux() {
+    const location = useLocation();
+    const { intervention_id } = location.state || {};
+    console.log("Intervention ID reçu :", intervention_id);
+
     const [formData, setFormData] = useState({
+        intervention_id: intervention_id,
         dateSuivi: '',
         intervenant: '',
         tache: '',
         nbHeures: '',
         pourcentage: '',
+
     });
 
     const [suivis, setSuivis] = useState([]);
@@ -50,12 +56,37 @@ function SuiviTravaux() {
     const cancelDelete = () => {
         setAfficheConfirme(false);
     };
-    
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+            const response = await axiosClent.post("/suivis", formData);
+
+            // ✅ Mettre à jour la liste locale avec le nouveau suivi
+            setSuivis((prev) => [...prev, response.data]);
+
+            // ✅ Réinitialiser le formulaire
+            setFormData({
+                intervention_id: '',
+                dateSuivi: '',
+                intervenant: '',
+                tache: '',
+                nbHeures: '',
+                pourcentage: '',
+            });
+
+            alert("Suivi enregistré avec succès !");
+        } catch (error) {
+            console.error("Erreur lors de l'enregistrement du suivi :", error);
+            alert("Une erreur est survenue lors de l'enregistrement.");
+        }
+    };
+
 
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://localhost:4000/suivi_travaux');
+                const response = await axiosClent.get('/suivis');
                 console.log(response.data);
                 setSuivis(response.data);
             } catch (error) {
@@ -82,7 +113,7 @@ function SuiviTravaux() {
                 </div>
 
 
-                <form className="form_suivi" autoComplete="off" onSubmit={e => e.preventDefault()}>
+                <form className="form_suivi" autoComplete="off" onSubmit={handleSubmit}>
                     <table className="form_table">
                         <thead>
                             <tr>
@@ -149,59 +180,12 @@ function SuiviTravaux() {
                         </tbody>
                     </table>
                     <div className="form_buttons">
-                        <button type="button" className="btn_ajouter">
-                            <FaPlus /> Ajouter
-                        </button>
                         <button type="submit" className="btn_enregistrer">
                             Enregistrer un suivi
                         </button>
                     </div>
                 </form>
-                {lignesAffichees.length > 0 ? (
-                    <table className="table">
-                        <thead className="table-header">
-                            <tr>
-                                <th>DATE SUIVI</th>
-                                <th>INTERVENANT</th>
-                                <th>TACHE</th>
-                                <th>NB HEURES</th>
-                                <th>POURCENTAGE %</th>
-                                <th>ACTIONS</th>
-                            </tr>
-                        </thead>
-                        <tbody className="table-body">
-                            {lignesAffichees.map(suivi => (
-                                <tr key={suivi.id}>
-                                    <td>{suivi.dateSuivi}</td>
-                                    <td>{suivi.intervenant}</td>
-                                    <td>{suivi.tache}</td>
-                                    <td>{suivi.nbHeures}</td>
-                                    <td>{suivi.pourcentage}</td>
-                                    <td className="table_action">
-                                        <div className="action-wrapper">
-                                            <Link to={`/admin/interventions/ModifierSuiviTravaux/${suivi.id}`}>
-                                                <span><FaPenToSquare /></span>
-                                            </Link>
-                                            <button onClick={() => handleDeleteClick(suivi)}>
-                                                <span><FaRegTrashAlt /></span>
-                                            </button>
-                                            <span><PiDotsThreeOutlineVerticalLight /></span>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                ) : (
-                    <p>Aucun suivi disponible.</p>
-                )}
-                <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    paginate={setCurrentPage}
-                    maxRows={maxRows}
-                    totalItems={suivis.length}
-                />
+
                 <ConfirmationDelete
                     affiche={afficheConfirme}
                     onCancel={cancelDelete}

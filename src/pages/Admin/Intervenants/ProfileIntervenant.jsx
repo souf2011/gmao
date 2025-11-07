@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Header from '../../../components/Header';
 import ConfirmationDelete from '../../../components/ConfirmationDelete';
-import userImage from '../../../assets/images/avatar.png';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { FaRegTrashAlt, FaChevronLeft } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";

@@ -12,6 +12,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import Search from '../../../../components/Search';
 import ExportButtons from '../../../../components/ExportButtons';
 import axiosClent from '../../../../Api/AxiosClent';
+import MapView from "../../../../components/MapView";
 
 function ListsEmplacements() {
     const [emplacements, setEmplacements] = useState([]);
@@ -19,6 +20,7 @@ function ListsEmplacements() {
     const [emplacementToDelete, setEmplacementToDelete] = useState(null);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState("");
+    const [selectedEmplacement, setSelectedEmplacement] = useState(null); // ✅ Selected emplacement for map
 
     const Retour = () => window.history.back();
 
@@ -27,14 +29,13 @@ function ListsEmplacements() {
             try {
                 const response = await axiosClent.get('/emplacements');
                 setEmplacements(response.data);
-                setLoading(false);
             } catch (err) {
                 console.error('Erreur lors de la requête :', err);
-                setLoading(false);
                 toast.error("Erreur de chargement des emplacements");
+            } finally {
+                setLoading(false);
             }
         };
-
         fetchData();
     }, []);
 
@@ -46,7 +47,6 @@ function ListsEmplacements() {
 
     const confirmDelete = async () => {
         if (!emplacementToDelete) return;
-
         try {
             await axiosClent.delete(`emplacements/${emplacementToDelete.id}`);
             setEmplacements(prev => prev.filter(e => e.id !== emplacementToDelete.id));
@@ -106,52 +106,69 @@ function ListsEmplacements() {
                         />
                     </div>
 
+                    {/* ✅ Map showing all emplacements */}
+                    <MapView emplacements={emplacements} selected={selectedEmplacement} />
+
                     <table className="table">
                         <thead className="table-header">
-                            <tr>
-                                <th>Nom Emplacement</th>
-                                <th>Description</th>
-                                <th>Adresse</th>
-                                <th>Latitude</th>
-                                <th>Longitude</th>
-                                <th>ACTIONS</th>
-                            </tr>
+                        <tr>
+                            <th>Nom Emplacement</th>
+                            <th>Description</th>
+                            <th>Adresse</th>
+                            <th>Latitude</th>
+                            <th>Longitude</th>
+                            <th>Map</th>
+                            <th>ACTIONS</th>
+                        </tr>
                         </thead>
                         <tbody className="table-body">
-                            {loading ? (
-                                <tr>
-                                    <td colSpan={6} style={{ textAlign: 'start', padding: '12px' }}>
-                                        Chargement des emplacements...
+                        {loading ? (
+                            <tr>
+                                <td colSpan={7} style={{ textAlign: 'start', padding: '12px' }}>
+                                    Chargement des emplacements...
+                                </td>
+                            </tr>
+                        ) : (lignesAffichees.length > 0 ? (
+                            lignesAffichees.map((elm) => (
+                                <tr
+                                    key={elm.id}
+                                    onClick={() => setSelectedEmplacement(elm)} // ✅ Select for map
+                                    style={{ cursor: 'pointer' }}
+                                >
+                                    <td>{elm.nom_emplacement}</td>
+                                    <td>{elm.description}</td>
+                                    <td>{elm.address}</td>
+                                    <td>{elm.latitude}</td>
+                                    <td>{elm.longitude}</td>
+                                    <td>
+                                        <a
+                                            href={`https://www.google.com/maps?q=${elm.latitude},${elm.longitude}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            Voir sur Google Maps
+                                        </a>
+                                    </td>
+                                    <td className="table_action">
+                                        <Link to={`/admin/PlusOptions/emplacements/ModifierEmplacement/${elm.id}`}>
+                                            <span><FaPenToSquare /></span>
+                                        </Link>
+                                        <button onClick={() => handleDeleteClick(elm)}>
+                                            <span><FaRegTrashAlt /></span>
+                                        </button>
+                                        <Link to={`/admin/PlusOptions/emplacements/${elm.id}`}>
+                                            <span><PiDotsThreeOutlineVerticalLight /></span>
+                                        </Link>
                                     </td>
                                 </tr>
-                            ) : (lignesAffichees.length > 0 ? (
-                                lignesAffichees.map((elm) => (
-                                    <tr key={elm.id}>
-                                        <td>{elm.nom_emplacement}</td>
-                                        <td>{elm.description}</td>
-                                        <td>{elm.address}</td>
-                                        <td>{elm.latitude}</td>
-                                        <td>{elm.longitude}</td>
-                                        <td className="table_action">
-                                            <Link to={`/admin/PlusOptions/emplacements/ModifierEmplacement/${elm.id}`}>
-                                                <span><FaPenToSquare /></span>
-                                            </Link>
-                                            <button onClick={() => handleDeleteClick(elm)}>
-                                                <span><FaRegTrashAlt /></span>
-                                            </button>
-                                            <Link to={`/admin/PlusOptions/emplacements/${elm.id}`}>
-                                                <span><PiDotsThreeOutlineVerticalLight /></span>
-                                            </Link>
-                                        </td>
-                                    </tr>
-                                ))
-                            ) : (
-                                <tr>
-                                    <td colSpan={6} style={{ padding: '12px', textAlign: 'center' }}>
-                                        Aucun emplacement trouvé
-                                    </td>
-                                </tr>
-                            ))}
+                            ))
+                        ) : (
+                            <tr>
+                                <td colSpan={7} style={{ padding: '12px', textAlign: 'center' }}>
+                                    Aucun emplacement trouvé
+                                </td>
+                            </tr>
+                        ))}
                         </tbody>
                     </table>
 
@@ -164,15 +181,13 @@ function ListsEmplacements() {
                     />
                 </div>
             </div>
+
             <ConfirmationDelete
                 affiche={afficheConfirme}
                 onCancel={cancelDelete}
                 onConfirm={confirmDelete}
             />
-            <ToastContainer
-                autoClose={1500}
-            />
-            {/* <ToastNotification /> */}
+            <ToastContainer autoClose={1500} />
         </>
     );
 }

@@ -4,12 +4,10 @@ import AppRoute from "./routes/AppRoute";
 
 
 function App() {
-  return (
-    <BrowserRouter>
-        <AppRoute />
-    </BrowserRouter>
+  return(
 
-  )
+        <AppRoute />
+      );
 }
 
 export default App

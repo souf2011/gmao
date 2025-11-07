@@ -49,21 +49,25 @@ function ModifierEmplacements() {
             [name]: value
         });
     };
-
     const handleSubmit = async (e) => {
         e.preventDefault();
-        try {
-            const response = await axiosClent.put(`/emplacements/${id}`, formData);
 
-            navigate(`/admin/PlusOptions/emplacements/${id}`, {
+        try {
+            await axiosClent.put(`/emplacements/${id}`, formData);
+
+            toast.success("Emplacement modifié avec succès");
+
+            // ✅ redirect back to the list page
+            navigate("/admin/PlusOptions/emplacements/", {
                 state: { message: "Emplacement modifié avec succès" }
             });
 
         } catch (error) {
-            console.error('Erreur lors de la modification :', error);
+            console.error("Erreur lors de la modification :", error);
             toast.error("Erreur lors de la modification !");
         }
     };
+
 
     return (
         <>

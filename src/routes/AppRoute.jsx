@@ -11,7 +11,9 @@ import AjouterCatégorie from '../pages/admin/PlusOptions/catégorie/AjouterCat�
 import DétailCatégorie from '../pages/Admin/PlusOptions/catégorie/DétailCatégorie';
 import ModifierCategorie from '../pages/Admin/PlusOptions/catégorie/ModifierCatégorie';
 import DemandeIntervention from '../pages/Admin/Interventions/DemandeIntervention';
-
+import Historique_interventions from '../pages/Admin/Equipements/Historique_interventions';
+import Historique_intervenant from "../pages/Admin/Equipements/Historique_intervenant.jsx";
+import ProtectedRoute from "../components/ProtectedRoute.jsx";
 import Main from '../pages/Admin/Gestion_des_utilisateurs/Main_gestion.jsx';
 // ------------------utilisateur routes ------------>
 // import UserLayout from '../layouts/UserLayout';
@@ -48,17 +50,32 @@ import ModifyUser from "../pages/Admin/Gestion_des_utilisateurs/ModifyUser.jsx";
 import AddUser from "../pages/Admin/Gestion_des_utilisateurs/AddUser.jsx";
 import Inscription from "../pages/Inscription.jsx";
 import ConfirmeUser from "../components/ConfirmeUser.jsx";
+import Confirme_intervention from "../pages/Confirme_intervention.jsx";
+import ListeEquipements from "../pages/admin/Equipements/ListeEquipements";
+import MaintenancePreventive from "../pages/Admin/Equipements/MaintenancePreventive.jsx";
+import AllEquipementsHistory from "../pages/Admin/Equipements/AllEquipementsHistory.jsx";
+import ListeRapport from "../pages/Admin/Rapports/ListeRapport.jsx";
 function AppRoute() {
     return (
         <Routes>
             {/* ------------------ Admin Routes ------------------- */}
-            <Route path="/admin" element={<AdminLayout />}>
+            <Route path="/admin" element={
+                <ProtectedRoute>
+                    <AdminLayout />
+                </ProtectedRoute>
+            }>
                 <Route index element={<Dashboard />} />
                 <Route path="equipements" element={<Equipements />} />
                 <Route path="equipements/AjouterEquipement" element={<AjouterEquipement />} />
                 <Route path="equipements/ModifierEquipement/:id" element={<ModifierEquipement />} />
                 <Route path="equipements/DetailEquipement/:id" element={<DetailEquipement />} />
                 <Route path="equipements/PlusDetailsUser/:id" element={<PlusDetails />} />
+                <Route path="equipements/ListeEquipements" element={<ListeEquipements  />} />
+                <Route path="equipements/DetailEquipement/:id/Historique_interventions" element={<Historique_interventions   />} />
+                <Route path="equipements/DetailEquipement/:id/Historique_intervenant" element={<Historique_intervenant   />} />
+                <Route path="/admin/equipements/MaintenancePreventive/:id" element={<MaintenancePreventive  />} />
+                <Route path="/admin/equipements/AllEquipementsHistory" element={<AllEquipementsHistory  />} />
+
 
                 {/* ✅ Protect this route with AdminRoute */}
                 <Route
@@ -119,15 +136,23 @@ function AppRoute() {
                 <Route path="interventions/DemandeApprovisionnement" element={<ListeDemandeApprovisionnement />} />
                 <Route path="interventions/DemandeApprovisionnement/ModifierDA/:id" element={<ModifierDA />} />
                 <Route path="interventions/DemandeApprovisionnement/AjouterDemandeApprovisionnement" element={<AjouterDemandeApprovisionnement />} />
+                <Route path="interventions/confirme_intervention" element={<Confirme_intervention />} />
 
                 {/* Intervenants */}
                 <Route path="intervenants" element={<Intervenants />} />
                 <Route path="intervenants/AjouterIntervenant" element={<AjouterIntervenant />} />
                 <Route path="intervenants/Modifierintervenant/:id" element={<Modifierintervenant />} />
                 <Route path="intervenants/Intervenant/:id" element={<ProfileIntervenant />} />
+
+
+
+                <Route path="Rapports/ListeRapport" element={<ListeRapport />} />
+                <Route path="interventions/DetailIntervention/:id" element={<DetailIntervention />} />
+
             </Route>
 
             {/* ------------------ Other Routes OUTSIDE AdminLayout ------------------- */}
+
             <Route path="confirmeuser/:id" element={<ConfirmeUser />} />
             <Route path="/login" element={<Login />} />
             <Route path="/inscription" element={<Inscription />} />

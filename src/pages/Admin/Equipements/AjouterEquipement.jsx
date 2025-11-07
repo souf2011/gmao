@@ -2,9 +2,11 @@ import { FaList } from "react-icons/fa";
 import Header from '../../../components/Header';
 import { Link } from "react-router-dom";
 import { IoImageOutline } from "react-icons/io5";
-import { useState } from "react";
+import React, {useEffect, useState} from "react";
 import { FaChevronLeft } from "react-icons/fa";
 import FetchEmplacements from "../../../components/FetchEmplacements";
+import axiosClent from "../../../Api/AxiosClent.js";
+import {toast} from "react-toastify";
 
 
 function AjouterEquipement() {
@@ -15,7 +17,7 @@ function AjouterEquipement() {
 
 
 
-
+    const [emplacements,setEmplacements]= useState([])
     const [erreur, setErreur] = useState('');
     const [succes, setSucces] = useState('');
     const [etape, setEtape] = useState(1);
@@ -56,12 +58,43 @@ function AjouterEquipement() {
     const precedant = () => {
         setEtape(etape - 1);
     };
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axiosClent.get(`/emplacements`);
+                setEmplacements(response.data);
+            } catch (err) {
+                console.error('Erreur lors de la requête :', err);
+                toast.error("Erreur lors de la récupération des données !");
+            }
+        };
+        fetchData();
+    }, []);
 
 
-
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        setSucces('Formulaire soumis avec succès!');
+
+        try {
+            const formDataToSend = new FormData();
+
+            // On boucle sur tous les champs du state
+            Object.keys(formData).forEach((key) => {
+                formDataToSend.append(key, formData[key]);
+            });
+            formDataToSend.append('status',"En Stock")
+            // Appel backend pour créer l’équipement
+            await axiosClent.post("/equipements", formDataToSend, {
+                headers: { "Content-Type": "multipart/form-data" },
+            });
+
+            toast.success("Équipement ajouté avec succès !");
+            setFormData({}); // reset du formulaire
+            setEtape(1);     // retour à la première étape
+        } catch (err) {
+            console.error("Erreur:", err.response?.data || err);
+            toast.error("Erreur lors de l'ajout de l'équipement !");
+        }
     };
 
 
@@ -96,7 +129,21 @@ function AjouterEquipement() {
                                     <div className="form-grid">
                                         <div className="form-item">
                                             <label htmlFor="Code_Equipement">Code l'équipement </label>
-                                            <input type="number" id="Code_Equipement" name="Code_Equipement" placeholder="Saisir le Code Equipement" value={formData.Code_Equipement || ''} onChange={handleChange} required />
+                                            <input type="text" id="Code_Equipement" name="Code_Equipement" placeholder="Saisir le Code Equipement" value={formData.Code_Equipement || ''} onChange={handleChange} required />
+                                        </div>
+                                        <div className="form-item">
+                                            <label htmlFor="Categorie">Catégorie</label>
+                                            <select id="Categorie" name="Categorie" value={formData.Categorie}  onChange={handleChange} required >
+                                                <option value=" ">selectionner une categorie</option>
+                                                <option value="mecanique"> mecanique  </option>
+                                                <option value="electrique"> electrique </option>
+                                                <option value="hydraulique"> hydraulique  </option>
+                                                <option value="chimique"> chimique  </option>
+                                            </select>
+                                        </div>
+                                        <div className="form-item">
+                                            <label htmlFor="Nom_equipement">Nom de l'equipement</label>
+                                            <input type="text" id="Equipement" name="Equipement" placeholder="saisir le nom de l'equipement"  value={formData.Equipement} onChange={handleChange}   required />
                                         </div>
                                         <div className="form-item">
                                             <label htmlFor="Categorie_Equipement">Catégorie Equipement  </label>
@@ -136,7 +183,23 @@ function AjouterEquipement() {
                                             <label htmlFor="Type_Moteur">Type de Moteur </label>
                                             <input type="text" id="Type_Moteur" name="Type_Moteur" placeholder="Type de moteur" value={formData.Type_Moteur || ''} onChange={handleChange} />
                                         </div>
-                                        <FetchEmplacements handleChange formData />
+                                        <div className="form-item">
+                                            <label htmlFor="Categorie_Equipement">Emplacements</label>
+                                            <select
+                                                id="Emplacement"
+                                                name="Emplacement"
+                                                value={formData.Emplacement}
+                                                onChange={handleChange}
+                                                required
+                                            >
+                                                <option value="">-- Sélectionner un emplacement --</option>
+                                                {emplacements.map((emp) => (
+                                                    <option key={emp.id} value={emp.nom_emplacement}>
+                                                        {emp.nom_emplacement}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </div>
 
                                     </div>
                                     <div className="form-grid">
@@ -189,7 +252,7 @@ function AjouterEquipement() {
                                     <div className="form-grid">
                                         <div className="form-item">
                                             <label htmlFor="Prix_Acquisition">Prix d'acquisition</label>
-                                            <input type="text" id="Prix_Acquisition" name="Prix_Acquisition" placeholder="Saisir le prix d'acquisition" value={formData.responsable || ''} onChange={handleChange} />
+                                            <input type="number" id="Prix_Acquisition" name="Prix_Acquisition" placeholder="Saisir le prix d'acquisition" value={formData.Prix_Acquisition || ''} onChange={handleChange} />
                                         </div>
                                         <div className="form-item">
                                             <label htmlFor="Date_Acquisition">Date d'acquisition </label>
